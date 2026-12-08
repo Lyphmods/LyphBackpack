@@ -1,0 +1,42 @@
+// A loader module (fabric, neoforge) compiles the common sources into its own jar:
+// the common module is never shipped on its own (handbook, ENGINEERING.md, "multiloader").
+plugins {
+	id 'lyph-common'
+}
+
+configurations {
+	commonJava {
+		canBeResolved = true
+	}
+	commonResources {
+		canBeResolved = true
+	}
+}
+
+dependencies {
+	// The attribute picks the common module's plain variant, so the loader does not inherit
+	// common's vanilla Minecraft (NeoForm) on top of its own.
+	compileOnly(project(':common')) {
+		attributes {
+			attribute(Attribute.of('io.github.mcgradleconventions.loader', String), 'common')
+		}
+	}
+	commonJava(project(path: ':common', configuration: 'commonJava'))
+	commonResources(project(path: ':common', configuration: 'commonResources'))
+}
+
+tasks.named('compileJava', JavaCompile) {
+	dependsOn(configurations.commonJava)
+	source(configurations.commonJava)
+}
+
+processResources {
+	dependsOn(configurations.commonResources)
+	from(configurations.commonResources)
+}
+
+tasks.named('sourcesJar', Jar) {
+	dependsOn(configurations.commonJava, configurations.commonResources)
+	from(configurations.commonJava)
+	from(configurations.commonResources)
+}

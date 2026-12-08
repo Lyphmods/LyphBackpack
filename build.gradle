@@ -1,0 +1,5 @@
+plugins {
+	// Versions: https://maven.fabricmc.net/net/fabricmc/fabric-loom/ and https://projects.neoforged.net/neoforged/moddevgradle
+	id 'net.fabricmc.fabric-loom' version "${loom_version}" apply false
+	id 'net.neoforged.moddev' version "${moddev_version}" apply false
+}

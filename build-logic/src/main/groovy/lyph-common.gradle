@@ -1,0 +1,43 @@
+// Shared by the three modules: Java version, jar name, metadata expansion.
+plugins {
+	id 'java-library'
+}
+
+base {
+	archivesName = "${mod_id}-${project.name}"
+}
+
+version = "${project.version}+${minecraft_version}"
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.toVersion(java_version)
+	targetCompatibility = JavaVersion.toVersion(java_version)
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = java_version as int
+	options.encoding = 'UTF-8'
+}
+
+processResources {
+	def expandProps = [
+		'version'                      : project.version,
+		'mod_id'                       : mod_id,
+		'mod_name'                     : mod_name,
+		'mod_author'                   : mod_author,
+		'description'                  : project.description,
+		'license'                      : license,
+		'java_version'                 : java_version,
+		'minecraft_version'            : minecraft_version,
+		'minecraft_version_range'      : minecraft_version_range,
+		'fabric_loader_version'        : fabric_loader_version,
+		'neoforge_version'             : neoforge_version,
+		'neoforge_loader_version_range': neoforge_loader_version_range,
+	]
+	inputs.properties(expandProps)
+
+	filesMatching(['META-INF/neoforge.mods.toml', 'fabric.mod.json', '*.mixins.json']) {
+		expand expandProps
+	}
+}
