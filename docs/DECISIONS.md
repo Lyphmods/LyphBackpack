@@ -20,6 +20,13 @@ Version : Lyphmeno veut la dernière version stable. Minecraft 26.4 sort le 2026
 ## 2026-12-08 — Contenu dans l'objet, pas de sac dans un sac
 Le contenu vit dans un composant de données de l'objet, comme une boîte de Shulker : c'est le mécanisme vanilla, il suit l'objet partout sans registre global. Les objets refusés sont ceux que le jeu refuse déjà dans un conteneur portable (`canFitInsideContainerItems` : boîtes de Shulker, sacs), plus un tag de données pour les modpacks. Écarté : identifiant unique par sac avec contenu stocké dans le monde (plus de cas de désynchronisation, inutile ici).
 
+## 2026-12-08 — Réponses de Lyphmeno aux questions de la spécification
+- **Gestes** : clic droit dans le vide sac en main pour le mettre ; accroupi + touche B pour le retirer ; pas d'ouverture depuis la main ou l'inventaire (le sac s'ouvre porté ou posé).
+- **Mort** : le sac porté tombe comme un objet, avec son contenu. La protection de l'inventaire à la mort viendra d'un futur mod Lyph « de base » (tombe), pas de celui-ci.
+- **Sac de couchage** : objet séparé, en 16 couleurs, réenroulé au réveil. Deux recettes du sac à dos (avec et sans). Une case dédiée dans l'écran du sac permet d'en accrocher un plus tard ou d'en changer la couleur.
+- **Mods d'emplacements** : soutenir les trois (Accessories, Trinkets Updated, Curios) chacun dans son `compat/`, tant que ça reste simple ; sinon on s'en passe, le sac porté sans emplacement restant compatible avec les élytres. En 26.3 : Trinkets Updated et Curios ; Accessories à son passage en 26.x.
+- Idée notée pour plus tard : fusion sac à dos + élytres.
+
 ## Ouvert
-- Questions de SPEC.md (bas de page).
+- Geste pour dormir (SPEC.md §5).
 - Licence du mod (provisoirement « All Rights Reserved »).

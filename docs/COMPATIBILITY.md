@@ -9,7 +9,7 @@ Règles : Lyphmods/handbook, ENGINEERING.md (API du loader avant les mixins, jam
 _(Aucun pour l'instant. Probable à l'étape 9 : ajout d'une case « dos » dans l'écran d'inventaire.)_
 
 ## Mods d'emplacements (case « dos »)
-État vérifié le 2026-12-08 sur Modrinth :
+Les trois sont soutenus, chacun dans son `compat/` (DECISIONS.md). Ordre si plusieurs sont présents : Accessories, Curios, Trinkets Updated. État vérifié le 2026-12-08 sur Modrinth :
 
 | Mod | Fabric | NeoForge | Minecraft 26.x | Notes |
 |---|---|---|---|---|
