@@ -1,0 +1,37 @@
+# Checks every pushed commit against the Lyph git rules (Lyphmods/handbook, GIT.md):
+# Conventional Commits subject, author Lyphmeno, no agent attribution lines.
+name: commit-lint
+on: [push]
+
+jobs:
+  commit-lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: check commits
+        env:
+          COMMITS: ${{ toJSON(github.event.commits) }}
+        run: |
+          types='feat|fix|docs|refactor|perf|test|build|ci|chore|style|revert'
+          pattern="^(${types})(\([a-z0-9-]+\))?!?: [^A-Z].*[^.]$"
+          status=0
+          count=$(echo "$COMMITS" | jq 'length')
+          for i in $(seq 0 $((count - 1))); do
+            id=$(echo "$COMMITS" | jq -r ".[$i].id" | cut -c1-7)
+            email=$(echo "$COMMITS" | jq -r ".[$i].author.email")
+            message=$(echo "$COMMITS" | jq -r ".[$i].message")
+            subject=$(echo "$message" | head -n1)
+            case "$subject" in Merge\ *|Revert\ \"*) continue ;; esac
+            if ! echo "$subject" | grep -Eq "$pattern"; then
+              echo "::error::$id: subject is not a Conventional Commit: $subject"; status=1
+            fi
+            if [ ${#subject} -gt 72 ]; then
+              echo "::error::$id: subject longer than 72 characters"; status=1
+            fi
+            case "$email" in Lyphmeno@users.noreply.github.com|*+Lyphmeno@users.noreply.github.com) ;; *)
+              echo "::error::$id: author must be Lyphmeno <Lyphmeno@users.noreply.github.com>, got $email"; status=1 ;;
+            esac
+            if echo "$message" | grep -Eiq 'co-authored-by|claude-session|generated with'; then
+              echo "::error::$id: remove agent attribution lines from the message"; status=1
+            fi
+          done
+          exit $status
