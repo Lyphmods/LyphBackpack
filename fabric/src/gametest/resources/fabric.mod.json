@@ -6,7 +6,8 @@
 	"environment": "*",
 	"entrypoints": {
 		"fabric-gametest": [
-			"io.github.lyphmods.backpack.gametest.PlacedBackpackGameTest"
+			"io.github.lyphmods.backpack.gametest.PlacedBackpackGameTest",
+			"io.github.lyphmods.backpack.gametest.WornBackpackGameTest"
 		]
 	},
 	"depends": {

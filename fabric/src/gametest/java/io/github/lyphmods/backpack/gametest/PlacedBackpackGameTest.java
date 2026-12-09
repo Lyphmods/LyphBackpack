@@ -3,6 +3,7 @@ package io.github.lyphmods.backpack.gametest;
 import io.github.lyphmods.backpack.block.BackpackBlockEntity;
 import io.github.lyphmods.backpack.block.BackpackBlocks;
 import io.github.lyphmods.backpack.item.BackpackItems;
+import io.github.lyphmods.backpack.worn.WornBackpacks;
 import java.util.List;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
@@ -27,7 +28,7 @@ public class PlacedBackpackGameTest {
 	private static final BlockPos ABOVE = FLOOR.above();
 
 	@GameTest
-	public void sneakPlacingThenPickingUpKeepsTheContents(GameTestHelper helper) {
+	public void sneakPlacingThenPickingUpPutsItOnTheBackWithItsContents(GameTestHelper helper) {
 		helper.setBlock(FLOOR, Blocks.STONE);
 		ServerPlayer player = survivalPlayer(helper);
 		player.setItemInHand(InteractionHand.MAIN_HAND, backpackWith(new ItemStack(Items.DIAMOND, 3)));
@@ -41,9 +42,7 @@ public class PlacedBackpackGameTest {
 
 		click(helper, player, ABOVE, Direction.UP);
 		helper.assertBlockPresent(Blocks.AIR, ABOVE);
-		ItemStack picked = player.getInventory().getNonEquipmentItems().stream()
-				.filter(stack -> stack.is(BackpackItems.backpack())).findFirst().orElse(ItemStack.EMPTY);
-		helper.assertTrue(firstStored(picked).is(Items.DIAMOND), "the picked-up backpack should be in the inventory with its contents");
+		helper.assertTrue(firstStored(WornBackpacks.get(player)).is(Items.DIAMOND), "the picked-up backpack should be worn, with its contents");
 		helper.succeed();
 	}
 
@@ -91,19 +90,19 @@ public class PlacedBackpackGameTest {
 		helper.succeed();
 	}
 
-	private static ServerPlayer survivalPlayer(GameTestHelper helper) {
+	static ServerPlayer survivalPlayer(GameTestHelper helper) {
 		ServerPlayer player = helper.makeMockServerPlayerInLevel();
 		player.setGameMode(GameType.SURVIVAL);
 		return player;
 	}
 
-	private static ItemStack backpackWith(ItemStack content) {
+	static ItemStack backpackWith(ItemStack content) {
 		ItemStack backpack = new ItemStack(BackpackItems.backpack());
 		backpack.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(List.of(content)));
 		return backpack;
 	}
 
-	private static ItemStack firstStored(ItemStack backpack) {
+	static ItemStack firstStored(ItemStack backpack) {
 		return backpack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY)
 				.nonEmptyItemCopyStream().findFirst().orElse(ItemStack.EMPTY);
 	}
