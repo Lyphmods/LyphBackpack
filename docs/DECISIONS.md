@@ -43,6 +43,13 @@ Pas de code d'intégration avant l'étape 5.
 ## 2026-12-09 — Démarrage d'un serveur dans la CI
 Repris du template du handbook (venu de LyphSleepingBag) : chaque job de la CI démarre un serveur dédié de son loader (`.github/smoke-server.sh`) et échoue s'il n'atteint pas « Done » ou si son journal signale une erreur qui nous concerne. Pourquoi : la compilation ne voit pas les erreurs d'enregistrement, d'états de blocs, ni de recettes et tags JSON, et une session cloud ne peut pas lancer le jeu.
 
+## 2026-12-09 — Étape 1 : composant vanilla, écran à nous, pas encore de niveau
+- Le contenu est le composant **vanilla** `minecraft:container` (celui des boîtes de Shulker) : l'entité de bloc du sac posé le lit et l'écrit d'elle-même, la destruction de l'objet au sol le vide, l'info-bulle l'affiche. Aucun composant à nous pour le contenu.
+- Menu et écran à nous (`BackpackMenu`, `BackpackScreen`) plutôt que ceux du coffre : les cases doivent refuser ce qui ne rentre pas côté client aussi, et la case du sac de couchage (étape 5) demandera une autre disposition. Le constructeur de `MenuType` étant privé en vanilla (ouvert par chaque loader), le type de menu est construit dans le module du loader.
+- Le **niveau** (améliorations) n'est pas ajouté avant l'étape 7 : sans niveau, un sac a 27 cases ; un composant de niveau ajouté plus tard aura 0 par défaut, sans migration.
+- Pas de GameTests pour l'instant : la logique de cette étape tient dans des règles vanilla, et le démarrage du serveur en CI vérifie enregistrements, recette et tag. À reprendre quand une règle à nous mérite un test en jeu (étape 2 ou 3).
+- Pas de package `core` encore : aucune logique pure à cette étape ; on n'y met pas de code artificiel.
+
 ## Ouvert
 - Licence du mod (provisoirement « All Rights Reserved »).
 - Geste pour dormir depuis le sac (SPEC.md §5, proposé : touche N).

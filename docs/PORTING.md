@@ -14,4 +14,11 @@
 | Classe ou méthode | Module | Utilisée par | Pourquoi |
 |---|---|---|---|
 | `net.fabricmc.api.ModInitializer` | fabric | `LyphBackpackFabric` | Point d'entrée Fabric |
-| `net.neoforged.fml.common.Mod` | neoforge | `LyphBackpackNeoForge` | Point d'entrée NeoForge |
+| `net.neoforged.fml.common.Mod` | neoforge | `LyphBackpackNeoForge`, `LyphBackpackNeoForgeClient` | Points d'entrée NeoForge |
+| `DataComponents.CONTAINER`, `ItemContainerContents`, `ItemUtils.onContainerDestroyed` | common | `BackpackItem` | Contenu dans l'objet, vidé si l'objet est détruit |
+| `Item#canFitInsideContainerItems` | common | `BackpackItem`, `BackpackStorage` | Pas de sac dans un conteneur portable |
+| `AbstractContainerMenu` (`addSlot`, `addStandardInventorySlots`, `moveItemStackTo`) | common | `BackpackMenu` | Écran du sac |
+| `AbstractContainerScreen#extractBackground`, `GuiGraphicsExtractor#blit`, `RenderPipelines.GUI_TEXTURED` | common | `BackpackScreen` | Dessin de l'écran (API de rendu de 26.x) |
+| `new MenuType<>(…, FeatureFlags.VANILLA_SET)` | fabric, neoforge | entrées des loaders | Constructeur privé en vanilla, ouvert par les deux loaders |
+| `MenuScreens.register` / `RegisterMenuScreensEvent` | fabric / neoforge | entrées client | Écran du sac |
+| `CreativeModeTabEvents` / `BuildCreativeModeTabContentsEvent` | fabric / neoforge | entrées | Onglet créatif |

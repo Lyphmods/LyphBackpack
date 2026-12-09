@@ -2,15 +2,22 @@
 
 Chaque étape se termine par une CI verte sur les deux loaders et une vérification en jeu par Lyphmeno (IN_GAME_TESTING.md). Comportement attendu : [SPEC.md](SPEC.md).
 
-## Étape en cours : 0. Mise en place
+## Fait : 0. Mise en place
 - [x] Dépôt multiloader (`common/`, `fabric/`, `neoforge/`), Minecraft 26.3
 - [x] CI : un job par loader, démarrage d'un serveur dédié sur chacun, commit-lint
 - [x] Docs de départ et spécification
 - [x] Réponses aux questions ouvertes de la spécification
 - [ ] Vérification en jeu : le mod se charge sur les deux loaders
 
+## Fait : 1. Le sac comme objet (2026-12-09)
+- [x] Objet `lyph_backpack:backpack` (pile de 1), contenu dans le composant vanilla `minecraft:container`
+- [x] Règle « ce qui ne rentre pas » (`BackpackStorage`, tag `lyph_backpack:not_storable`) : pas de sac dans un sac, ni par une boîte de Shulker, ni par un bundle
+- [x] Contenu qui tombe si l'objet au sol est détruit
+- [x] Écran du sac (`BackpackMenu`, `BackpackScreen`, fond de coffre provisoire), ouvrable à partir de l'étape 2
+- [x] Recette provisoire, onglet créatif « Outils et utilitaires », texture provisoire
+- Pas de niveau ni de GameTests à cette étape (DECISIONS.md, 2026-12-09)
+
 ## Étapes suivantes
-1. **Le sac comme objet** : objet, composant de contenu et de niveau, écran de 27 cases, recette provisoire (ouvert en jeu par une commande de test le temps des étapes 2 et 3), règles « ce qui ne rentre pas » dans `core` avec tests. GameTests serveur sur les deux loaders.
 2. **Le sac posé** : bloc et entité de bloc, poser, ouvrir à plusieurs, reprendre, casser et explosion (objet intact), entonnoirs et comparateurs, destruction de l'objet au sol (contenu qui tombe).
 3. **Le sac porté** : abstraction `platform` (attachement, réseau, touches), mettre, retirer, ouvrir avec B, mort et keepInventory, fermeture des écrans devenus invalides.
 4. **Le rendu sur le dos** : couche de rendu du joueur, décalage avec plastron, invisibilité, cape cachée ; synchronisation de l'aspect seulement.

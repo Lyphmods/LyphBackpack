@@ -2,13 +2,13 @@
 
 Vue courte. Le détail est dans [ROADMAP.md](ROADMAP.md), le comportement attendu dans [SPEC.md](SPEC.md). **À mettre à jour à chaque fin de tâche.**
 
-_Dernière mise à jour : 2026-12-08._
+_Dernière mise à jour : 2026-12-09._
 
 ## Priorités
-1. **Étape 1** : le sac comme objet, avec son contenu (ROADMAP.md). LyphSleepingBag est prêt (API version 1) ; son intégration attend l'étape 5.
+1. **Étape 2** : le sac posé (ROADMAP.md). LyphSleepingBag est prêt (API version 1) ; son intégration attend l'étape 5.
 
 ## À vérifier en jeu (Lyphmeno)
-- Le mod se charge sur Fabric et sur NeoForge (IN_GAME_TESTING.md, « Mise en place »).
+- IN_GAME_TESTING.md, « Mise en place » et « Étape 1 », sur les deux loaders.
 
 ## À décider (Lyphmeno)
 - Geste pour dormir depuis le sac (SPEC.md §5, proposé : touche N) : à trancher avant l'étape 5.

@@ -20,6 +20,15 @@ neoforge/      point d'entrée NeoForge, implémentations NeoForge de platform/
 | `LyphBackpackFabric` | fabric | Point d'entrée Fabric (`ModInitializer`) |
 | `LyphBackpackNeoForge` | neoforge | Point d'entrée NeoForge (`@Mod`) |
 | `CoreIsolationTest` | common (test) | Garde-fou : `core` reste en Java pur |
+| `platform.Registrar` | common | Enregistrer une valeur dans un registre, à la manière de chaque loader |
+| `item.BackpackItem` | common | L'objet : refusé dans les conteneurs portables, contenu qui tombe s'il est détruit |
+| `item.BackpackItems` | common | Enregistrement de l'objet, place dans l'onglet créatif |
+| `inventory.BackpackStorage` | common | Ce qu'un sac accepte, taille (27 cases) |
+| `inventory.BackpackSlot` | common | Case de la grille du sac, filtrée par `BackpackStorage` |
+| `inventory.BackpackMenu` | common | Logique de l'écran : grille + inventaire, clic-maj comme un coffre |
+| `inventory.BackpackMenus` | common | Type de menu, construit par le loader (constructeur privé en vanilla) |
+| `client.BackpackScreen` | common (client) | Écran, fond de coffre provisoire |
+| `LyphBackpackFabricClient` / `LyphBackpackNeoForgeClient` | fabric / neoforge | Entrées client : enregistrement de l'écran |
 
 ## Prévu (d'après SPEC.md)
 - `core` : règles d'admission d'un objet dans un sac, niveaux et taille d'inventaire, place nécessaire au sac de couchage, choix de la destination d'un sac retiré (main, inventaire, sol).
