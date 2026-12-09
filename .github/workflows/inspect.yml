@@ -51,11 +51,25 @@ jobs:
           for c in $CLASSES; do
             echo "::group::$c"
             if [ "$MODE" = source ]; then
-              path="${c//.//}"
-              jar=$(while read -r j; do [ -f "$j" ] && unzip -l "$j" "$path.class" >/dev/null 2>&1 && echo "$j" && break; done < classpath.txt)
-              if [ -z "$jar" ]; then echo "NOT FOUND: $c"; echo "::endgroup::"; continue; fi
               rm -rf in out && mkdir in out
-              (cd in && unzip -q -o "$jar" "$path.class" "$path\$*.class" 2>/dev/null; true)
+              # Extracts the class and its inner classes from the first classpath jar that has it.
+              python3 - "$c" <<'PY'
+          import sys, zipfile
+          path = sys.argv[1].replace('.', '/')
+          for jar in open('classpath.txt').read().split():
+              if not jar.endswith('.jar'):
+                  continue
+              try:
+                  z = zipfile.ZipFile(jar)
+              except OSError:
+                  continue
+              names = [n for n in z.namelist() if n == path + '.class' or n.startswith(path + '$')]
+              if names:
+                  for n in names:
+                      z.extract(n, 'in')
+                  break
+          PY
+              if [ -z "$(ls -A in)" ]; then echo "NOT FOUND: $c"; echo "::endgroup::"; continue; fi
               java -jar vineflower.jar -log=WARN in out >/dev/null 2>&1 || true
               find out -name '*.java' -exec cat {} + || echo "DECOMPILE FAILED: $c"
             else
