@@ -9,15 +9,15 @@ _Dernière mise à jour : 2026-12-08._
 | Objet | Forme | Rôle |
 |---|---|---|
 | Sac à dos | Objet (pile de 1) et bloc | Inventaire transportable, porté sur le dos ou posé |
-| Sac de couchage | Objet séparé (16 couleurs), accroché au sac | Dormir n'importe où, sans point de réapparition |
+| Sac de couchage | Objet du mod LyphSleepingBag (optionnel), accroché au sac | Dormir n'importe où, sans point de réapparition |
 
-Visuels provisoires tant que le design n'est pas fait (STYLE.md du handbook) : un même modèle cubique 16×16 sert pour l'objet, le bloc posé et le sac porté.
+Visuels provisoires tant que le design n'est pas fait (STYLE.md du handbook ; référence retenue par Lyphmeno : le sac « Camping Backpack », un add-on Bedrock) : un même modèle cubique 16×16 sert pour l'objet, le bloc posé et le sac porté.
 
 ## 2. Contenu du sac
 - **27 emplacements** (un coffre simple) au départ. La taille vient du **niveau** du sac (composant de données), pour que les améliorations ajoutent des rangées sans changer le format de sauvegarde.
 - Le contenu vit **dans l'objet** (composant de données), comme une boîte de Shulker : il suit le sac quand on le jette, le ramasse, le pose ou le porte.
 - **Ce qui ne rentre pas dans un sac** : les objets que le jeu refuse déjà dans un conteneur portable (boîtes de Shulker, autres sacs à dos : `Item#canFitInsideContainerItems`), plus le tag de données `lyph_backpack:not_storable` (vide par défaut, pour les modpacks). Donc **pas de sac dans un sac**, ni directement, ni par une boîte de Shulker. Le sac ne rentre pas non plus dans un bundle ni dans une boîte de Shulker.
-- Ouvrir le sac affiche l'écran d'un coffre, avec le nom du sac (renommable à l'enclume), plus **une case à part pour le sac de couchage** (§5), qui n'accepte que lui.
+- Ouvrir le sac affiche l'écran d'un coffre, avec le nom du sac (renommable à l'enclume), plus une case pour le sac de couchage si LyphSleepingBag est installé (§5).
 
 ## 3. Porter le sac
 - Le sac porté est **en plus** de l'armure : le plastron, les élytres et le sac coexistent.
@@ -39,18 +39,14 @@ Visuels provisoires tant que le design n'est pas fait (STYLE.md du handbook) : u
 - **Entonnoirs et comparateurs** : le sac posé se comporte comme un coffre (remplissage, vidage, signal).
 - Le sac posé n'est pas un point de réapparition et ne fait rien d'autre.
 
-## 5. Sac de couchage
-- **Objet séparé**, fabriqué à part, en **16 couleurs** (comme les lits). Le sac à dos a **deux recettes** : sans sac de couchage, et avec (sac de couchage blanc par défaut).
-- Il s'accroche dans **la case dédiée** de l'écran du sac (§2) : on peut en ajouter un plus tard à un sac fabriqué sans, ou le changer pour une autre couleur. On le retire de la même façon.
-- Sa couleur se voit sur le sac (porté, posé, en objet).
-- **Dormir** **(proposé)** : avec un sac porté qui a un sac de couchage accroché, une touche (défaut **N**) le déroule au sol devant soi et couche le joueur dedans, en une seule action.
-- Il faut **deux blocs libres** au sol (comme un lit), sur un sol solide, sinon message « pas assez de place ».
-- **Mêmes règles qu'un lit** : seulement la nuit ou par orage, pas de monstre proche, compte pour le pourcentage de joueurs endormis en multijoueur, fait passer la nuit, remet à zéro le compteur des phantoms.
-- **Jamais de point de réapparition** : ni nouveau point, ni message « point de réapparition défini », et le point existant n'est pas touché.
-- **Nether, End** et dimensions où les lits explosent : le sac de couchage refuse simplement (« vous ne pouvez pas dormir ici »), **sans explosion**.
-- **Au réveil** (matin, bouton « quitter le lit », dégâts, déconnexion) : le sac de couchage se réenroule tout seul sur le sac. Le bloc déroulé n'existe que pendant le sommeil : pas de déco, pas de bloc oublié.
-- Un sac de couchage déroulé sans dormeur (après un crash du serveur) disparaît au chargement de son chunk.
-- Personne d'autre ne peut se coucher dans le sac de couchage d'un joueur.
+## 5. Sac de couchage (avec LyphSleepingBag seulement)
+Le sac de couchage est un mod séparé et optionnel, **LyphSleepingBag** (DECISIONS.md, 2026-12-09) : c'est lui qui définit l'objet, ses 16 couleurs et toutes les règles du sommeil. Si LyphSleepingBag est installé :
+- l'écran du sac a une **case dédiée** qui n'accepte qu'un sac de couchage : on en accroche un, on le retire ou on en change la couleur ;
+- le sac de couchage accroché se voit sur le sac (porté, posé, en objet), dans sa couleur ;
+- le sac à dos a une seconde recette, **avec** sac de couchage (recette conditionnelle) ;
+- avec un sac porté qui a un sac de couchage, une touche **(proposé : N)** déroule le sac de couchage et couche le joueur, selon les règles de LyphSleepingBag ; au réveil, il se réenroule sur le sac.
+
+Sans LyphSleepingBag : ni case, ni visuel, ni touche, ni recette. Si on retire LyphSleepingBag d'un monde, les sacs de couchage accrochés sont perdus.
 
 ## 6. Mort du joueur
 - **Sans keepInventory** : le sac porté tombe **comme objet, avec son contenu**, avec le reste de l'inventaire. Il peut donc brûler (§7) ou disparaître au bout de 5 minutes, comme le reste. Une protection (tombe) viendra d'un futur mod Lyph de base, pas de celui-ci.

@@ -18,6 +18,11 @@ Les trois sont soutenus, chacun dans son `compat/` (DECISIONS.md). Ordre si plus
 | **Accessories** (Wisp Forest) | Oui | Oui | Non (dernière : 1.21.10) | Conçu pour les deux loaders, avec des couches de compatibilité Curios et Trinkets ; à reprendre s'il passe en 26.x |
 | Trinkets (original) | Oui | Non | Non (dernière : 1.21.1) | Abandonné |
 
+## Mods Lyph
+| Mod | Dépendance | Ce que la compat ajoute |
+|---|---|---|
+| LyphSleepingBag | Optionnelle | Case dédiée, rendu sur le sac, touche pour dormir, recette conditionnelle (SPEC.md §5) |
+
 ## Mods cibles
 | Mod | Version testée | État | Notes |
 |---|---|---|---|

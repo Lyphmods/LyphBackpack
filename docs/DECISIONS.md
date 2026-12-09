@@ -27,6 +27,10 @@ Le contenu vit dans un composant de données de l'objet, comme une boîte de Shu
 - **Mods d'emplacements** : soutenir les trois (Accessories, Trinkets Updated, Curios) chacun dans son `compat/`, tant que ça reste simple ; sinon on s'en passe, le sac porté sans emplacement restant compatible avec les élytres. En 26.3 : Trinkets Updated et Curios ; Accessories à son passage en 26.x.
 - Idée notée pour plus tard : fusion sac à dos + élytres.
 
+## 2026-12-09 — Le sac de couchage devient un mod séparé : LyphSleepingBag
+Le sac de couchage (objet, couleurs, sommeil sans point de réapparition, réenroulement) vit dans son propre mod, autonome, `Lyphmods/LyphSleepingBag`. LyphBackpack en dépend **de façon optionnelle** : s'il est installé, un package `compat/` ajoute la case dédiée dans l'écran du sac, le rendu sur le sac, la touche pour dormir (qui délègue à LyphSleepingBag) et la recette « sac avec sac de couchage » (recette conditionnelle) ; sinon rien de tout cela n'existe.
+Pourquoi : chaque mod a du sens seul (mods Lyph « de base »), LyphBackpack sort plus vite, et la partie la plus risquée se teste à part. LyphSleepingBag est codé en premier ; la compat vient après, contre son API réelle.
+Conséquence acceptée : retirer LyphSleepingBag d'un monde fait perdre les sacs de couchage accrochés aux sacs (comportement normal de Minecraft quand on retire un mod).
+
 ## Ouvert
-- Geste pour dormir (SPEC.md §5).
 - Licence du mod (provisoirement « All Rights Reserved »).
