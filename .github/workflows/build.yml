@@ -27,6 +27,9 @@ jobs:
         run: chmod +x ./gradlew
       - name: build
         run: ./gradlew :common:build :${{ matrix.loader }}:build
+      - name: start a dedicated server
+        # Catches what compiling cannot: registration, block states, recipe and tag JSON.
+        run: bash .github/smoke-server.sh ${{ matrix.loader }}
       - name: list jar contents
         # Lets a cloud session (which cannot download artifacts) check what the jar ships.
         run: for jar in ${{ matrix.loader }}/build/libs/*.jar; do echo "== $jar"; unzip -l "$jar"; done
