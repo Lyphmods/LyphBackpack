@@ -11,7 +11,8 @@
 	"license": "${license}",
 	"environment": "*",
 	"entrypoints": {
-		"main": ["io.github.lyphmods.backpack.fabric.LyphBackpackFabric"]
+		"main": ["io.github.lyphmods.backpack.fabric.LyphBackpackFabric"],
+		"client": ["io.github.lyphmods.backpack.fabric.LyphBackpackFabricClient"]
 	},
 	"depends": {
 		"fabricloader": ">=${fabric_loader_version}",
