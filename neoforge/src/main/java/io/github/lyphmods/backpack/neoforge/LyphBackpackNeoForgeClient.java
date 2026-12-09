@@ -2,25 +2,36 @@ package io.github.lyphmods.backpack.neoforge;
 
 import io.github.lyphmods.backpack.LyphBackpack;
 import io.github.lyphmods.backpack.client.BackpackKeys;
+import io.github.lyphmods.backpack.client.BackpackLayer;
+import io.github.lyphmods.backpack.client.WornBackpackRendering;
 import io.github.lyphmods.backpack.client.BackpackScreen;
 import io.github.lyphmods.backpack.inventory.BackpackMenus;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.entity.ClientAvatarEntity;
+import net.minecraft.client.renderer.entity.player.AvatarRenderer;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.world.entity.Avatar;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import net.neoforged.neoforge.client.renderstate.AvatarRenderStateModifier;
+import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
-/** NeoForge client entry point: screen, backpack key. */
+/** NeoForge client entry point: screen, backpack key, backpack drawn on the back. */
 @Mod(value = LyphBackpack.MOD_ID, dist = Dist.CLIENT)
 public final class LyphBackpackNeoForgeClient {
 	public LyphBackpackNeoForgeClient(IEventBus modBus) {
 		modBus.addListener(LyphBackpackNeoForgeClient::registerScreens);
 		modBus.addListener(LyphBackpackNeoForgeClient::registerKeys);
+		modBus.addListener(LyphBackpackNeoForgeClient::addLayers);
+		modBus.addListener(LyphBackpackNeoForgeClient::hideCapes);
 		NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) ->
 				BackpackKeys.tick(Minecraft.getInstance(), payload -> ClientPacketDistributor.sendToServer(payload)));
 	}
@@ -33,5 +44,25 @@ public final class LyphBackpackNeoForgeClient {
 		KeyMapping.Category category = new KeyMapping.Category(LyphBackpack.id("backpack"));
 		event.registerCategory(category);
 		event.register(BackpackKeys.create(category));
+	}
+
+	private static void addLayers(EntityRenderersEvent.AddLayers event) {
+		for (var skin : event.getSkins()) {
+			AvatarRenderer<?> renderer = event.getPlayerRenderer(skin);
+			if (renderer != null) {
+				renderer.addLayer(new BackpackLayer(renderer, event.getContext().getBlockModelResolver()));
+			}
+		}
+	}
+
+	private static void hideCapes(RegisterRenderStateModifiersEvent event) {
+		event.registerAvatarEntityModifier(new AvatarRenderStateModifier() {
+			@Override
+			public <T extends Avatar & ClientAvatarEntity> void accept(T avatar, AvatarRenderState state) {
+				if (WornBackpackRendering.hidesCape(state)) {
+					state.showCape = false;
+				}
+			}
+		});
 	}
 }

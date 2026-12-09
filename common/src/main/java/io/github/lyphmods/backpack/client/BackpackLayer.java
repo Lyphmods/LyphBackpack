@@ -1,0 +1,55 @@
+package io.github.lyphmods.backpack.client;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import io.github.lyphmods.backpack.block.BackpackBlocks;
+import net.minecraft.client.model.player.PlayerModel;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.block.BlockModelRenderState;
+import net.minecraft.client.renderer.block.BlockModelResolver;
+import net.minecraft.client.renderer.block.model.BlockDisplayContext;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+
+/**
+ * Draws the worn backpack on the player's back (SPEC.md §3), using the placed backpack's block
+ * model so both always look alike. Follows the body (crouching, swimming), sits a little further
+ * out over a chestplate, and is not drawn on invisible players.
+ */
+public class BackpackLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
+	private static final BlockDisplayContext DISPLAY_CONTEXT = BlockDisplayContext.create();
+	/** Model units are blocks once inside the body part; the body's back is 2 px behind its centre. */
+	private static final float PIXEL = 1.0F / 16.0F;
+	/** Block model: strap side at z = 12 px, height 13 px, centred on x (models/block/backpack.json). */
+	private static final float STRAP_SIDE_Z = 12 * PIXEL;
+	private static final float BACK_Z = 2 * PIXEL;
+	private static final float TOP_GAP = 0.5F * PIXEL;
+	private static final float HEIGHT = 13 * PIXEL;
+	private static final float CHESTPLATE_OFFSET = PIXEL;
+
+	private final BlockModelResolver blockModelResolver;
+
+	public BackpackLayer(RenderLayerParent<AvatarRenderState, PlayerModel> parent, BlockModelResolver blockModelResolver) {
+		super(parent);
+		this.blockModelResolver = blockModelResolver;
+	}
+
+	@Override
+	public void submit(PoseStack poseStack, SubmitNodeCollector collector, int lightCoords, AvatarRenderState state, float yRot, float xRot) {
+		if (state.isInvisible || WornBackpackRendering.appearance(state).isEmpty()) {
+			return;
+		}
+		BlockModelRenderState model = new BlockModelRenderState();
+		blockModelResolver.update(model, BackpackBlocks.block().defaultBlockState(), DISPLAY_CONTEXT);
+
+		poseStack.pushPose();
+		getParentModel().body.translateAndRotate(poseStack);
+		float outward = state.chestEquipment.isEmpty() ? 0.0F : CHESTPLATE_OFFSET;
+		// Entity model space points y down and the player faces -z: flip y (upright) and z (pocket outward).
+		poseStack.translate(-0.5F, TOP_GAP + HEIGHT, BACK_Z + STRAP_SIDE_Z + outward);
+		poseStack.scale(1.0F, -1.0F, -1.0F);
+		model.submit(poseStack, collector, lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
+		poseStack.popPose();
+	}
+}
