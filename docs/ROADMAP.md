@@ -32,8 +32,13 @@ Chaque étape se termine par une CI verte sur les deux loaders et une vérificat
 - [x] Écran du sac porté fermé dès que le sac quitte le dos (pas de duplication)
 - [x] GameTests : mettre et échanger, ouvrir et enregistrer, retirer et fermer l'écran, mort
 
+## Fait : 4. Le rendu sur le dos (2026-12-09)
+- [x] Couche de rendu du joueur (`BackpackLayer`) : le modèle du sac posé, collé au dos, suit le corps (accroupi, nage)
+- [x] Un pixel plus loin avec un plastron ; rien sur un joueur invisible ; cape cachée
+- [x] Sans mixin : enregistrement de couche et cape par les API des deux loaders
+- [x] Captures d'écran en CI (`screenshots.yml`, test client Fabric) : de dos, de face, de côté, avec plastron, accroupi, sac posé
+
 ## Étapes suivantes
-4. **Le rendu sur le dos** : couche de rendu du joueur, décalage avec plastron, invisibilité, cape cachée ; synchronisation de l'aspect seulement.
 5. **Compat LyphSleepingBag** (API version 1, SPEC.md §5) : case dédiée (`isSleepingBag`), rendu sur le sac (`color`, caché si `isInSleepingBag`), touche pour dormir (`trySleep`), `rollUp` si le sac quitte le dos ou le sac de couchage sa case pendant le sommeil, recette conditionnelle, dépendance optionnelle déclarée aux deux loaders.
    - **Décision ouverte, à prendre au début de l'étape** : comment le jar `api` de LyphSleepingBag arrive ici.
      - Copie dans `libs/`, versionnée dans le dépôt : le plus simple, marche hors ligne et en CI ; mise à jour à la main à chaque version de l'API.

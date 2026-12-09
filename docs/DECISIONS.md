@@ -62,6 +62,12 @@ Repris du template du handbook (venu de LyphSleepingBag) : chaque job de la CI d
 - L'écran du sac porté écrit chaque changement dans le sac porté lui-même et n'est valide que tant que **ce même objet** est porté par un joueur vivant : retirer, échanger ou mourir ferme l'écran.
 - Mort : sur NeoForge, le sac est ajouté à la liste des butins de mort (`LivingDropsEvent`), que les mods de tombe récupèrent ; Fabric n'a pas d'équivalent, il est ajouté au monde après la mort.
 
+## 2026-12-09 — Étape 4 : le rendu sur le dos, sans mixin
+- La couche dessine le **modèle de bloc du sac posé** : un seul modèle à faire évoluer avec le design.
+- La couche retrouve le joueur par l'identifiant d'entité de son état de rendu (`AvatarRenderState#id`) et lit l'aspect synchronisé : pas de donnée ajoutée à l'état de rendu, donc ni mixin sur Fabric (qui n'a pas d'événement d'extraction) ni double code.
+- Cape : `LivingEntityFeatureRenderEvents.ALLOW_CAPE_RENDER` (Fabric) et un modificateur d'état de rendu (NeoForge).
+- **Captures d'écran en CI** : `screenshots.yml` (lancé à la main) fait tourner le test client Fabric sous un écran virtuel (Xvfb, OpenGL logiciel de Mesa par EGL : SDL3 ne trouve pas de visuel GLX sur Xvfb) et publie les images sur la branche `screenshots`, réécrite à chaque fois. Exception assumée à la règle « une seule branche `ci-check` » : c'est une branche de résultats, poussée par la CI. Pourquoi : une session cloud ne peut ni lancer le jeu ni télécharger les artefacts de la CI, mais peut lire une branche.
+
 ## Ouvert
 - Licence du mod (provisoirement « All Rights Reserved »).
 - Geste pour dormir depuis le sac (SPEC.md §5, proposé : touche N).

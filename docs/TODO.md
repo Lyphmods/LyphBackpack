@@ -5,10 +5,10 @@ Vue courte. Le détail est dans [ROADMAP.md](ROADMAP.md), le comportement attend
 _Dernière mise à jour : 2026-12-09._
 
 ## Priorités
-1. **Étape 4** : le rendu sur le dos (ROADMAP.md). LyphSleepingBag est prêt (API version 1) ; son intégration attend l'étape 5.
+1. **Étape 5** : compat LyphSleepingBag (ROADMAP.md) ; d'abord décider comment le jar `api` arrive ici. LyphSleepingBag est prêt (API version 1) ; son intégration attend l'étape 5.
 
 ## À vérifier en jeu (Lyphmeno)
-- IN_GAME_TESTING.md, « Mise en place » et étapes 1 à 3, sur les deux loaders.
+- IN_GAME_TESTING.md, « Mise en place » et étapes 1 à 4 (l'étape 4 surtout sur NeoForge), sur les deux loaders.
 
 ## À décider (Lyphmeno)
 - Geste pour dormir depuis le sac (SPEC.md §5, proposé : touche N) : à trancher avant l'étape 5.

@@ -32,3 +32,13 @@ Ce que Lyphmeno doit vérifier lui-même, une section par fonctionnalité, **sur
 - Se déconnecter et revenir : le sac est toujours porté, avec son contenu.
 - Mourir sans keepInventory : le sac tombe avec son contenu. Avec `/gamerule keepInventory true` : il est toujours porté à la réapparition.
 - En multijoueur, un autre joueur ne peut pas ouvrir le sac porté de quelqu'un.
+
+## Étape 4 : le rendu sur le dos (2026-12-09)
+Déjà vu en CI sur Fabric (captures sur la branche `screenshots`) : le sac est collé au dos, poche vers l'extérieur, et suit le corps accroupi. À vérifier en jeu :
+- **Sur NeoForge** aussi (la CI n'y prend pas de captures).
+- En vue à la troisième personne (F5), de dos et de profil ; en nageant et en volant en élytres.
+- Avec un plastron : le sac ne rentre pas dans l'armure.
+- Avec une cape : elle disparaît pendant que le sac est porté, et revient quand on le retire.
+- Effet d'invisibilité : le sac disparaît aussi.
+- En multijoueur : un autre joueur voit le sac sur votre dos.
+- Limite connue : le sac n'apparaît pas en vue à la première personne (comme une armure).

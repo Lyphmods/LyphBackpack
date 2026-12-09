@@ -28,6 +28,9 @@
 | `KeyMapping` (`Category`, `InputConstants.Type.KEYBOARD`), `Minecraft#gui.screen()` | common (client) | `BackpackKeys` | Touche B (en 26.x, l'écran ouvert se lit par `gui.screen()`) |
 | Fabric `KeyMappingHelper`, `ClientTickEvents` / NeoForge `RegisterKeyMappingsEvent`, `ClientTickEvent.Post` | fabric / neoforge | entrées client | Touche B |
 | Fabric `ServerLivingEntityEvents.AFTER_DEATH` / NeoForge `LivingDropsEvent` ; `GameRules.KEEP_INVENTORY` | fabric / neoforge / common | `WornBackpackActions#takeDeathDrop` | Mort |
+| `RenderLayer#submit`, `AvatarRenderState` (`id`, `chestEquipment`, `isInvisible`, `showCape`), `HumanoidModel#body`, `BlockModelResolver`, `BlockModelRenderState#submit`, `BlockDisplayContext.create()` | common (client) | `BackpackLayer`, `WornBackpackRendering` | Rendu sur le dos (API d'extraction/soumission de 26.x) |
+| Fabric `LivingEntityRenderLayerRegistrationCallback`, `LivingEntityFeatureRenderEvents.ALLOW_CAPE_RENDER` / NeoForge `EntityRenderersEvent.AddLayers`, `RegisterRenderStateModifiersEvent#registerAvatarEntityModifier` | fabric / neoforge | entrées client | Couche et cape |
+| Fabric `FabricClientGameTest`, `ClientGameTestContext` | fabric (tests) | `BackpackScreenshotClientGameTest` | Captures |
 | `new MenuType<>(…, FeatureFlags.VANILLA_SET)` | fabric, neoforge | entrées des loaders | Constructeur privé en vanilla, ouvert par les deux loaders |
 | `MenuScreens.register` / `RegisterMenuScreensEvent` | fabric / neoforge | entrées client | Écran du sac |
 | `CreativeModeTabEvents` / `BuildCreativeModeTabContentsEvent` | fabric / neoforge | entrées | Onglet créatif |

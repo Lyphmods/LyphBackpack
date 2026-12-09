@@ -40,7 +40,10 @@ neoforge/      point d'entrée NeoForge, implémentations NeoForge de platform/
 | `network.BackpackKeyPayload` | common | Message client → serveur « touche du sac pressée » |
 | `client.BackpackKeys` | common (client) | Touche B, envoyée à chaque tick client si aucun écran n'est ouvert |
 | `FabricWornBackpackStorage` / `NeoForgeWornBackpackStorage` | fabric / neoforge | Attachements de données de chaque loader |
+| `client.BackpackLayer` | common (client) | Le sac dessiné sur le dos (modèle du bloc), plastron, invisibilité |
+| `client.WornBackpackRendering` | common (client) | Aspect du sac porté d'un joueur affiché, retrouvé par son identifiant ; cape cachée |
 | `PlacedBackpackGameTest`, `WornBackpackGameTest` | fabric (gametest) | GameTests du sac posé et du sac porté |
+| `BackpackScreenshotClientGameTest` | fabric (gametest) | Test client : captures du sac porté et posé (`screenshots.yml`) |
 
 ## Prévu (d'après SPEC.md)
 - `core` : règles d'admission d'un objet dans un sac, niveaux et taille d'inventaire, place nécessaire au sac de couchage, choix de la destination d'un sac retiré (main, inventaire, sol).

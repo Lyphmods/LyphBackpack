@@ -29,6 +29,8 @@ Dans une session cloud, rattacher aussi `Lyphmods/handbook` en lecture et le lir
 ## Travailler sans pouvoir lancer Gradle (session cloud sans réseau)
 - La CI (`.github/workflows/build.yml`) construit Fabric et NeoForge dans deux jobs séparés, sur toute branche. Pousser sur `ci-check` (`git push --force origin HEAD:ci-check`), puis lire le résultat avec `gh api repos/Lyphmods/LyphBackpack/actions/runs?branch=ci-check` et les logs des jobs (`gh api .../actions/jobs/<id>/logs`).
 - La CI démarre aussi un vrai serveur sur chaque loader (`.github/smoke-server.sh`) : elle échoue s'il n'atteint pas « Done » ou si son journal signale une erreur du mod (enregistrement, état de bloc, recette ou tag JSON).
+- Rendu : `screenshots.yml` (lancé à la main : `gh api -X POST repos/Lyphmods/LyphBackpack/actions/workflows/screenshots.yml/dispatches -f ref=ci-check`) fait tourner le test client Fabric et publie ses captures sur la branche `screenshots` ; les lire avec `git fetch origin screenshots:refs/remotes/origin/screenshots` puis `git show origin/screenshots:<nom>.png > <nom>.png`. À faire après tout changement de rendu.
+- Signatures et code de Minecraft : `inspect.yml` (lancé à la main avec `inputs[classes]`, `inputs[mode]=javap|source`, `inputs[project]=common|fabric|neoforge`), puis lire le log du job.
 - Référence d'API : les sources de Fabric API (`git clone --depth 1 -b 26.3 https://github.com/FabricMC/fabric`) et de NeoForge (`git clone --depth 1 -b 26.3.x https://github.com/neoforged/NeoForge`).
 
 ## Fin de tâche
