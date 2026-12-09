@@ -22,7 +22,7 @@ Dans une session cloud, rattacher aussi `Lyphmods/handbook` en lecture et le lir
 
 ## Commandes
 - `./gradlew :common:test` : tests unitaires (rapides, sans Minecraft). **À lancer avant de déclarer une tâche finie.**
-- `./gradlew build` : compilation des trois modules, tests et jars (`fabric/build/libs`, `neoforge/build/libs`).
+- `./gradlew build` : compilation des trois modules, tests JUnit, **GameTests serveur** (`fabric/src/gametest`, sur Fabric : `./gradlew :fabric:runGameTest`) et jars (`fabric/build/libs`, `neoforge/build/libs`).
 - `./gradlew :fabric:runClient` / `:neoforge:runClient` (et `runServer`) : lancer le jeu sur un loader.
 - Sources de Minecraft : celles du module `common` (NeoForm, noms officiels), visibles dans l'IDE. Vérifier une classe ou une méthode plutôt que deviner.
 

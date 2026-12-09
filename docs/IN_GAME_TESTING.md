@@ -13,3 +13,13 @@ Ce que Lyphmeno doit vérifier lui-même, une section par fonctionnalité, **sur
 - Il ne s'empile pas.
 - On ne peut le mettre ni dans un bundle, ni dans une boîte de Shulker.
 - Limite connue : il ne s'ouvre pas encore (étapes 2 et 3).
+
+## Étape 2 : le sac posé (2026-12-09)
+- Accroupi + clic droit sur un bloc, sac en main : le sac est posé, face à soi (modèle provisoire : un pavé brun avec une poche). Clic droit **sans** s'accroupir : rien n'est posé.
+- Clic droit sur le sac posé : l'écran du sac (fond de coffre). Ouvert par deux joueurs en même temps : ils voient le même contenu en direct.
+- Les boîtes de Shulker et les sacs à dos sont refusés dans l'écran (clic et clic-maj).
+- Accroupi, mains vides, clic droit : le sac revient dans l'inventaire avec son contenu.
+- Le casser (main, pioche, explosion de TNT, piston) : un seul objet tombe, et il garde son contenu ; en créatif aussi, s'il n'est pas vide.
+- Posé dans l'eau : il est immergé, l'eau reste.
+- Un entonnoir le remplit et le vide ; un comparateur donne un signal selon son remplissage.
+- Jeté dans la lave avec du contenu : le contenu tombe (et brûle sans doute aussi), le sac disparaît.

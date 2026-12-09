@@ -17,8 +17,14 @@ Chaque étape se termine par une CI verte sur les deux loaders et une vérificat
 - [x] Recette provisoire, onglet créatif « Outils et utilitaires », texture provisoire
 - Pas de niveau ni de GameTests à cette étape (DECISIONS.md, 2026-12-09)
 
+## Fait : 2. Le sac posé (2026-12-09)
+- [x] Bloc `lyph_backpack:backpack` (orienté, immergeable, petite forme) et son entité de bloc
+- [x] Poser accroupi, ouvrir à plusieurs, reprendre accroupi main vide (dans l'inventaire, sur le dos à l'étape 3)
+- [x] Casser, exploser, pousser au piston : un seul objet tombe, avec son contenu (table de butin `copy_components`) ; en créatif aussi s'il n'est pas vide
+- [x] Entonnoirs (même règle que l'écran) et comparateurs
+- [x] GameTests serveur (Fabric) : poser et reprendre, clic droit simple sans poser, casse, entonnoirs, objet détruit
+
 ## Étapes suivantes
-2. **Le sac posé** : bloc et entité de bloc, poser, ouvrir à plusieurs, reprendre, casser et explosion (objet intact), entonnoirs et comparateurs, destruction de l'objet au sol (contenu qui tombe).
 3. **Le sac porté** : abstraction `platform` (attachement, réseau, touches), mettre, retirer, ouvrir avec B, mort et keepInventory, fermeture des écrans devenus invalides.
 4. **Le rendu sur le dos** : couche de rendu du joueur, décalage avec plastron, invisibilité, cape cachée ; synchronisation de l'aspect seulement.
 5. **Compat LyphSleepingBag** (API version 1, SPEC.md §5) : case dédiée (`isSleepingBag`), rendu sur le sac (`color`, caché si `isInSleepingBag`), touche pour dormir (`trySleep`), `rollUp` si le sac quitte le dos ou le sac de couchage sa case pendant le sommeil, recette conditionnelle, dépendance optionnelle déclarée aux deux loaders.

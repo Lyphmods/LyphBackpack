@@ -29,6 +29,10 @@ neoforge/      point d'entrée NeoForge, implémentations NeoForge de platform/
 | `inventory.BackpackMenus` | common | Type de menu, construit par le loader (constructeur privé en vanilla) |
 | `client.BackpackScreen` | common (client) | Écran, fond de coffre provisoire |
 | `LyphBackpackFabricClient` / `LyphBackpackNeoForgeClient` | fabric / neoforge | Entrées client : enregistrement de l'écran |
+| `block.BackpackBlock` | common | Sac posé : poser, ouvrir, reprendre, casser (contenu toujours dans l'objet), eau, comparateur |
+| `block.BackpackBlockEntity` | common | Contenu du sac posé ; passage objet ↔ bloc par le composant `minecraft:container` |
+| `block.BackpackBlocks` | common | Enregistrement du bloc et du type d'entité de bloc |
+| `PlacedBackpackGameTest` | fabric (gametest) | GameTests du sac posé |
 
 ## Prévu (d'après SPEC.md)
 - `core` : règles d'admission d'un objet dans un sac, niveaux et taille d'inventaire, place nécessaire au sac de couchage, choix de la destination d'un sac retiré (main, inventaire, sol).

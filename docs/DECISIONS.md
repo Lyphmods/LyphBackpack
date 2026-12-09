@@ -50,6 +50,12 @@ Repris du template du handbook (venu de LyphSleepingBag) : chaque job de la CI d
 - Pas de GameTests pour l'instant : la logique de cette étape tient dans des règles vanilla, et le démarrage du serveur en CI vérifie enregistrements, recette et tag. À reprendre quand une règle à nous mérite un test en jeu (étape 2 ou 3).
 - Pas de package `core` encore : aucune logique pure à cette étape ; on n'y met pas de code artificiel.
 
+## 2026-12-09 — Étape 2 : le sac posé
+- L'entité de bloc hérite de `BaseContainerBlockEntity` : le composant `minecraft:container` passe tout seul de l'objet au bloc et retour. Sa suppression ne répand jamais le contenu (`preRemoveSideEffects` vide) : il part toujours dans l'objet, par la table de butin (`copy_components`, comme la boîte de Shulker) ou par la reprise en main.
+- Clic droit simple avec le sac en main : rien n'est posé (le geste servira à le mettre sur le dos) ; seul le clic droit accroupi pose.
+- Pistons : le sac posé saute et tombe comme objet (`PushReaction.POPPED`), avec son contenu.
+- **GameTests sur Fabric seulement** (`fabric/src/gametest`, lancés par `./gradlew build`, donc par la CI) : la logique testée est dans `common`, identique sur les deux loaders ; côté NeoForge, le démarrage du serveur en CI vérifie le chargement. Écarté pour l'instant : une seconde infrastructure de tests sur NeoForge.
+
 ## Ouvert
 - Licence du mod (provisoirement « All Rights Reserved »).
 - Geste pour dormir depuis le sac (SPEC.md §5, proposé : touche N).
