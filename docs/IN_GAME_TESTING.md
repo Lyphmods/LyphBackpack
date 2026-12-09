@@ -22,4 +22,13 @@ Ce que Lyphmeno doit vérifier lui-même, une section par fonctionnalité, **sur
 - Le casser (main, pioche, explosion de TNT, piston) : un seul objet tombe, et il garde son contenu ; en créatif aussi, s'il n'est pas vide.
 - Posé dans l'eau : il est immergé, l'eau reste.
 - Un entonnoir le remplit et le vide ; un comparateur donne un signal selon son remplissage.
-- Jeté dans la lave avec du contenu : le contenu tombe (et brûle sans doute aussi), le sac disparaît.
+- Jeté dans la lave avec du contenu : le sac disparaît et son contenu tombe dans la lave.
+
+## Étape 3 : le sac porté (2026-12-09)
+- Clic droit dans le vide, sac en main : il disparaît de la main (porté, mais **pas encore visible** : étape 4). Avec un sac déjà porté : les deux sont échangés.
+- Touche B (Options > Commandes, catégorie « LyphBackpack ») : l'écran du sac porté s'ouvre, avec son contenu. Rien ne se passe si un autre écran est ouvert.
+- Accroupi + B : le sac revient dans la main vide (sinon l'inventaire, sinon au sol).
+- Reprendre un sac posé (accroupi, mains vides) : il va directement sur le dos si le dos est libre.
+- Se déconnecter et revenir : le sac est toujours porté, avec son contenu.
+- Mourir sans keepInventory : le sac tombe avec son contenu. Avec `/gamerule keepInventory true` : il est toujours porté à la réapparition.
+- En multijoueur, un autre joueur ne peut pas ouvrir le sac porté de quelqu'un.

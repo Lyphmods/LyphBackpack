@@ -56,6 +56,12 @@ Repris du template du handbook (venu de LyphSleepingBag) : chaque job de la CI d
 - Pistons : le sac posé saute et tombe comme objet (`PushReaction.POPPED`), avec son contenu.
 - **GameTests sur Fabric seulement** (`fabric/src/gametest`, lancés par `./gradlew build`, donc par la CI) : la logique testée est dans `common`, identique sur les deux loaders ; côté NeoForge, le démarrage du serveur en CI vérifie le chargement. Écarté pour l'instant : une seconde infrastructure de tests sur NeoForge.
 
+## 2026-12-09 — Étape 3 : le sac porté
+- Deux attachements par joueur : le sac complet (sauvegardé, jamais synchronisé) et son **aspect** sans contenu (sauvegardé, synchronisé à tous les clients qui voient le joueur) : les autres voient le sac, pas ce qu'il contient (SPEC.md §3). Les deux sont copiés à la mort, ce qui ne compte qu'avec keepInventory.
+- Le client n'envoie qu'un message sans contenu, « touche du sac pressée » ; le serveur décide d'ouvrir ou de retirer selon que le joueur est accroupi.
+- L'écran du sac porté écrit chaque changement dans le sac porté lui-même et n'est valide que tant que **ce même objet** est porté par un joueur vivant : retirer, échanger ou mourir ferme l'écran.
+- Mort : sur NeoForge, le sac est ajouté à la liste des butins de mort (`LivingDropsEvent`), que les mods de tombe récupèrent ; Fabric n'a pas d'équivalent, il est ajouté au monde après la mort.
+
 ## Ouvert
 - Licence du mod (provisoirement « All Rights Reserved »).
 - Geste pour dormir depuis le sac (SPEC.md §5, proposé : touche N).

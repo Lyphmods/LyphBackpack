@@ -23,6 +23,11 @@
 | `BaseEntityBlock`, `SimpleWaterloggedBlock`, `Shapes.rotateHorizontal`, `updateShape` (8 paramètres), `useWithoutItem`, `playerWillDestroy` | common | `BackpackBlock` | Sac posé |
 | Table de butin `minecraft:copy_components` (champ `modifier`) | common (données) | `loot_table/blocks/backpack.json` | Objet qui garde son contenu |
 | `fabricApi.configureTests`, `net.fabricmc.fabric.api.gametest.v1.GameTest`, `GameTestHelper#makeMockServerPlayerInLevel` (déprécié, à remplacer s'il disparaît) | fabric (tests) | `PlacedBackpackGameTest` | GameTests |
+| Fabric `AttachmentRegistry` (`persistent`, `copyOnDeath`, `syncWith`) / NeoForge `AttachmentType.builder` (`serialize`, `copyOnDeath`, `sync`) | fabric / neoforge | `*WornBackpackStorage` | Sac porté |
+| Fabric `PayloadTypeRegistry.serverboundPlay`, `ServerPlayNetworking`, `ClientPlayNetworking` / NeoForge `RegisterPayloadHandlersEvent`, `ClientPacketDistributor` | fabric / neoforge | entrées | Touche du sac |
+| `KeyMapping` (`Category`, `InputConstants.Type.KEYBOARD`), `Minecraft#gui.screen()` | common (client) | `BackpackKeys` | Touche B (en 26.x, l'écran ouvert se lit par `gui.screen()`) |
+| Fabric `KeyMappingHelper`, `ClientTickEvents` / NeoForge `RegisterKeyMappingsEvent`, `ClientTickEvent.Post` | fabric / neoforge | entrées client | Touche B |
+| Fabric `ServerLivingEntityEvents.AFTER_DEATH` / NeoForge `LivingDropsEvent` ; `GameRules.KEEP_INVENTORY` | fabric / neoforge / common | `WornBackpackActions#takeDeathDrop` | Mort |
 | `new MenuType<>(…, FeatureFlags.VANILLA_SET)` | fabric, neoforge | entrées des loaders | Constructeur privé en vanilla, ouvert par les deux loaders |
 | `MenuScreens.register` / `RegisterMenuScreensEvent` | fabric / neoforge | entrées client | Écran du sac |
 | `CreativeModeTabEvents` / `BuildCreativeModeTabContentsEvent` | fabric / neoforge | entrées | Onglet créatif |

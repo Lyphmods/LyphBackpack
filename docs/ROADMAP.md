@@ -24,8 +24,15 @@ Chaque étape se termine par une CI verte sur les deux loaders et une vérificat
 - [x] Entonnoirs (même règle que l'écran) et comparateurs
 - [x] GameTests serveur (Fabric) : poser et reprendre, clic droit simple sans poser, casse, entonnoirs, objet détruit
 
+## Fait : 3. Le sac porté (2026-12-09)
+- [x] Stockage sur le joueur par les attachements de données de chaque loader (`WornBackpackStorage`), aspect sans contenu synchronisé aux autres joueurs
+- [x] Mettre : clic droit sac en main (échange avec le sac déjà porté) ; reprendre un sac posé le met sur le dos s'il est libre
+- [x] Touche B : ouvrir ; accroupi + B : retirer (main vide, sinon inventaire, sinon au sol)
+- [x] Mort sans keepInventory : le sac tombe avec son contenu (sur NeoForge par la liste des butins de mort, pour les mods de tombe) ; avec keepInventory : gardé
+- [x] Écran du sac porté fermé dès que le sac quitte le dos (pas de duplication)
+- [x] GameTests : mettre et échanger, ouvrir et enregistrer, retirer et fermer l'écran, mort
+
 ## Étapes suivantes
-3. **Le sac porté** : abstraction `platform` (attachement, réseau, touches), mettre, retirer, ouvrir avec B, mort et keepInventory, fermeture des écrans devenus invalides.
 4. **Le rendu sur le dos** : couche de rendu du joueur, décalage avec plastron, invisibilité, cape cachée ; synchronisation de l'aspect seulement.
 5. **Compat LyphSleepingBag** (API version 1, SPEC.md §5) : case dédiée (`isSleepingBag`), rendu sur le sac (`color`, caché si `isInSleepingBag`), touche pour dormir (`trySleep`), `rollUp` si le sac quitte le dos ou le sac de couchage sa case pendant le sommeil, recette conditionnelle, dépendance optionnelle déclarée aux deux loaders.
    - **Décision ouverte, à prendre au début de l'étape** : comment le jar `api` de LyphSleepingBag arrive ici.

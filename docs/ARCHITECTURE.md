@@ -6,7 +6,8 @@ Organisation multiloader (handbook, ENGINEERING.md ; DECISIONS.md, « Organisati
 build-logic/   plugins Gradle partagés : lyph-common (Java, jar, métadonnées), lyph-loader (compile common dans le jar du loader)
 common/        Minecraft vanilla (NeoForm), aucun import de loader
   core/        Java pur, testé par JUnit (CoreIsolationTest vérifie l'absence d'import Minecraft ou loader)
-  platform/    interfaces que chaque loader implémente (attachement, réseau, touches, enregistrements) — à venir, étape 3
+  platform/    `Registrar` : enregistrer dans un registre à la manière du loader
+  worn/        sac porté : stockage (interface implémentée par chaque loader), actions, contenu ouvert
   client/      code client uniquement (rendu, écrans, touches)
   compat/      mods d'emplacements, chargés seulement s'ils sont présents — à venir, étape 6
 fabric/        point d'entrée Fabric, implémentations Fabric de platform/
@@ -32,7 +33,14 @@ neoforge/      point d'entrée NeoForge, implémentations NeoForge de platform/
 | `block.BackpackBlock` | common | Sac posé : poser, ouvrir, reprendre, casser (contenu toujours dans l'objet), eau, comparateur |
 | `block.BackpackBlockEntity` | common | Contenu du sac posé ; passage objet ↔ bloc par le composant `minecraft:container` |
 | `block.BackpackBlocks` | common | Enregistrement du bloc et du type d'entité de bloc |
-| `PlacedBackpackGameTest` | fabric (gametest) | GameTests du sac posé |
+| `worn.WornBackpackStorage` | common | Où le sac porté est gardé (implémenté par chaque loader) |
+| `worn.WornBackpacks` | common | Point d'accès unique au sac porté (et, plus tard, aux mods d'emplacements) |
+| `worn.WornBackpackActions` | common | Mettre, ouvrir, retirer, mort ; appliqué côté serveur |
+| `worn.WornBackpackContainer` | common | Contenu du sac porté pendant que son écran est ouvert, écrit à chaque changement |
+| `network.BackpackKeyPayload` | common | Message client → serveur « touche du sac pressée » |
+| `client.BackpackKeys` | common (client) | Touche B, envoyée à chaque tick client si aucun écran n'est ouvert |
+| `FabricWornBackpackStorage` / `NeoForgeWornBackpackStorage` | fabric / neoforge | Attachements de données de chaque loader |
+| `PlacedBackpackGameTest`, `WornBackpackGameTest` | fabric (gametest) | GameTests du sac posé et du sac porté |
 
 ## Prévu (d'après SPEC.md)
 - `core` : règles d'admission d'un objet dans un sac, niveaux et taille d'inventaire, place nécessaire au sac de couchage, choix de la destination d'un sac retiré (main, inventaire, sol).
