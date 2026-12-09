@@ -25,7 +25,7 @@ jobs:
       - name: install a virtual display and software OpenGL
         run: sudo apt-get update -q && sudo apt-get install -yq xvfb mesa-utils libgl1-mesa-dri
       - name: run the client gametest
-        run: chmod +x ./gradlew && xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew :fabric:runClientGameTest
+        run: chmod +x ./gradlew && timeout 900 xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew :fabric:runClientGameTest --console=plain 2>&1 | tee client.log | grep -vE "^\s+at " | tail -n 300
       - name: publish the screenshots
         if: always()
         run: |
