@@ -1,0 +1,37 @@
+# Manually triggered: runs the Fabric client GameTest under a virtual display and publishes its
+# screenshots on the `screenshots` branch, so a cloud session (which cannot open the game nor
+# download artifacts) can look at the rendering with git:
+#   gh api -X POST repos/Lyphmods/LyphBackpack/actions/workflows/screenshots.yml/dispatches -f ref=ci-check
+#   git fetch origin screenshots && git show origin/screenshots:<name>.png > <name>.png
+name: screenshots
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: setup gradle
+        uses: gradle/actions/setup-gradle@v6
+      - name: install a virtual display and software OpenGL
+        run: sudo apt-get update -q && sudo apt-get install -yq xvfb mesa-utils libgl1-mesa-dri
+      - name: run the client gametest
+        run: chmod +x ./gradlew && xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew :fabric:runClientGameTest
+      - name: publish the screenshots
+        if: always()
+        run: |
+          dir=$(find fabric -type d -name screenshots -path '*clientGameTest*' | head -1)
+          if [ -z "$dir" ]; then echo "no screenshots"; exit 0; fi
+          cd "$dir"
+          git init -q && git checkout -q -b screenshots
+          git add . && git -c user.name=Lyphmeno -c user.email=Lyphmeno@users.noreply.github.com commit -qm "chore: client gametest screenshots of ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" screenshots
