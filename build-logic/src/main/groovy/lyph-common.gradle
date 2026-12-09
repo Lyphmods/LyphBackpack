@@ -45,6 +45,7 @@ processResources {
 // Used by .github/workflows/inspect.yml to look up Minecraft and loader classes from a cloud session.
 tasks.register('printCompileClasspath') {
 	def classpath = sourceSets.main.compileClasspath
+	inputs.files(classpath) // builds generated jars such as common's vanilla Minecraft first
 	doLast {
 		classpath.files.each { println it }
 	}

@@ -37,7 +37,7 @@ jobs:
       - name: setup gradle
         uses: gradle/actions/setup-gradle@v6
       - name: resolve classpath
-        run: chmod +x ./gradlew && ./gradlew -q ":${{ inputs.project }}:printCompileClasspath" > classpath.txt && cat classpath.txt
+        run: chmod +x ./gradlew && ./gradlew -q ":${{ inputs.project }}:printCompileClasspath" > classpath.txt && wc -l classpath.txt
       - name: inspect
         env:
           CLASSES: ${{ inputs.classes }}
