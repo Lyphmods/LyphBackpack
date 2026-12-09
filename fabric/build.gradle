@@ -44,3 +44,14 @@ sourceSets.configureEach {
 		}
 	}
 }
+
+fabricApi {
+	configureTests {
+		// Server GameTests in src/gametest (Fabric only: the logic they cover is common code),
+		// run headless by `./gradlew build`, and so by the CI.
+		createSourceSet = true
+		modId = 'lyph_backpack_test'
+		enableGameTests = true
+		eula = true
+	}
+}
