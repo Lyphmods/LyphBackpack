@@ -23,11 +23,14 @@ jobs:
       - name: setup gradle
         uses: gradle/actions/setup-gradle@v6
       - name: install a virtual display and software OpenGL
-        run: sudo apt-get update -q && sudo apt-get install -yq xvfb mesa-utils libgl1-mesa-dri
+        run: sudo apt-get update -q && sudo apt-get install -yq xvfb mesa-utils libgl1-mesa-dri libegl1 libegl-mesa0
       - name: run the client gametest
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
           MESA_GL_VERSION_OVERRIDE: '4.6'
+          # SDL3 finds no GLX visual on Xvfb: go through Mesa's EGL instead.
+          SDL_VIDEO_FORCE_EGL: '1'
+          SDL_VIDEO_X11_FORCE_EGL: '1'
         run: chmod +x ./gradlew && timeout 600 xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX +render -noreset" ./gradlew :fabric:runClientGameTest --console=plain 2>&1 | tee client.log | grep -vE "^\s+at " | tail -n 300
       - name: publish the screenshots
         if: always()
