@@ -4,14 +4,22 @@ import io.github.lyphmods.backpack.LyphBackpack;
 import io.github.lyphmods.backpack.block.BackpackBlocks;
 import io.github.lyphmods.backpack.inventory.BackpackMenus;
 import io.github.lyphmods.backpack.item.BackpackItems;
+import io.github.lyphmods.backpack.network.BackpackKeyPayload;
+import io.github.lyphmods.backpack.worn.WornBackpackActions;
+import io.github.lyphmods.backpack.worn.WornBackpacks;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
 
-/** Fabric entry point: registers the common content directly, then hands over to the common code. */
+/** Fabric entry point: registers the common content and wires Fabric's events to the common code. */
 public final class LyphBackpackFabric implements ModInitializer {
 	@Override
 	public void onInitialize() {
@@ -22,6 +30,18 @@ public final class LyphBackpackFabric implements ModInitializer {
 				factory -> new MenuType<>(factory::create, FeatureFlags.VANILLA_SET));
 		CreativeModeTabEvents.modifyOutputEvent(BackpackItems.CREATIVE_TAB)
 				.register(output -> output.insertAfter(BackpackItems.creativeTabAnchor(), BackpackItems.backpack()));
+
+		WornBackpacks.install(new FabricWornBackpackStorage());
+		PayloadTypeRegistry.serverboundPlay().register(BackpackKeyPayload.TYPE, BackpackKeyPayload.STREAM_CODEC);
+		ServerPlayNetworking.registerGlobalReceiver(BackpackKeyPayload.TYPE, (payload, context) -> WornBackpackActions.onKey(context.player()));
+		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
+			if (entity instanceof ServerPlayer player) {
+				ItemEntity drop = WornBackpackActions.takeDeathDrop(player);
+				if (drop != null) {
+					player.level().addFreshEntity(drop);
+				}
+			}
+		});
 		LyphBackpack.init();
 	}
 }

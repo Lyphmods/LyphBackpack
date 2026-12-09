@@ -1,5 +1,7 @@
 {
   "item.lyph_backpack.backpack": "Sac à dos",
   "container.lyph_backpack.backpack": "Sac à dos",
-  "block.lyph_backpack.backpack": "Sac à dos"
+  "block.lyph_backpack.backpack": "Sac à dos",
+  "key.lyph_backpack.backpack": "Ouvrir / retirer le sac (accroupi)",
+  "key.category.lyph_backpack.backpack": "LyphBackpack"
 }

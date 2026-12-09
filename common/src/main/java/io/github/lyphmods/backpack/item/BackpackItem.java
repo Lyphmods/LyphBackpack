@@ -1,6 +1,11 @@
 package io.github.lyphmods.backpack.item;
 
+import io.github.lyphmods.backpack.worn.WornBackpackActions;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Block;
@@ -31,5 +36,14 @@ public class BackpackItem extends BlockItem {
 			return InteractionResult.PASS;
 		}
 		return super.useOn(context);
+	}
+
+	/** Right-click in the air (or on a block, not sneaking): wear it (SPEC.md §3). */
+	@Override
+	public InteractionResult use(Level level, Player player, InteractionHand hand) {
+		if (player instanceof ServerPlayer serverPlayer) {
+			WornBackpackActions.equipFromHand(serverPlayer, hand);
+		}
+		return InteractionResult.SUCCESS;
 	}
 }

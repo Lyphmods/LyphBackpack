@@ -1,6 +1,7 @@
 package io.github.lyphmods.backpack.block;
 
 import io.github.lyphmods.backpack.item.BackpackItems;
+import io.github.lyphmods.backpack.worn.WornBackpacks;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -74,7 +75,7 @@ public class BackpackBlock extends BaseEntityBlock implements SimpleWaterloggedB
 		return new BackpackBlockEntity(pos, state);
 	}
 
-	/** Open it, or, sneaking with empty hands, pick it back up. */
+	/** Open it, or, sneaking with empty hands, pick it back up: onto the back if free, else into the inventory. */
 	@Override
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
 		if (level instanceof ServerLevel serverLevel && level.getBlockEntity(pos) instanceof BackpackBlockEntity backpack) {
@@ -91,7 +92,9 @@ public class BackpackBlock extends BaseEntityBlock implements SimpleWaterloggedB
 		ItemStack stack = backpack.toItemStack();
 		level.removeBlock(pos, false);
 		level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.4F, 1.0F);
-		if (!player.addItem(stack)) {
+		if (!WornBackpacks.isWearing(player)) {
+			WornBackpacks.set(player, stack);
+		} else if (!player.addItem(stack)) {
 			player.spawnAtLocation(level, stack);
 		}
 	}
