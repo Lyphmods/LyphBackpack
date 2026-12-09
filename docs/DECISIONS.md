@@ -32,5 +32,15 @@ Le sac de couchage (objet, couleurs, sommeil sans point de réapparition, réenr
 Pourquoi : chaque mod a du sens seul (mods Lyph « de base »), LyphBackpack sort plus vite, et la partie la plus risquée se teste à part. LyphSleepingBag est codé en premier ; la compat vient après, contre son API réelle.
 Conséquence acceptée : retirer LyphSleepingBag d'un monde fait perdre les sacs de couchage accrochés aux sacs (comportement normal de Minecraft quand on retire un mod).
 
+## 2026-12-09 — Intégration de LyphSleepingBag par son API version 1
+LyphSleepingBag est prêt (étapes 1 à 3, CI verte sur les deux loaders). LyphBackpack l'utilise **uniquement** par son API publique, `io.github.lyphmods.sleepingbag.api.SleepingBags` (`isSleepingBag`, `color`, `trySleep`, `isInSleepingBag`, `rollUp`, `SleepResult`), selon son docs/API.md :
+- compilation contre le jar `api` de LyphSleepingBag en `compileOnly`, jamais inclus dans notre jar ;
+- **une seule classe de compat** importe l'API (`compat/sleepingbag/SleepingBagCompat`), chargée seulement après `isModLoaded("lyph_sleepingbag")` (Fabric) / `ModList.get().isLoaded("lyph_sleepingbag")` (NeoForge), l'identifiant écrit en texte ;
+- dépendance déclarée optionnelle : `suggests` (Fabric), `type = "optional"` (NeoForge).
+L'objet sac de couchage reste dans la case du sac à dos pendant le sommeil (choix de LyphSleepingBag, « L'objet ne quitte jamais l'inventaire ») : aucune logique de retour au réveil chez nous. Nous appelons `rollUp` si, pendant que le porteur dort, le sac à dos quitte le dos ou est posé, ou si le sac de couchage quitte sa case. Le rouleau est caché sur le sac quand `isInSleepingBag` est vrai.
+Pas de code d'intégration avant l'étape 5.
+
 ## Ouvert
 - Licence du mod (provisoirement « All Rights Reserved »).
+- Geste pour dormir depuis le sac (SPEC.md §5, proposé : touche N).
+- Comment le jar `api` de LyphSleepingBag arrive dans LyphBackpack (ROADMAP.md, étape 5).

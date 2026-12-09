@@ -21,7 +21,7 @@ Les trois sont soutenus, chacun dans son `compat/` (DECISIONS.md). Ordre si plus
 ## Mods Lyph
 | Mod | Dépendance | Ce que la compat ajoute |
 |---|---|---|
-| LyphSleepingBag | Optionnelle | Case dédiée, rendu sur le sac, touche pour dormir, recette conditionnelle (SPEC.md §5) |
+| LyphSleepingBag | Optionnelle (`suggests` / `optional`), API version 1, jar `api` en `compileOnly` | Case dédiée, rendu sur le sac, touche pour dormir, `rollUp`, recette conditionnelle (SPEC.md §5) ; une seule classe importe l'API |
 
 ## Mods cibles
 | Mod | Version testée | État | Notes |

@@ -14,7 +14,12 @@ Chaque étape se termine par une CI verte sur les deux loaders et une vérificat
 2. **Le sac posé** : bloc et entité de bloc, poser, ouvrir à plusieurs, reprendre, casser et explosion (objet intact), entonnoirs et comparateurs, destruction de l'objet au sol (contenu qui tombe).
 3. **Le sac porté** : abstraction `platform` (attachement, réseau, touches), mettre, retirer, ouvrir avec B, mort et keepInventory, fermeture des écrans devenus invalides.
 4. **Le rendu sur le dos** : couche de rendu du joueur, décalage avec plastron, invisibilité, cape cachée ; synchronisation de l'aspect seulement.
-5. **Compat LyphSleepingBag** (après que LyphSleepingBag existe) : case dédiée, rendu sur le sac, touche pour dormir, recette conditionnelle.
+5. **Compat LyphSleepingBag** (API version 1, SPEC.md §5) : case dédiée (`isSleepingBag`), rendu sur le sac (`color`, caché si `isInSleepingBag`), touche pour dormir (`trySleep`), `rollUp` si le sac quitte le dos ou le sac de couchage sa case pendant le sommeil, recette conditionnelle, dépendance optionnelle déclarée aux deux loaders.
+   - **Décision ouverte, à prendre au début de l'étape** : comment le jar `api` de LyphSleepingBag arrive ici.
+     - Copie dans `libs/`, versionnée dans le dépôt : le plus simple, marche hors ligne et en CI ; mise à jour à la main à chaque version de l'API.
+     - Version GitHub de LyphSleepingBag, téléchargée par Gradle : pas de binaire dans le dépôt ; demande des versions publiées, et un jeton en CI tant que le dépôt est privé.
+     - Maven de Modrinth (`maven.modrinth.com`) : la manière habituelle entre mods ; seulement une fois LyphSleepingBag publié sur Modrinth, qui sert le jar complet du mod et pas le jar `api` (compiler contre le jar complet en `compileOnly` reste possible).
+   - À vérifier : une recette avec les conditions des deux loaders (`fabric:load_conditions` et `neoforge:conditions`) dans le même JSON de `common/`.
 6. **Mods d'emplacements** (`compat/`) : Trinkets Updated (deux loaders) et Curios (NeoForge) ; Accessories à son passage en 26.x.
 7. **Améliorations** : thème et recettes avec le design ; niveaux 36 → 54 cases.
 8. **Visuels définitifs** (design de Lyphmeno et de sa compagne).
