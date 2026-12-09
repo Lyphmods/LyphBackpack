@@ -40,13 +40,18 @@ Visuels provisoires tant que le design n'est pas fait (STYLE.md du handbook ; r�
 - Le sac posé n'est pas un point de réapparition et ne fait rien d'autre.
 
 ## 5. Sac de couchage (avec LyphSleepingBag seulement)
-Le sac de couchage est un mod séparé et optionnel, **LyphSleepingBag** (DECISIONS.md, 2026-12-09) : c'est lui qui définit l'objet, ses 16 couleurs et toutes les règles du sommeil. Si LyphSleepingBag est installé :
-- l'écran du sac a une **case dédiée** qui n'accepte qu'un sac de couchage : on en accroche un, on le retire ou on en change la couleur ;
-- le sac de couchage accroché se voit sur le sac (porté, posé, en objet), dans sa couleur ;
-- le sac à dos a une seconde recette, **avec** sac de couchage (recette conditionnelle) ;
-- avec un sac porté qui a un sac de couchage, une touche **(proposé : N)** déroule le sac de couchage et couche le joueur, selon les règles de LyphSleepingBag ; au réveil, il se réenroule sur le sac.
+Le sac de couchage est un mod séparé et optionnel, **LyphSleepingBag** (DECISIONS.md, 2026-12-09) : c'est lui qui définit l'objet (16 couleurs, tag `lyph_sleepingbag:sleeping_bags`) et toutes les règles du sommeil (règle du lit de paille de 26.3 : jamais de point de réapparition, refus sans explosion dans le Nether et l'End). LyphBackpack passe uniquement par son API publique, version 1 (`io.github.lyphmods.sleepingbag.api.SleepingBags`, voir le docs/API.md de LyphSleepingBag).
 
-Sans LyphSleepingBag : ni case, ni visuel, ni touche, ni recette. Si on retire LyphSleepingBag d'un monde, les sacs de couchage accrochés sont perdus.
+Si LyphSleepingBag est installé :
+- **Case dédiée** dans l'écran du sac : n'accepte qu'un objet pour lequel `SleepingBags.isSleepingBag(stack)` est vrai. On y accroche un sac de couchage, on l'en retire, on en change la couleur. L'objet accroché est gardé dans le composant de données du sac à dos, avec le contenu : il suit le sac partout (porté, posé, jeté, mort).
+- **Rendu** : le rouleau se dessine sur le sac (porté, posé, en objet) dans la couleur donnée par `SleepingBags.color(stack)`. Pendant que le porteur dort, `SleepingBags.isInSleepingBag(player)` est vrai (côté client aussi, sans réseau) et le rouleau est caché sur le sac.
+- **Dormir** : avec un sac porté qui a un sac de couchage accroché, une touche **(proposé : N)** envoie « dormir » au serveur, qui appelle `SleepingBags.trySleep(player, objet de la case)`. LyphSleepingBag déroule le sac de couchage aux pieds du joueur, dans la direction de son regard, applique toutes les règles et affiche lui-même les messages de refus. LyphBackpack ne gère aucun message ni aucune règle de sommeil.
+- **L'objet ne quitte jamais la case** pendant le sommeil (`trySleep` le lit seulement) : au réveil, il n'y a rien à rendre, le sac de couchage est « réenroulé sur le sac » sans rien faire.
+- **Sac à dos retiré ou posé pendant le sommeil** (commande, autre mod, mod d'emplacements) **ou sac de couchage retiré de sa case** : LyphBackpack appelle `SleepingBags.rollUp(player)`, qui réveille le joueur et réenroule le sac déroulé. Un joueur qui dort ne peut pas lui-même ouvrir, retirer ou poser son sac ; ce cas vient donc toujours de l'extérieur.
+- **Recette « sac avec sac de couchage »** : sac à dos + n'importe quel sac de couchage du tag, résultat avec ce sac de couchage accroché (sa couleur est gardée). Recette conditionnelle, active seulement si LyphSleepingBag est chargé.
+- Le mod est déclaré comme dépendance **optionnelle** (`suggests` sur Fabric, `type = "optional"` sur NeoForge).
+
+Sans LyphSleepingBag : ni case, ni rendu, ni touche, ni recette, et aucune classe de l'API n'est chargée. Si on retire LyphSleepingBag d'un monde, les sacs de couchage accrochés sont perdus (comportement normal de Minecraft quand on retire un mod).
 
 ## 6. Mort du joueur
 - **Sans keepInventory** : le sac porté tombe **comme objet, avec son contenu**, avec le reste de l'inventaire. Il peut donc brûler (§7) ou disparaître au bout de 5 minutes, comme le reste. Une protection (tombe) viendra d'un futur mod Lyph de base, pas de celui-ci.
