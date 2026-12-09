@@ -40,6 +40,9 @@ LyphSleepingBag est prêt (étapes 1 à 3, CI verte sur les deux loaders). LyphB
 L'objet sac de couchage reste dans la case du sac à dos pendant le sommeil (choix de LyphSleepingBag, « L'objet ne quitte jamais l'inventaire ») : aucune logique de retour au réveil chez nous. Nous appelons `rollUp` si, pendant que le porteur dort, le sac à dos quitte le dos ou est posé, ou si le sac de couchage quitte sa case. Le rouleau est caché sur le sac quand `isInSleepingBag` est vrai.
 Pas de code d'intégration avant l'étape 5.
 
+## 2026-12-09 — Démarrage d'un serveur dans la CI
+Repris du template du handbook (venu de LyphSleepingBag) : chaque job de la CI démarre un serveur dédié de son loader (`.github/smoke-server.sh`) et échoue s'il n'atteint pas « Done » ou si son journal signale une erreur qui nous concerne. Pourquoi : la compilation ne voit pas les erreurs d'enregistrement, d'états de blocs, ni de recettes et tags JSON, et une session cloud ne peut pas lancer le jeu.
+
 ## Ouvert
 - Licence du mod (provisoirement « All Rights Reserved »).
 - Geste pour dormir depuis le sac (SPEC.md §5, proposé : touche N).

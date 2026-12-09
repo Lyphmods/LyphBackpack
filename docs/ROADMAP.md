@@ -4,7 +4,7 @@ Chaque étape se termine par une CI verte sur les deux loaders et une vérificat
 
 ## Étape en cours : 0. Mise en place
 - [x] Dépôt multiloader (`common/`, `fabric/`, `neoforge/`), Minecraft 26.3
-- [x] CI : un job par loader, commit-lint
+- [x] CI : un job par loader, démarrage d'un serveur dédié sur chacun, commit-lint
 - [x] Docs de départ et spécification
 - [x] Réponses aux questions ouvertes de la spécification
 - [ ] Vérification en jeu : le mod se charge sur les deux loaders
