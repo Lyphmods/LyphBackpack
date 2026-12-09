@@ -41,3 +41,11 @@ processResources {
 		expand expandProps
 	}
 }
+
+// Used by .github/workflows/inspect.yml to look up Minecraft and loader classes from a cloud session.
+tasks.register('printCompileClasspath') {
+	def classpath = sourceSets.main.compileClasspath
+	doLast {
+		classpath.files.each { println it }
+	}
+}

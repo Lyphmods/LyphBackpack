@@ -1,0 +1,65 @@
+# Manually triggered: prints the API (javap) or the decompiled source (Vineflower) of Minecraft and
+# loader classes, so a cloud session can read real 26.x code without running Gradle itself:
+#   gh api -X POST repos/Lyphmods/LyphBackpack/actions/workflows/inspect.yml/dispatches -f ref=main \
+#     -f 'inputs[classes]=net.minecraft.world.item.Item' -f 'inputs[mode]=source' -f 'inputs[project]=common'
+# then read the job log (gh api .../actions/jobs/<id>/logs).
+name: inspect
+on:
+  workflow_dispatch:
+    inputs:
+      classes:
+        description: 'Space-separated fully qualified class names'
+        required: true
+      mode:
+        description: 'javap (signatures) or source (decompiled with Vineflower)'
+        required: false
+        default: 'javap'
+      project:
+        description: 'Classpath to search: common (vanilla), fabric or neoforge'
+        required: false
+        default: 'common'
+      flags:
+        description: 'javap flags'
+        required: false
+        default: '-public'
+
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: setup gradle
+        uses: gradle/actions/setup-gradle@v6
+      - name: resolve classpath
+        run: chmod +x ./gradlew && ./gradlew -q ":${{ inputs.project }}:printCompileClasspath" > classpath.txt && wc -l classpath.txt
+      - name: inspect
+        env:
+          CLASSES: ${{ inputs.classes }}
+          MODE: ${{ inputs.mode }}
+          FLAGS: ${{ inputs.flags }}
+        run: |
+          CP=$(paste -sd: classpath.txt)
+          if [ "$MODE" = source ]; then
+            curl -sSLo vineflower.jar https://repo1.maven.org/maven2/org/vineflower/vineflower/1.11.1/vineflower-1.11.1.jar
+          fi
+          for c in $CLASSES; do
+            echo "::group::$c"
+            if [ "$MODE" = source ]; then
+              path="${c//.//}"
+              jar=$(while read -r j; do [ -f "$j" ] && unzip -l "$j" "$path.class" >/dev/null 2>&1 && echo "$j" && break; done < classpath.txt)
+              if [ -z "$jar" ]; then echo "NOT FOUND: $c"; echo "::endgroup::"; continue; fi
+              rm -rf in out && mkdir in out
+              (cd in && unzip -q -o "$jar" "$path.class" "$path\$*.class" 2>/dev/null; true)
+              java -jar vineflower.jar -log=WARN in out >/dev/null 2>&1 || true
+              find out -name '*.java' -exec cat {} + || echo "DECOMPILE FAILED: $c"
+            else
+              javap $FLAGS -cp "$CP" "$c" || echo "NOT FOUND: $c"
+            fi
+            echo "::endgroup::"
+          done
