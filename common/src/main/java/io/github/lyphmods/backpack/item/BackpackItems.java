@@ -1,6 +1,7 @@
 package io.github.lyphmods.backpack.item;
 
 import io.github.lyphmods.backpack.LyphBackpack;
+import io.github.lyphmods.backpack.block.BackpackBlocks;
 import io.github.lyphmods.backpack.platform.Registrar;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -24,7 +25,7 @@ public final class BackpackItems {
 
 	public static void register(Registrar<Item> registrar) {
 		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, LyphBackpack.id("backpack"));
-		backpack = new BackpackItem(new Item.Properties()
+		backpack = new BackpackItem(BackpackBlocks.block(), new Item.Properties()
 				.setId(key)
 				.stacksTo(1)
 				.component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));

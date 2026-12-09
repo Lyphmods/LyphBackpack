@@ -1,35 +1,35 @@
 package io.github.lyphmods.backpack.item;
 
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemUtils;
-import net.minecraft.world.item.component.ItemContainerContents;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.block.Block;
 
 /**
  * The backpack as an item. Its contents live in the vanilla {@code minecraft:container} component,
- * like a shulker box, so they follow the item everywhere (DECISIONS.md, "Contenu dans l'objet").
+ * like a shulker box, so they follow the item everywhere (DECISIONS.md, "Contenu dans l'objet");
+ * {@link BlockItem} also empties them on the ground when the item is destroyed (SPEC.md §7).
  */
-public class BackpackItem extends Item {
-	public BackpackItem(Item.Properties properties) {
-		super(properties);
+public class BackpackItem extends BlockItem {
+	public BackpackItem(Block block, Properties properties) {
+		super(block, properties);
 	}
 
 	/**
-	 * No backpack inside another container item: this is the vanilla rule shulker boxes use, so
-	 * bundles, shulker boxes and backpacks all refuse it (SPEC.md §2).
+	 * No backpack inside another container item: the vanilla rule shulker boxes use, so bundles,
+	 * shulker boxes and backpacks all refuse it (SPEC.md §2).
 	 */
 	@Override
 	public boolean canFitInsideContainerItems() {
 		return false;
 	}
 
-	/** Burnt, cactus, despawned in lava…: the contents fall out, like a destroyed shulker box (SPEC.md §7). */
+	/** Placed only while sneaking (SPEC.md §4); a plain right-click is for wearing it. */
 	@Override
-	public void onDestroyed(ItemEntity entity) {
-		ItemContainerContents contents = entity.getItem().set(DataComponents.CONTAINER, ItemContainerContents.EMPTY);
-		if (contents != null) {
-			ItemUtils.onContainerDestroyed(entity, contents.nonEmptyItemCopyStream());
+	public InteractionResult useOn(UseOnContext context) {
+		if (context.getPlayer() != null && !context.getPlayer().isSecondaryUseActive()) {
+			return InteractionResult.PASS;
 		}
+		return super.useOn(context);
 	}
 }

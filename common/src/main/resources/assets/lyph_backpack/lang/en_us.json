@@ -1,4 +1,5 @@
 {
   "item.lyph_backpack.backpack": "Backpack",
-  "container.lyph_backpack.backpack": "Backpack"
+  "container.lyph_backpack.backpack": "Backpack",
+  "block.lyph_backpack.backpack": "Backpack"
 }

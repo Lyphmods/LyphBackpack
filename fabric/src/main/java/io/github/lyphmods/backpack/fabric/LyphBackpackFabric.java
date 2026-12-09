@@ -1,6 +1,7 @@
 package io.github.lyphmods.backpack.fabric;
 
 import io.github.lyphmods.backpack.LyphBackpack;
+import io.github.lyphmods.backpack.block.BackpackBlocks;
 import io.github.lyphmods.backpack.inventory.BackpackMenus;
 import io.github.lyphmods.backpack.item.BackpackItems;
 import net.fabricmc.api.ModInitializer;
@@ -14,6 +15,8 @@ import net.minecraft.world.inventory.MenuType;
 public final class LyphBackpackFabric implements ModInitializer {
 	@Override
 	public void onInitialize() {
+		BackpackBlocks.registerBlocks((key, block) -> Registry.register(BuiltInRegistries.BLOCK, key, block));
+		BackpackBlocks.registerBlockEntityTypes((key, type) -> Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, key, type));
 		BackpackItems.register((key, item) -> Registry.register(BuiltInRegistries.ITEM, key, item));
 		BackpackMenus.register((key, type) -> Registry.register(BuiltInRegistries.MENU, key, type),
 				factory -> new MenuType<>(factory::create, FeatureFlags.VANILLA_SET));

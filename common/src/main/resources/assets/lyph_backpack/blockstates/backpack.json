@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "lyph_backpack:block/backpack"
+    },
+    "facing=east": {
+      "model": "lyph_backpack:block/backpack",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "lyph_backpack:block/backpack",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lyph_backpack:block/backpack",
+      "y": 270
+    }
+  }
+}

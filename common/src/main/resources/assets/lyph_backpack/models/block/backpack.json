@@ -1,0 +1,74 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "lyph_backpack:block/backpack",
+    "body": "lyph_backpack:block/backpack",
+    "pocket": "lyph_backpack:block/backpack_pocket"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        6
+      ],
+      "to": [
+        13,
+        13,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#body"
+        },
+        "south": {
+          "texture": "#body"
+        },
+        "east": {
+          "texture": "#body"
+        },
+        "west": {
+          "texture": "#body"
+        },
+        "up": {
+          "texture": "#body"
+        },
+        "down": {
+          "texture": "#body"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        1,
+        4
+      ],
+      "to": [
+        12,
+        8,
+        6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pocket"
+        },
+        "south": {
+          "texture": "#pocket"
+        },
+        "east": {
+          "texture": "#pocket"
+        },
+        "west": {
+          "texture": "#pocket"
+        },
+        "up": {
+          "texture": "#pocket"
+        },
+        "down": {
+          "texture": "#pocket"
+        }
+      }
+    }
+  ]
+}
