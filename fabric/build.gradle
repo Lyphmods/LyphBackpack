@@ -52,6 +52,8 @@ fabricApi {
 		createSourceSet = true
 		modId = 'lyph_backpack_test'
 		enableGameTests = true
+		// Client test with screenshots of the backpack, run on demand by .github/workflows/screenshots.yml.
+		enableClientGameTests = true
 		eula = true
 	}
 }

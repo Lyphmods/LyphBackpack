@@ -5,6 +5,9 @@
 	"name": "LyphBackpack GameTests",
 	"environment": "*",
 	"entrypoints": {
+		"fabric-client-gametest": [
+			"io.github.lyphmods.backpack.gametest.BackpackScreenshotClientGameTest"
+		],
 		"fabric-gametest": [
 			"io.github.lyphmods.backpack.gametest.PlacedBackpackGameTest",
 			"io.github.lyphmods.backpack.gametest.WornBackpackGameTest"
