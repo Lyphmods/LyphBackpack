@@ -78,6 +78,10 @@ public final class LanternModels {
 		poseStack.rotateDegrees(Axis.ZP, (float) Math.toDegrees(left));
 		poseStack.translate(X - PIVOT_X, Y - PIVOT_Y, Z - PIVOT_Z);
 		poseStack.scale(SCALE, SCALE, SCALE);
+		if (!lit) {
+			// The resolver gives a lantern its own block light, which would keep it bright.
+			model.blockLightCoords = 0;
+		}
 		model.submit(poseStack, collector, lit ? glowing(lightCoords) : dimmed(lightCoords), OverlayTexture.NO_OVERLAY, outlineColor);
 		poseStack.popPose();
 	}

@@ -79,6 +79,7 @@ public class BackpackScreenshotClientGameTest implements FabricClientGameTest {
 				switchedOff.set(BackpackAttachments.lanternUnlitComponent(), Unit.INSTANCE);
 				WornBackpacks.set(player, switchedOff);
 			});
+			server.runCommand("tp @a 0.5 -60 0.5 0 0");
 			screenshot(context, CameraType.THIRD_PERSON_BACK, "lantern_off_at_night");
 			server.runCommand("time set noon");
 			screenshot(context, CameraType.THIRD_PERSON_BACK, "lantern_off_by_day");
