@@ -2,7 +2,7 @@
 
 Ce que le mod fait, vu du joueur, et ce qui se passe dans les cas limites. Les choix marqués **(proposé)** attendent la validation de Lyphmeno (questions en bas de page) ; le reste est décidé (DECISIONS.md).
 
-_Dernière mise à jour : 2026-12-08._
+_Dernière mise à jour : 2026-12-11._
 
 ## 1. Les objets
 
@@ -17,7 +17,7 @@ Visuels provisoires tant que le design n'est pas fait (STYLE.md du handbook ; r�
 - **27 emplacements** (un coffre simple) au départ. La taille vient du **niveau** du sac (composant de données), pour que les améliorations ajoutent des rangées sans changer le format de sauvegarde.
 - Le contenu vit **dans l'objet** (composant de données), comme une boîte de Shulker : il suit le sac quand on le jette, le ramasse, le pose ou le porte.
 - **Ce qui ne rentre pas dans un sac** : les objets que le jeu refuse déjà dans un conteneur portable (boîtes de Shulker, autres sacs à dos : `Item#canFitInsideContainerItems`), plus le tag de données `lyph_backpack:not_storable` (vide par défaut, pour les modpacks). Donc **pas de sac dans un sac**, ni directement, ni par une boîte de Shulker. Le sac ne rentre pas non plus dans un bundle ni dans une boîte de Shulker.
-- Ouvrir le sac affiche l'écran d'un coffre, avec le nom du sac (renommable à l'enclume), plus une case pour le sac de couchage si LyphSleepingBag est installé (§5).
+- Ouvrir le sac affiche l'écran d'un coffre, avec le nom du sac (renommable à l'enclume), plus un panneau d'**emplacements spécialisés** à droite : longue-vue et lanterne (§12 à §14), et le sac de couchage si LyphSleepingBag est installé (§5).
 
 ## 3. Porter le sac
 - Le sac porté est **en plus** de l'armure : le plastron, les élytres et le sac coexistent.
@@ -84,6 +84,39 @@ Sans LyphSleepingBag : ni case, ni rendu, ni touche, ni recette, et aucune class
 Filtres, ramassage automatique, outils intégrés, réservoirs de fluides, couleurs du sac lui-même : rien de tout cela sans décision explicite.
 
 Idée de Lyphmeno (2026-12-08), à décider plus tard : **une fusion sac à dos + élytres**.
+
+## 12. Emplacements spécialisés (2026-12-11)
+Des cases à part, à droite de la grille, qui n'acceptent chacune qu'une sorte d'objet et donnent un effet au sac. Même modèle pour toutes : longue-vue (§13), lanterne (§14), et plus tard le sac de couchage (§5).
+- **Une case par sorte**, un seul objet par case. Ce qu'une case accepte est un **tag d'objets** (`lyph_backpack:spyglasses`, `lyph_backpack:lanterns`), pour que les modpacks y ajoutent les objets des autres mods.
+- L'objet rangé **suit le sac partout**, comme son contenu : porté, posé, repris, jeté, mort, onglet créatif (clic molette avec données). Il est gardé dans un composant de données à part, `lyph_backpack:attachments`, pas dans les 27 cases : les améliorations (§10) peuvent ajouter des rangées sans le déplacer.
+- Les **entonnoirs** ne voient que la grille, jamais les emplacements spécialisés (un entonnoir ne vole pas la lanterne d'un sac posé).
+- Un sac **détruit au sol** (lave, cactus…) laisse tomber aussi ses objets d'emplacements.
+- Les **autres joueurs** voient les objets d'emplacements (la lanterne sur le dos) : ils font partie de l'aspect synchronisé, contrairement au contenu de la grille.
+- Clic-maj depuis l'inventaire : une longue-vue ou une lanterne va d'abord dans sa case si elle est libre, sinon dans la grille.
+
+## 13. Emplacement longue-vue : le zoom (2026-12-11)
+Décision de Lyphmeno (handbook, BRAND.md) : le zoom n'existe que lorsqu'une longue-vue est rangée dans son emplacement du sac **porté**. Ce n'est pas un module de LyphEssentials.
+- **Touche maintenue** (défaut **C**, Options › Commandes, catégorie « LyphBackpack ») : le champ de vision se resserre tant qu'elle est enfoncée, et revient en la relâchant.
+- **Molette pendant l'appui** : règle le zoom (vers le haut, plus près), entre ×1,5 et ×20 ; la molette ne change alors pas d'objet dans la barre. Chaque nouvel appui repart du zoom de départ.
+- **Souris** : la sensibilité baisse avec le zoom (divisée par le facteur de zoom), pour viser aussi finement qu'à vue normale.
+- **Options** (menu Lyph de LyphCore, propres à chaque joueur) : zoom de départ (×1,5 à ×10, défaut ×4), transition fluide (oui par défaut ; sinon le zoom est immédiat), sensibilité pendant le zoom (×0,25 à ×2 de la baisse automatique, défaut ×1).
+- **Ni écran ni son de lunette** : pas de cache noir comme la longue-vue en main, la vue reste libre ; le son de la longue-vue joue au début et à la fin du zoom.
+- Conditions, vérifiées à chaque image : sac porté avec une longue-vue dans sa case, joueur vivant, pas en spectateur, aucun écran ouvert. Dès qu'une condition tombe, le zoom s'arrête (en douceur si la transition est fluide).
+- **Cas limites** :
+  - sac retiré, posé, échangé ou tombé pendant le zoom : le zoom s'arrête ;
+  - longue-vue retirée de sa case (il faut ouvrir l'écran, ce qui coupe déjà le zoom) : plus de zoom à la prochaine pression ;
+  - mort : le zoom s'arrête ; avec keepInventory, il revient à la prochaine pression ;
+  - **longue-vue vanilla tenue en main et utilisée** : elle garde son comportement vanilla (cache, zoom ×10) et notre zoom est suspendu tant qu'elle vise, pour ne jamais cumuler les deux ;
+  - vue à la troisième personne : le zoom marche aussi (il resserre la caméra) ;
+  - serveur ou client sans le mod : impossible de se connecter (le mod ajoute un objet et un bloc, il doit être des deux côtés). Le zoom lui-même est purement client : aucun message réseau, le serveur ne fait que synchroniser le contenu des emplacements du sac porté.
+
+## 14. Emplacement lanterne (2026-12-11)
+- Accepte les lanternes : lanterne, lanterne des âmes, les huit lanternes en cuivre, et celles des autres mods par le tag `lyph_backpack:lanterns` (qui inclut `#c:lanterns` s'il existe).
+- **Visible** : la lanterne pend sur le côté du sac, porté comme posé, avec son propre modèle (une lanterne d'un autre mod garde son apparence).
+- **Lumière** (choix détaillé dans DECISIONS.md, 2026-12-11) :
+  - **sac posé** : vraie lumière de bloc, au niveau de la lanterne rangée (15 pour une lanterne, 10 pour une lanterne des âmes), par le moteur de lumière du jeu : rien à faire tenir avec Sodium ;
+  - **sac porté** : la lanterne éclaire **si un mod de lumière dynamique est installé** (LambDynamicLights, Fabric et NeoForge) : le joueur émet alors la lumière de sa lanterne, comme s'il la tenait en main. Sans un tel mod, elle est seulement visible, comme une lanterne tenue en main en vanilla.
+- Pas d'effet de jeu à la place de la lumière (vision nocturne ou autre) : ce serait une triche par rapport à vanilla.
 
 ## Questions ouvertes (Lyphmeno)
 Répondues le 2026-12-08 (DECISIONS.md). Restent :

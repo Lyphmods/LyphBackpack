@@ -38,6 +38,13 @@ Chaque étape se termine par une CI verte sur les deux loaders et une vérificat
 - [x] Sans mixin : enregistrement de couche et cape par les API des deux loaders
 - [x] Captures d'écran en CI (`screenshots.yml`, test client Fabric) : de dos, de face, de côté, avec plastron, accroupi, sac posé
 
+## En cours : emplacements spécialisés (2026-12-11, SPEC.md §12 à §14)
+- [ ] LyphCore embarqué, options du zoom
+- [ ] Emplacements : composant `attachments`, panneau de l'écran, sac porté et posé, GameTests
+- [ ] Zoom : touche C, molette, sensibilité, transition ; NeoForge par événements, Fabric par mixins ; calcul dans `core`
+- [ ] Lanterne : visible sur le dos et sur le sac posé, lumière de bloc du sac posé, compat LambDynamicLights
+- [ ] Captures d'écran, docs
+
 ## Étapes suivantes
 5. **Compat LyphSleepingBag** (API version 1, SPEC.md §5) : case dédiée (`isSleepingBag`), rendu sur le sac (`color`, caché si `isInSleepingBag`), touche pour dormir (`trySleep`), `rollUp` si le sac quitte le dos ou le sac de couchage sa case pendant le sommeil, recette conditionnelle, dépendance optionnelle déclarée aux deux loaders.
    - **Décision ouverte, à prendre au début de l'étape** : comment le jar `api` de LyphSleepingBag arrive ici.

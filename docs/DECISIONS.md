@@ -68,6 +68,21 @@ Repris du template du handbook (venu de LyphSleepingBag) : chaque job de la CI d
 - Cape : `LivingEntityFeatureRenderEvents.ALLOW_CAPE_RENDER` (Fabric) et un modificateur d'état de rendu (NeoForge).
 - **Captures d'écran en CI** : `screenshots.yml` (lancé à la main) fait tourner le test client Fabric sous un écran virtuel (Xvfb, OpenGL logiciel de Mesa par EGL : SDL3 ne trouve pas de visuel GLX sur Xvfb) et publie les images sur la branche `screenshots`, réécrite à chaque fois. Exception assumée à la règle « une seule branche `ci-check` » : c'est une branche de résultats, poussée par la CI. Pourquoi : une session cloud ne peut ni lancer le jeu ni télécharger les artefacts de la CI, mais peut lire une branche.
 
+## 2026-12-11 — Emplacements spécialisés : longue-vue et lanterne (SPEC.md §12 à §14)
+Demande de Lyphmeno, choix laissés à l'agent :
+- **Stockage** : composant de données à part, `lyph_backpack:attachments` (même type que le contenu vanilla, `ItemContainerContents`, une position par sorte d'emplacement), et non des cases de plus dans `minecraft:container`. Pourquoi : les améliorations ajouteront des rangées à la grille sans déplacer ces objets ; les entonnoirs et comparateurs ne les voient pas ; l'infobulle du contenu ne les mélange pas à la grille. Le sac posé les garde dans son entité de bloc et les recopie dans l'objet (composants implicites, table de butin).
+- **Écran** : un panneau à droite du fond de coffre, une case par sorte avec une icône fantôme. Le sac de couchage (étape 5) y prendra sa place.
+- **Touche du zoom : C, dans la catégorie « LyphBackpack »** (règle du handbook : une catégorie au nom du mod ; « catégorie de touches Lyph » lu comme la catégorie du mod Lyph). C est aussi la touche vanilla « Enregistrer la barre d'outils » (créatif) : gardée parce que Lyphmeno l'a demandée (habitude d'OptiFine) et que le conflit ne joue qu'en créatif, en maintenant C puis un chiffre ; signalé à Lyphmeno.
+- **Zoom** : de ×1,5 à ×20, repart du zoom de départ à chaque appui (prévisible) ; molette ×1,15 par cran ; transition fluide par approche exponentielle (environ 0,1 s) ; sensibilité divisée par le zoom puis multipliée par l'option. Le calcul vit dans `core` (Java pur, testé).
+- **Branchement** : NeoForge par ses événements (`ViewportEvent.ComputeFov`, `CalculatePlayerTurnEvent`, `InputEvent.MouseScrollingEvent`) ; Fabric n'a pas d'API pour le champ de vision, la molette ni la sensibilité : trois mixins côté Fabric seulement, avec MixinExtras (COMPATIBILITY.md).
+- **Longue-vue vanilla utilisée** : notre zoom est suspendu, jamais cumulé.
+- **Lumière de la lanterne**, trois options étudiées :
+  1. *Visuel seulement* : sûr et gratuit, mais une lanterne qui n'éclaire pas déçoit, surtout posée.
+  2. *Vraie lumière faite par nous* : des blocs de lumière invisibles qui suivent le joueur. Écartée : des changements de blocs côté serveur à chaque pas, des reconstructions de chunks (saccades, encore plus avec Sodium), des conflits avec l'eau, les plantes et les blocs des autres mods, et des blocs oubliés en cas de crash.
+  3. *Effet réduit* (vision nocturne, aura) : écartée, c'est un gain de jeu que la lanterne n'a pas en vanilla.
+  **Choix** : sac **posé**, vraie lumière de bloc (propriété d'état `lantern_light`, moteur de lumière du jeu, gratuit et compatible Sodium) ; sac **porté**, visuel, plus vraie lumière **déléguée aux mods de lumière dynamique** quand ils sont là : compat LambDynamicLights (Fabric et NeoForge, client), qui calcule déjà cette lumière pour les objets tenus en main et est fait pour tenir avec Sodium. Sans eux, comportement vanilla : un objet porté n'éclaire pas.
+- **LyphCore embarqué** (0.1.0, handbook, ENGINEERING.md) pour les options du zoom, toutes en `Scope.CLIENT`.
+
 ## Ouvert
 - Licence du mod (provisoirement « All Rights Reserved »).
 - Geste pour dormir depuis le sac (SPEC.md §5, proposé : touche N).
