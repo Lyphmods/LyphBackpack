@@ -49,8 +49,10 @@ neoforge/      NeoForge entry point, NeoForge implementations of platform/
 | `BackpackConfig` | common | LyphBackpack's options in LyphCore (zoom) |
 | `attachment.BackpackAttachment` | common | The kinds of specialized slots (spyglass, lantern) and their tag |
 | `attachment.BackpackAttachments` | common | `lyph_backpack:attachments` component, reading, a lantern's light |
-| `attachment.AttachmentSlot`, `attachment.AttachmentContainer` | common | Specialized slot of the screen; slot contents while the screen is open |
+| `attachment.AttachmentSlot`, `attachment.AttachmentContainer` | common | Specialized slot of the screen; slot contents and the lantern's on/off state while the screen is open |
 | `core.ZoomMath` | common (pure Java) | Zoom maths: limits, wheel, transition, sensitivity |
+| `core.LanternSwing` | common (pure Java) | The worn lantern's pendulum: swing angles from the wearer's velocity changes |
+| `client.LanternSwings` | common (client) | One `LanternSwing` per player in view, fed with the positions drawn each frame |
 | `client.zoom.SpyglassZoom` | common (client) | Zoom state, called by the field of view, mouse and wheel hooks |
 | `client.LanternModels` | common (client) | Lantern drawn on the side of the backpack (worn and placed) |
 | `client.BackpackBlockEntityRenderer` | common (client) | Lantern of the placed backpack |

@@ -45,18 +45,23 @@ Each step ends with CI green on both loaders and an in-game check by Lyphmeno (I
 - [x] Lantern: hangs on the worn and placed backpack; real block light for the placed backpack; LambDynamicLights compat for the worn backpack
 - [x] Screenshots (Fabric): lanterns, zoom
 
+## Done: lantern on and off, and swinging (2026-12-11, SPEC.md §14)
+- [x] Right-click on the lantern in the screen switches it off and on; component `lyph_backpack:lantern_unlit`; no light when off (placed, LambDynamicLights); putting a lantern in lights it; GameTest
+- [x] Look: glowing when lit, darker when off, dimmed in its slot; sounds heard by everyone
+- [x] Swinging pendulum on the worn backpack (`core.LanternSwing`, JUnit tests), sway with each step
+- [x] Screenshots (Fabric): switched off by night and by day, walking
+
 ## Next steps
-1. **Lantern on and off, and swinging** (SPEC.md §14, 2026-12-11): right-click on the lantern slot to switch it off or on, unlit look, extinguish and light sounds heard by everyone; the lantern on the worn backpack swings with the player's movement.
-2. **Step 5 — LyphSleepingBag compat** (API version 1, SPEC.md §5): dedicated slot (`isSleepingBag`), rendering on the backpack (`color`, hidden if `isInSleepingBag`), key to sleep (`trySleep`), `rollUp` if the backpack leaves the back or the sleeping bag leaves its slot during sleep, conditional recipe, optional dependency declared on both loaders.
+1. **Step 5 — LyphSleepingBag compat** (API version 1, SPEC.md §5): dedicated slot (`isSleepingBag`), rendering on the backpack (`color`, hidden if `isInSleepingBag`), key to sleep (`trySleep`), `rollUp` if the backpack leaves the back or the sleeping bag leaves its slot during sleep, conditional recipe, optional dependency declared on both loaders.
    - **The `api` jar** comes through the Lyph Maven repository (`Lyphmods/maven`, handbook, 2026-12-10), like LyphCore, as soon as LyphSleepingBag publishes it there.
    - To check: a recipe with both loaders' conditions (`fabric:load_conditions` and `neoforge:conditions`) in the same JSON in `common/`.
-3. **Step 6 — Slot mods** (`compat/`): Trinkets Updated (both loaders) and Curios (NeoForge); Accessories when it moves to 26.x.
-4. **Step 7 — Upgrades** (SPEC.md §10, decisions of 2026-12-11):
+2. **Step 6 — Slot mods** (`compat/`): Trinkets Updated (both loaders) and Curios (NeoForge); Accessories when it moves to 26.x.
+3. **Step 7 — Upgrades** (SPEC.md §10, decisions of 2026-12-11):
    - **Crafting grid** in the backpack screen (decided).
    - **Extra rows** (27 → 36 → 45 → 54, decided in principle): the cost and the way to apply an upgrade are still open; Lyphmeno wants something different from the usual ore-based recipes.
    - **Compass and map slots** (liked): a compass in its slot gives its indicator without holding it, modded compasses included (through a tag); a map in its slot could give a small map view (a minimap is a big piece of work, to weigh).
-5. **Step 8 — Final visuals** (design by Lyphmeno and his partner).
-6. **Step 9 — "Back" slot in the inventory screen**, without a slot mod (at the very end).
+4. **Step 8 — Final visuals** (design by Lyphmeno and his partner), including possibly a dedicated look for a switched-off lantern (DECISIONS.md, 2026-12-11).
+5. **Step 9 — "Back" slot in the inventory screen**, without a slot mod (at the very end).
 
 ## Later (noted, not scheduled)
 - **Sorting and restocking** (Lyphmeno, 2026-12-11): items picked up go straight into the backpack by filter; an emptied hotbar stack is refilled from the backpack. To be weighed against LyphSorting (handbook, BRAND.md).

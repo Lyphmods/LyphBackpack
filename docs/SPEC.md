@@ -117,6 +117,9 @@ Lyphmeno's decision (handbook, BRAND.md): the zoom exists only while a spyglass 
   - **placed backpack**: real block light, at the level of the stored lantern (15 for a lantern, 10 for a soul lantern), through the game's light engine: nothing to make work with Sodium;
   - **worn backpack**: the lantern gives light **if a dynamic lights mod is installed** (LambDynamicLights, Fabric and NeoForge): the player then emits their lantern's light, as if they held it in hand. Without such a mod, it is only visible, like a lantern held in hand in vanilla.
 - No gameplay effect instead of light (night vision or other): that would be cheating compared with vanilla.
+- **On and off** (Lyphmeno, 2026-12-11): in the backpack screen, **right-clicking the lantern with an empty cursor** switches it off, and again on; the lantern stays in its slot (a left click still takes it out). Switched off, it gives no light at all (neither placed nor with LambDynamicLights), it is drawn darker than its surroundings on the backpack, and dimmed in its slot. Lit, it is drawn glowing (full block light). Putting a lantern into the slot lights it. The state follows the backpack like its slots (component `lyph_backpack:lantern_unlit`, present only while off).
+- **Sounds** (heard by everyone, handbook STYLE.md): candle blown out when switched off, flint and steel when lit again.
+- **Swinging** (Lyphmeno, 2026-12-11): on the worn backpack, the lantern hangs from its hook like a pendulum. It lags behind when its wearer sets off, swings forward when they stop or turn, sways with each step while walking or running, then settles. Every player in view sees it (computed on each client from what it draws). On a placed backpack, it stays still.
 
 ## Open questions (Lyphmeno)
 Answered on 2026-12-08 (DECISIONS.md). Remaining:

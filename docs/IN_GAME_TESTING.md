@@ -52,3 +52,13 @@ Already seen in CI on Fabric (screenshots `zoom_off`, `zoom_on`, `placed_facing_
 - **Lantern**: hangs on the side of the worn backpack (visible to other players) and the placed backpack, with its own look (lantern, soul, copper). Placed backpack: it gives light like the lantern (15, or 10 for the soul lantern); removing the lantern turns it off.
 - **With LambDynamicLights** (Fabric and NeoForge): at night, a player wearing a backpack with a lantern lights up their surroundings. Without this mod, the worn lantern gives no light (intended).
 - **Death**: the backpack drops with its spyglass and lantern; a backpack burnt in lava drops them.
+
+## Lantern on and off, and swinging (2026-12-11)
+Already seen in CI on Fabric (screenshots `lantern_off_at_night`, `lantern_off_by_day`, `lantern_swinging_while_walking`). To check **on both loaders**:
+- **Switching**: in the backpack screen, right-click the lantern with nothing in the cursor: it stays in its slot, gets dimmed there, and the blown-out candle sound plays; right-click again: flint and steel, back to normal. A left click still takes it out. Taking it out and putting a lantern back: it comes in lit.
+- **Look**: on the worn and the placed backpack, a switched-off lantern is clearly darker, by day as at night; a lit one glows at night.
+- **Light**: placed backpack with a switched-off lantern: no light; switched on again: light comes back. With LambDynamicLights: the worn backpack stops lighting up when its lantern is off.
+- **Sounds for others**: a second player next to you hears the switch sounds, once each.
+- **Kept**: switch it off, take the backpack off and put it back on, place it and pick it up, quit and reload the world: it stays off.
+- **Swinging** (third person, F5, and seen by another player): setting off, the lantern swings back; stopping, it swings forward then settles; walking and running, it sways with each step; turning sharply or strafing, it swings sideways. It never goes through the backpack in a way that looks wrong. If it swings **towards** the direction of motion when setting off, the direction is inverted: tell me.
+- Through a LyphPortals portal or a `/tp`: no wild swing on arrival.

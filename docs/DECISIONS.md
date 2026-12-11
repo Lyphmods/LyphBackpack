@@ -84,6 +84,14 @@ Lyphmeno's request, choices left to the agent:
 - **LyphCore embedded** (0.1.0, handbook, ENGINEERING.md) for the zoom options, all `Scope.CLIENT`.
 - **Zoom sounds (added on 2026-12-11, Lyphmeno's request)**: those of the vanilla spyglass (`SPYGLASS_USE`, `SPYGLASS_STOP_USING`), heard by everyone as in vanilla. The client plays them immediately for itself and sends `ZoomPayload`; the server (`ZoomSounds`) plays them to the other players, excluding the zooming player. It only accepts a start with a spyglass in the worn backpack, and a single start before each end, so a client cannot make others hear more than the vanilla spyglass.
 
+## 2026-12-11 — Lantern on and off, and swinging (SPEC.md §14)
+Lyphmeno's requests: switch the lantern off without a new item, see from behind that it is off, see it move when someone runs.
+- **Gesture**: right-click on the lantern in the backpack screen (empty cursor). No extra key, works worn and placed, and a left click still takes the lantern out. Rejected: a key (one more key for a rare action), sneak + use on a placed backpack (doesn't cover the worn one).
+- **Storage**: a separate `lyph_backpack:lantern_unlit` component, present only while off, rather than changing the `attachments` component's format (existing backpacks keep loading). Putting a lantern in lights it: the state belongs to the hook, and a new lantern comes in lit.
+- **Look of a switched-off lantern**: the lantern's own model drawn darker than the light around it (a third of the block and sky light), and the lit one drawn at full block light, glowing. Rejected for now: a dedicated "unlit lantern" model with a dark-glass flame, which needs a texture of our own derived from vanilla's (Mojang's assets aren't ours to copy) and an extra model per lantern, and would only cover vanilla lanterns. Revisit with the final visuals (ROADMAP, step 8).
+- **Sounds**: vanilla's `CANDLE_EXTINGUISH` and `FLINTANDSTEEL_USE`. The click runs on both sides; `Level#playSound` with the clicking player excluded makes the client hear it at once and the server play it to the others (handbook, STYLE.md, "Sounds").
+- **Swinging**: a damped pendulum per axis in `core` (`LanternSwing`, pure Java, tested), driven by the change of the wearer's velocity in their own frame, so any frame rate gives the same motion; only 30% of a change is passed on, because players reach full speed in a few ticks (a true pendulum would fly up), and swings are capped at about 35°. A sway with each step (vanilla's arm-swing frequency) is added from the walk animation. Each client computes it from the positions it draws: nothing is synced, and every player in view swings. Teleports (portals included) are ignored.
+
 ## Open
 - The mod's licence (provisionally "All Rights Reserved").
 - Gesture to sleep from the backpack (SPEC.md §5, proposed: N key).

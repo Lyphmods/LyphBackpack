@@ -41,6 +41,10 @@
 | `BlockEntityRenderer` (`createRenderState`, `extractRenderState`, `submit`), `PoseStack#rotateDegrees`; Fabric `BlockEntityRenderers.register` / NeoForge `RegisterRenderers` | common / loaders | `BackpackBlockEntityRenderer` | Lantern of the placed backpack |
 | `Slot#getNoItemIcon`, `AbstractContainerScreen#hasClickedOutside`; sprites `textures/gui/sprites/container/slot/*` | common | `AttachmentSlot`, `BackpackScreen` | Specialized slots panel |
 | LambDynamicLights `EntityLuminance`, `EntityLuminance.Type.registerSimple`, `DynamicLightsInitializer` | common (compat) | `compat.dynamiclights` | Light of the worn lantern |
+| `AbstractContainerMenu#clicked(int, int, ContainerInput, Player)`, `ContainerInput.PICKUP`, `DataSlot`, `GuiGraphicsExtractor#fill`, `AbstractContainerScreen#extractLabels` | common | `BackpackMenu`, `BackpackScreen` | Lantern on/off by right-click, dimmed slot |
+| `DataComponentType<Unit>` (`Unit.CODEC`, `StreamCodec.unit`), `ValueInput#getBooleanOr`, `ValueOutput#putBoolean` | common | `BackpackAttachments`, `BackpackBlockEntity` | Lantern on/off state |
+| `LightCoordsUtil` (`pack`, `block`, `sky`), `PoseStack#rotateDegrees`; render state fields `x`, `z`, `bodyRot`, `walkAnimationPos`, `walkAnimationSpeed` | common (client) | `LanternModels`, `BackpackLayer` | Glowing or dimmed lantern, swinging |
+| `SoundEvents.CANDLE_EXTINGUISH`, `FLINTANDSTEEL_USE`, `Level#playSound(Entity, …)` | common | `BackpackMenu` | Lantern on/off sounds |
 | `new MenuType<>(…, FeatureFlags.VANILLA_SET)` | fabric, neoforge | loader entry points | Constructor private in vanilla, opened by both loaders |
 | `MenuScreens.register` / `RegisterMenuScreensEvent` | fabric / neoforge | client entry points | Backpack screen |
 | `CreativeModeTabEvents` / `BuildCreativeModeTabContentsEvent` | fabric / neoforge | entry points | Creative tab |
