@@ -1,6 +1,5 @@
 package io.github.lyphmods.backpack.block;
 
-import io.github.lyphmods.backpack.attachment.BackpackAttachment;
 import io.github.lyphmods.backpack.attachment.BackpackAttachments;
 import io.github.lyphmods.backpack.item.BackpackItems;
 import io.github.lyphmods.backpack.worn.WornBackpacks;
@@ -74,8 +73,7 @@ public class BackpackBlock extends BaseEntityBlock implements SimpleWaterloggedB
 		return defaultBlockState()
 				.setValue(FACING, context.getHorizontalDirection().getOpposite())
 				.setValue(WATERLOGGED, fluid.is(Fluids.WATER))
-				.setValue(LANTERN_LIGHT, BackpackAttachments.lanternLight(
-						BackpackAttachments.get(context.getItemInHand(), BackpackAttachment.LANTERN)));
+				.setValue(LANTERN_LIGHT, BackpackAttachments.light(context.getItemInHand()));
 	}
 
 	@Override

@@ -1,7 +1,6 @@
 package io.github.lyphmods.backpack.block;
 
 import io.github.lyphmods.backpack.attachment.AttachmentContainer;
-import io.github.lyphmods.backpack.attachment.BackpackAttachment;
 import io.github.lyphmods.backpack.attachment.BackpackAttachments;
 import io.github.lyphmods.backpack.inventory.BackpackMenu;
 import io.github.lyphmods.backpack.inventory.BackpackMenus;
@@ -36,6 +35,7 @@ import net.minecraft.world.level.storage.ValueOutput;
  */
 public class BackpackBlockEntity extends BaseContainerBlockEntity {
 	private static final String ATTACHMENTS_KEY = "attachments";
+	private static final String LANTERN_UNLIT_KEY = "lantern_unlit";
 
 	private NonNullList<ItemStack> items = NonNullList.withSize(BackpackStorage.SIZE, ItemStack.EMPTY);
 	private final AttachmentContainer attachments = new AttachmentContainer(container -> attachmentsChanged());
@@ -59,7 +59,7 @@ public class BackpackBlockEntity extends BaseContainerBlockEntity {
 	private void attachmentsChanged() {
 		setChanged();
 		if (level != null && !level.isClientSide()) {
-			int light = BackpackAttachments.lanternLight(attachments.getItem(BackpackAttachment.LANTERN.index()));
+			int light = attachments.lanternLight();
 			BlockState state = getBlockState();
 			if (state.hasProperty(BackpackBlock.LANTERN_LIGHT) && state.getValue(BackpackBlock.LANTERN_LIGHT) != light) {
 				level.setBlock(worldPosition, state.setValue(BackpackBlock.LANTERN_LIGHT, light), Block.UPDATE_ALL);
@@ -103,7 +103,8 @@ public class BackpackBlockEntity extends BaseContainerBlockEntity {
 		super.loadAdditional(input);
 		items = NonNullList.withSize(getContainerSize(), ItemStack.EMPTY);
 		ContainerHelper.loadAllItems(input, items);
-		attachments.load(input.read(ATTACHMENTS_KEY, ItemContainerContents.CODEC).orElse(ItemContainerContents.EMPTY));
+		attachments.load(input.read(ATTACHMENTS_KEY, ItemContainerContents.CODEC).orElse(ItemContainerContents.EMPTY),
+				!input.getBooleanOr(LANTERN_UNLIT_KEY, false));
 	}
 
 	@Override
@@ -111,19 +112,22 @@ public class BackpackBlockEntity extends BaseContainerBlockEntity {
 		super.saveAdditional(output);
 		ContainerHelper.saveAllItems(output, items, false);
 		output.store(ATTACHMENTS_KEY, ItemContainerContents.CODEC, BackpackAttachments.toComponent(attachments));
+		if (!attachments.isLanternLit()) {
+			output.putBoolean(LANTERN_UNLIT_KEY, true);
+		}
 	}
 
-	/** Specialized slots come from and go back to the item's {@code lyph_backpack:attachments} component. */
+	/** Specialized slots and the lantern's state come from and go back to the item's components. */
 	@Override
 	protected void applyImplicitComponents(DataComponentGetter components) {
 		super.applyImplicitComponents(components);
-		attachments.load(components.getOrDefault(BackpackAttachments.component(), ItemContainerContents.EMPTY));
+		BackpackAttachments.loadInto(attachments, components);
 	}
 
 	@Override
 	protected void collectImplicitComponents(DataComponentMap.Builder components) {
 		super.collectImplicitComponents(components);
-		components.set(BackpackAttachments.component(), BackpackAttachments.toComponent(attachments));
+		BackpackAttachments.store(attachments, components);
 	}
 
 	/** Clients draw the hanging lantern, so they get the block entity's data. */

@@ -40,6 +40,7 @@ public class BackpackBlockEntityRenderer implements BlockEntityRenderer<Backpack
 		BlockEntityRenderer.super.extractRenderState(backpack, state, partialTick, cameraPosition, crumbling);
 		BlockState lantern = LanternModels.stateFor(backpack.attachments().getItem(BackpackAttachment.LANTERN.index()));
 		state.hasLantern = lantern != null;
+		state.lanternLit = backpack.attachments().isLanternLit();
 		if (lantern != null) {
 			LanternModels.resolve(blockModelResolver, state.lantern, lantern);
 		}
@@ -57,7 +58,7 @@ public class BackpackBlockEntityRenderer implements BlockEntityRenderer<Backpack
 		poseStack.translate(0.5F, 0.0F, 0.5F);
 		poseStack.rotateDegrees(Axis.YP, -state.facing.toYRot() + 180.0F);
 		poseStack.translate(-0.5F, 0.0F, -0.5F);
-		LanternModels.submit(state.lantern, poseStack, collector, state.lightCoords, 0);
+		LanternModels.submit(state.lantern, poseStack, collector, state.lightCoords, state.lanternLit, 0);
 		poseStack.popPose();
 	}
 
@@ -65,6 +66,7 @@ public class BackpackBlockEntityRenderer implements BlockEntityRenderer<Backpack
 	public static class State extends BlockEntityRenderState {
 		final BlockModelRenderState lantern = new BlockModelRenderState();
 		boolean hasLantern;
+		boolean lanternLit = true;
 		Direction facing = Direction.NORTH;
 	}
 }

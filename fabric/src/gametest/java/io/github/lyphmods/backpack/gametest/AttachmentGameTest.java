@@ -20,6 +20,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -92,6 +93,31 @@ public class AttachmentGameTest {
 		helper.getLevel().addFreshEntity(entity);
 		entity.hurtServer(helper.getLevel(), helper.getLevel().damageSources().lava(), 100.0F);
 		helper.assertItemEntityPresent(Items.SPYGLASS);
+		helper.succeed();
+	}
+
+	@GameTest
+	public void rightClickingTheLanternSwitchesItOffAndPuttingOneInLightsIt(GameTestHelper helper) {
+		helper.setBlock(POS, BackpackBlocks.block());
+		BackpackBlockEntity backpack = helper.getBlockEntity(POS, BackpackBlockEntity.class);
+		backpack.attachments().setItem(BackpackAttachment.LANTERN.index(), new ItemStack(Items.LANTERN));
+		ServerPlayer player = survivalPlayer(helper);
+		player.openMenu(backpack);
+		BackpackMenu menu = (BackpackMenu) player.containerMenu;
+		int lanternSlot = BackpackStorage.SIZE + BackpackAttachment.LANTERN.index();
+
+		menu.clicked(lanternSlot, 1, ContainerInput.PICKUP, player);
+		helper.assertBlockProperty(POS, BackpackBlock.LANTERN_LIGHT, 0);
+		helper.assertTrue(menu.getSlot(lanternSlot).hasItem() && menu.getCarried().isEmpty(), "the lantern stays in its slot");
+		helper.assertFalse(BackpackAttachments.lanternLit(backpack.toItemStack()), "the item keeps it switched off");
+
+		menu.clicked(lanternSlot, 1, ContainerInput.PICKUP, player);
+		helper.assertBlockProperty(POS, BackpackBlock.LANTERN_LIGHT, 15);
+
+		menu.clicked(lanternSlot, 1, ContainerInput.PICKUP, player);
+		backpack.attachments().setItem(BackpackAttachment.LANTERN.index(), ItemStack.EMPTY);
+		backpack.attachments().setItem(BackpackAttachment.LANTERN.index(), new ItemStack(Items.SOUL_LANTERN));
+		helper.assertBlockProperty(POS, BackpackBlock.LANTERN_LIGHT, 10);
 		helper.succeed();
 	}
 

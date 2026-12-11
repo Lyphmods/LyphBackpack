@@ -3,7 +3,6 @@ package io.github.lyphmods.backpack.compat.dynamiclights;
 import dev.lambdaurora.lambdynlights.api.entity.luminance.EntityLuminance;
 import dev.lambdaurora.lambdynlights.api.item.ItemLightSourceManager;
 import io.github.lyphmods.backpack.LyphBackpack;
-import io.github.lyphmods.backpack.attachment.BackpackAttachment;
 import io.github.lyphmods.backpack.attachment.BackpackAttachments;
 import io.github.lyphmods.backpack.worn.WornBackpacks;
 import net.minecraft.world.entity.Entity;
@@ -35,6 +34,6 @@ public final class WornLanternLuminance implements EntityLuminance {
 		if (!(entity instanceof Player player)) {
 			return 0;
 		}
-		return BackpackAttachments.lanternLight(BackpackAttachments.get(WornBackpacks.appearance(player), BackpackAttachment.LANTERN));
+		return BackpackAttachments.light(WornBackpacks.appearance(player));
 	}
 }

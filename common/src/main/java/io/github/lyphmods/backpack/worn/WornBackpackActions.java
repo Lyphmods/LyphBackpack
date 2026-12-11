@@ -16,7 +16,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.gamerules.GameRules;
 import org.jspecify.annotations.Nullable;
 
@@ -69,11 +68,11 @@ public final class WornBackpackActions {
 	private static AttachmentContainer wornAttachments(ServerPlayer player, ItemStack backpack) {
 		AttachmentContainer attachments = new AttachmentContainer(changed -> {
 			if (WornBackpacks.get(player) == backpack) {
-				backpack.set(BackpackAttachments.component(), BackpackAttachments.toComponent(changed));
+				BackpackAttachments.store(changed, backpack);
 				WornBackpacks.set(player, backpack);
 			}
 		});
-		attachments.load(backpack.getOrDefault(BackpackAttachments.component(), ItemContainerContents.EMPTY));
+		BackpackAttachments.loadInto(attachments, backpack);
 		return attachments;
 	}
 

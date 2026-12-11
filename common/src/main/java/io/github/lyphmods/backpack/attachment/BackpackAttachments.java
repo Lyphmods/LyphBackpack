@@ -5,9 +5,13 @@ import io.github.lyphmods.backpack.platform.Registrar;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.Unit;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -17,10 +21,13 @@ import net.minecraft.world.item.component.ItemContainerContents;
  * The {@code lyph_backpack:attachments} component: what sits in a backpack's specialized slots,
  * one position per {@link BackpackAttachment}. Kept apart from {@code minecraft:container} so that
  * hoppers, comparators and future extra rows never touch it (DECISIONS.md, 2026-12-11). Synced to
- * clients: other players see the lantern, and the zoom checks the spyglass client-side.
+ * clients: other players see the lantern, and the zoom checks the spyglass client-side. A second
+ * component, {@code lyph_backpack:lantern_unlit}, is present while the lantern is switched off
+ * (SPEC.md §14); absent means lit, so older backpacks need nothing.
  */
 public final class BackpackAttachments {
 	private static DataComponentType<ItemContainerContents> component;
+	private static DataComponentType<Unit> lanternUnlit;
 
 	private BackpackAttachments() {
 	}
@@ -32,6 +39,53 @@ public final class BackpackAttachments {
 				.cacheEncoding()
 				.build();
 		registrar.register(ResourceKey.create(Registries.DATA_COMPONENT_TYPE, LyphBackpack.id("attachments")), component);
+		lanternUnlit = DataComponentType.<Unit>builder()
+				.persistent(Unit.CODEC)
+				.networkSynchronized(StreamCodec.unit(Unit.INSTANCE))
+				.build();
+		registrar.register(ResourceKey.create(Registries.DATA_COMPONENT_TYPE, LyphBackpack.id("lantern_unlit")), lanternUnlit);
+	}
+
+	public static DataComponentType<Unit> lanternUnlitComponent() {
+		return lanternUnlit;
+	}
+
+	/** Whether this backpack's lantern is switched on (true when it has none: nothing to switch off). */
+	public static boolean lanternLit(ItemStack backpack) {
+		return !backpack.has(lanternUnlit);
+	}
+
+	/** The light this backpack's lantern gives off: 0 without a lantern or when it is switched off. */
+	public static int light(ItemStack backpack) {
+		return lanternLit(backpack) ? lanternLight(get(backpack, BackpackAttachment.LANTERN)) : 0;
+	}
+
+	/** Fills the slots of an open screen from a backpack stack. */
+	public static void loadInto(AttachmentContainer slots, ItemStack backpack) {
+		slots.load(backpack.getOrDefault(component, ItemContainerContents.EMPTY), lanternLit(backpack));
+	}
+
+	/** Fills the slots from components (a placed backpack taking its item's components). */
+	public static void loadInto(AttachmentContainer slots, DataComponentGetter components) {
+		slots.load(components.getOrDefault(component, ItemContainerContents.EMPTY), components.get(lanternUnlit) == null);
+	}
+
+	/** Writes the slots back into a backpack stack. */
+	public static void store(AttachmentContainer slots, ItemStack backpack) {
+		backpack.set(component, toComponent(slots));
+		if (slots.isLanternLit()) {
+			backpack.remove(lanternUnlit);
+		} else {
+			backpack.set(lanternUnlit, Unit.INSTANCE);
+		}
+	}
+
+	/** Writes the slots into components (a placed backpack becoming an item). */
+	public static void store(AttachmentContainer slots, DataComponentMap.Builder components) {
+		components.set(component, toComponent(slots));
+		if (!slots.isLanternLit()) {
+			components.set(lanternUnlit, Unit.INSTANCE);
+		}
 	}
 
 	public static DataComponentType<ItemContainerContents> component() {

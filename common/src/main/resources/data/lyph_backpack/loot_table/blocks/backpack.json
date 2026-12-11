@@ -14,7 +14,8 @@
               "minecraft:custom_name",
               "minecraft:container",
               "minecraft:lock",
-              "lyph_backpack:attachments"
+              "lyph_backpack:attachments",
+              "lyph_backpack:lantern_unlit"
             ]
           }
         }

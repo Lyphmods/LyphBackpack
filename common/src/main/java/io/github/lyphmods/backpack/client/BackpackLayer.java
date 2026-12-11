@@ -2,6 +2,9 @@ package io.github.lyphmods.backpack.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.lyphmods.backpack.block.BackpackBlocks;
+import io.github.lyphmods.backpack.attachment.BackpackAttachments;
+import io.github.lyphmods.backpack.core.LanternSwing;
+import io.github.lyphmods.backpack.worn.WornBackpacks;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.BlockModelRenderState;
@@ -11,6 +14,8 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -18,7 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * Draws the worn backpack on the player's back (SPEC.md §3), using the placed backpack's block
  * model so both always look alike. Follows the body (crouching, swimming), sits a little further
  * out over a chestplate, and is not drawn on invisible players. A lantern in its specialized slot
- * hangs on the side (SPEC.md §14).
+ * hangs on the side and swings as its wearer moves (SPEC.md §14).
  */
 public class BackpackLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
 	private static final BlockDisplayContext DISPLAY_CONTEXT = BlockDisplayContext.create();
@@ -30,6 +35,9 @@ public class BackpackLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
 	private static final float TOP_GAP = 0.5F * PIXEL;
 	private static final float HEIGHT = 13 * PIXEL;
 	private static final float CHESTPLATE_OFFSET = PIXEL;
+	/** The lantern also sways with each step, like the arms (same frequency as vanilla's arm swing). */
+	private static final float WALK_SWAY = 0.3F;
+	private static final float WALK_FREQUENCY = 0.6662F;
 
 	private final BlockModelResolver blockModelResolver;
 
@@ -40,7 +48,8 @@ public class BackpackLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
 
 	@Override
 	public void submit(PoseStack poseStack, SubmitNodeCollector collector, int lightCoords, AvatarRenderState state, float yRot, float xRot) {
-		ItemStack appearance = WornBackpackRendering.appearance(state);
+		Player wearer = WornBackpackRendering.wearer(state);
+		ItemStack appearance = wearer == null ? ItemStack.EMPTY : WornBackpacks.appearance(wearer);
 		if (state.isInvisible || appearance.isEmpty()) {
 			return;
 		}
@@ -58,7 +67,12 @@ public class BackpackLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
 		if (lantern != null) {
 			BlockModelRenderState lanternModel = new BlockModelRenderState();
 			LanternModels.resolve(blockModelResolver, lanternModel, lantern);
-			LanternModels.submit(lanternModel, poseStack, collector, lightCoords, state.outlineColor);
+			LanternSwing swing = LanternSwings.of(wearer, state.x, state.z, state.bodyRot);
+			float walk = state.walkAnimationSpeed * WALK_SWAY;
+			float step = state.walkAnimationPos * WALK_FREQUENCY;
+			LanternModels.submit(lanternModel, poseStack, collector, lightCoords, BackpackAttachments.lanternLit(appearance),
+					(float) swing.backward() + walk * Mth.cos(step), (float) swing.left() + walk * 0.5F * Mth.sin(step),
+					state.outlineColor);
 		}
 		poseStack.popPose();
 	}
