@@ -5,6 +5,21 @@ plugins {
 	id 'net.neoforged.moddev'
 }
 
+repositories {
+	// LambDynamicLights API (optional compat: docs/COMPATIBILITY.md)
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = 'Gegy'
+				url = uri('https://maven.gegy.dev')
+			}
+		}
+		filter {
+			includeGroupAndSubgroups('dev.lambdaurora')
+		}
+	}
+}
+
 neoForge {
 	neoFormVersion = neo_form_version
 }
@@ -12,6 +27,7 @@ neoForge {
 dependencies {
 	compileOnly "io.github.lyphmods.core:lyph_core-common:${lyph_core_version}"
 	compileOnly "net.fabricmc:sponge-mixin:${mixin_version}"
+	compileOnly "dev.lambdaurora.lambdynamiclights:lambdynamiclights-api:${lambdynamiclights_version}"
 	testImplementation platform("org.junit:junit-bom:${junit_version}")
 	testImplementation 'org.junit.jupiter:junit-jupiter'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
