@@ -42,3 +42,14 @@ Déjà vu en CI sur Fabric (captures sur la branche `screenshots`) : le sac est 
 - Effet d'invisibilité : le sac disparaît aussi.
 - En multijoueur : un autre joueur voit le sac sur votre dos.
 - Limite connue : le sac n'apparaît pas en vue à la première personne (comme une armure).
+
+## Emplacements spécialisés : longue-vue et lanterne (2026-12-11)
+Déjà vu en CI sur Fabric (captures `zoom_off`, `zoom_on`, `placed_facing_north_and_east`, `worn_from_behind`) : lanterne pendue sur le sac porté et posé, zoom actif sans grossir la main. À vérifier **sur les deux loaders** :
+- **Écran** : un panneau à droite de la grille avec deux cases (longue-vue en haut, lanterne en bas), icônes fantômes quand elles sont vides. Elles refusent tout le reste ; clic-maj depuis l'inventaire range une longue-vue ou une lanterne dans sa case. Un clic dans le panneau ne fait pas tomber l'objet tenu.
+- **Zoom** (sac porté, longue-vue dans sa case) : C maintenue zoome, relâcher revient ; la molette règle le zoom pendant l'appui sans changer d'objet dans la barre ; la souris est plus lente quand on zoome ; sons de la longue-vue au début et à la fin. Sans longue-vue, ou sac retiré ou posé, rien ne se passe. **Surtout sur NeoForge** : la sensibilité (passe par l'inverse de la formule vanilla) et la molette.
+- **Longue-vue vanilla en main** : clic droit, cache et zoom vanilla ; C pendant ce temps ne zoome pas plus.
+- **Options** : menu Échap › bouton Lyph › LyphBackpack : zoom de départ, zoom fluide (désactivé : saut immédiat), sensibilité.
+- **Touche** : C est aussi « Enregistrer la barre d'outils » de vanilla (créatif) ; vérifier que les deux restent utilisables et que la touche se change dans Options › Commandes.
+- **Lanterne** : pend sur le côté du sac porté (visible des autres joueurs) et du sac posé, dans son apparence (lanterne, des âmes, en cuivre). Sac posé : il éclaire comme la lanterne (15, ou 10 pour celle des âmes) ; retirer la lanterne éteint.
+- **Avec LambDynamicLights** (Fabric et NeoForge) : la nuit, un joueur qui porte un sac avec une lanterne éclaire autour de lui. Sans ce mod, la lanterne portée n'éclaire pas (voulu).
+- **Mort** : le sac tombe avec sa longue-vue et sa lanterne ; un sac brûlé dans la lave les laisse tomber.

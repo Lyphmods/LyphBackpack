@@ -31,6 +31,15 @@
 | `RenderLayer#submit`, `AvatarRenderState` (`id`, `chestEquipment`, `isInvisible`, `showCape`), `HumanoidModel#body`, `BlockModelResolver`, `BlockModelRenderState#submit`, `BlockDisplayContext.create()` | common (client) | `BackpackLayer`, `WornBackpackRendering` | Rendu sur le dos (API d'extraction/soumission de 26.x) |
 | Fabric `LivingEntityRenderLayerRegistrationCallback`, `LivingEntityFeatureRenderEvents.ALLOW_CAPE_RENDER` / NeoForge `EntityRenderersEvent.AddLayers`, `RegisterRenderStateModifiersEvent#registerAvatarEntityModifier` | fabric / neoforge | entrées client | Couche et cape |
 | Fabric `FabricClientGameTest`, `ClientGameTestContext` | fabric (tests) | `BackpackScreenshotClientGameTest` | Captures |
+| `Camera#calculateFov(float)` (privée) | common (mixin) | `CameraMixin` | Zoom |
+| `MouseHandler#onScroll(long, double, double)`, `MouseHandler#turnPlayer(double)` → `LocalPlayer#turn(DD)V` | fabric (mixin) | `MouseHandlerMixin` | Molette et sensibilité du zoom |
+| NeoForge `CalculatePlayerTurnEvent`, `InputEvent.MouseScrollingEvent` ; formule de sensibilité vanilla `(0.6 s + 0.2)³` | neoforge / core | `LyphBackpackNeoForgeClient`, `ZoomMath` | Zoom |
+| `LocalPlayer#isScoping`, `SoundEvents.SPYGLASS_USE` / `SPYGLASS_STOP_USING`, `SimpleSoundInstance.forUI` | common (client) | `SpyglassZoom` | Zoom suspendu pendant la longue-vue vanilla ; sons |
+| `DataComponentType.builder()` (`persistent`, `networkSynchronized`), `BlockEntity#applyImplicitComponents` / `collectImplicitComponents`, `ValueOutput#store` / `ValueInput#read` | common | `BackpackAttachments`, `BackpackBlockEntity` | Composant des emplacements |
+| `BlockBehaviour.Properties#lightLevel`, `IntegerProperty`, `BlockStateProperties.HANGING` | common | `BackpackBlock(s)`, `LanternModels` | Lumière du sac posé, lanterne pendue |
+| `BlockEntityRenderer` (`createRenderState`, `extractRenderState`, `submit`), `PoseStack#rotateDegrees` ; Fabric `BlockEntityRenderers.register` / NeoForge `RegisterRenderers` | common / loaders | `BackpackBlockEntityRenderer` | Lanterne du sac posé |
+| `Slot#getNoItemIcon`, `AbstractContainerScreen#hasClickedOutside` ; sprites `textures/gui/sprites/container/slot/*` | common | `AttachmentSlot`, `BackpackScreen` | Panneau des emplacements |
+| LambDynamicLights `EntityLuminance`, `EntityLuminance.Type.registerSimple`, `DynamicLightsInitializer` | common (compat) | `compat.dynamiclights` | Lumière de la lanterne portée |
 | `new MenuType<>(…, FeatureFlags.VANILLA_SET)` | fabric, neoforge | entrées des loaders | Constructeur privé en vanilla, ouvert par les deux loaders |
 | `MenuScreens.register` / `RegisterMenuScreensEvent` | fabric / neoforge | entrées client | Écran du sac |
 | `CreativeModeTabEvents` / `BuildCreativeModeTabContentsEvent` | fabric / neoforge | entrées | Onglet créatif |

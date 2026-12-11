@@ -9,7 +9,9 @@ common/        Minecraft vanilla (NeoForm), aucun import de loader
   platform/    `Registrar` : enregistrer dans un registre à la manière du loader
   worn/        sac porté : stockage (interface implémentée par chaque loader), actions, contenu ouvert
   client/      code client uniquement (rendu, écrans, touches)
-  compat/      mods d'emplacements, chargés seulement s'ils sont présents — à venir, étape 6
+  attachment/  emplacements spécialisés (longue-vue, lanterne)
+  mixin/       mixins communs aux deux loaders (CameraMixin)
+  compat/      intégrations chargées seulement si le mod visé est là (LambDynamicLights ; mods d'emplacements à l'étape 6)
 fabric/        point d'entrée Fabric, implémentations Fabric de platform/
 neoforge/      point d'entrée NeoForge, implémentations NeoForge de platform/
 ```
@@ -42,7 +44,18 @@ neoforge/      point d'entrée NeoForge, implémentations NeoForge de platform/
 | `FabricWornBackpackStorage` / `NeoForgeWornBackpackStorage` | fabric / neoforge | Attachements de données de chaque loader |
 | `client.BackpackLayer` | common (client) | Le sac dessiné sur le dos (modèle du bloc), plastron, invisibilité |
 | `client.WornBackpackRendering` | common (client) | Aspect du sac porté d'un joueur affiché, retrouvé par son identifiant ; cape cachée |
-| `PlacedBackpackGameTest`, `WornBackpackGameTest` | fabric (gametest) | GameTests du sac posé et du sac porté |
+| `BackpackConfig` | common | Options de LyphBackpack dans LyphCore (zoom) |
+| `attachment.BackpackAttachment` | common | Les sortes d'emplacements spécialisés (longue-vue, lanterne) et leur tag |
+| `attachment.BackpackAttachments` | common | Composant `lyph_backpack:attachments`, lecture, lumière d'une lanterne |
+| `attachment.AttachmentSlot`, `attachment.AttachmentContainer` | common | Case spécialisée de l'écran ; contenu des emplacements pendant que l'écran est ouvert |
+| `core.ZoomMath` | common (Java pur) | Calcul du zoom : limites, molette, transition, sensibilité |
+| `client.zoom.SpyglassZoom` | common (client) | État du zoom, appelé par les crochets de champ de vision, souris et molette |
+| `client.LanternModels` | common (client) | Lanterne dessinée sur le côté du sac (porté et posé) |
+| `client.BackpackBlockEntityRenderer` | common (client) | Lanterne du sac posé |
+| `mixin.CameraMixin` | common (client, deux loaders) | Champ de vision zoomé |
+| `fabric.mixin.MouseHandlerMixin` | fabric (client) | Molette et sensibilité pendant le zoom (NeoForge : événements) |
+| `compat.dynamiclights.*` | common (client) | Compat LambDynamicLights : lumière de la lanterne portée |
+| `PlacedBackpackGameTest`, `WornBackpackGameTest`, `AttachmentGameTest` | fabric (gametest) | GameTests du sac posé, du sac porté et des emplacements spécialisés |
 | `BackpackScreenshotClientGameTest` | fabric (gametest) | Test client : captures du sac porté et posé (`screenshots.yml`) |
 
 ## Prévu (d'après SPEC.md)
