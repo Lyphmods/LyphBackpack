@@ -9,5 +9,6 @@
   "lyph_backpack.config.zoom.smooth": "Smooth zoom",
   "lyph_backpack.config.zoom.smooth.tooltip": "Ease in and out instead of jumping.",
   "lyph_backpack.config.zoom.sensitivity": "Mouse sensitivity while zoomed",
-  "lyph_backpack.config.zoom.sensitivity.tooltip": "1 = sensitivity divided by the zoom factor; lower is slower, higher is faster."
+  "lyph_backpack.config.zoom.sensitivity.tooltip": "1 = sensitivity divided by the zoom factor; lower is slower, higher is faster.",
+  "key.lyph_backpack.zoom": "Zoom (spyglass in the backpack)"
 }

@@ -22,7 +22,7 @@ public final class LyphBackpackFabricClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		MenuScreens.register(BackpackMenus.backpack(), BackpackScreen::new);
 		KeyMapping.Category category = KeyMapping.Category.register(LyphBackpack.id("backpack"));
-		KeyMappingHelper.registerKeyMapping(BackpackKeys.create(category));
+		BackpackKeys.create(category).forEach(KeyMappingHelper::registerKeyMapping);
 		ClientTickEvents.END_CLIENT_TICK.register(minecraft -> BackpackKeys.tick(minecraft, ClientPlayNetworking::send));
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register((entityType, renderer, helper, context) -> {
 			if (renderer instanceof AvatarRenderer<?> avatarRenderer) {

@@ -9,5 +9,6 @@
   "lyph_backpack.config.zoom.smooth": "Zoom fluide",
   "lyph_backpack.config.zoom.smooth.tooltip": "Transition douce au lieu d'un saut.",
   "lyph_backpack.config.zoom.sensitivity": "Sensibilité pendant le zoom",
-  "lyph_backpack.config.zoom.sensitivity.tooltip": "1 = sensibilité divisée par le zoom ; moins, plus lent ; plus, plus rapide."
+  "lyph_backpack.config.zoom.sensitivity.tooltip": "1 = sensibilité divisée par le zoom ; moins, plus lent ; plus, plus rapide.",
+  "key.lyph_backpack.zoom": "Zoom (longue-vue dans le sac)"
 }

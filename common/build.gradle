@@ -11,6 +11,7 @@ neoForge {
 
 dependencies {
 	compileOnly "io.github.lyphmods.core:lyph_core-common:${lyph_core_version}"
+	compileOnly "net.fabricmc:sponge-mixin:${mixin_version}"
 	testImplementation platform("org.junit:junit-bom:${junit_version}")
 	testImplementation 'org.junit.jupiter:junit-jupiter'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

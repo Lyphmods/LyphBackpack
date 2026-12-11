@@ -10,6 +10,7 @@
 	},
 	"license": "${license}",
 	"environment": "*",
+	"mixins": ["lyph_backpack.mixins.json", "lyph_backpack.fabric.mixins.json"],
 	"entrypoints": {
 		"main": ["io.github.lyphmods.backpack.fabric.LyphBackpackFabric"],
 		"client": ["io.github.lyphmods.backpack.fabric.LyphBackpackFabricClient"]
