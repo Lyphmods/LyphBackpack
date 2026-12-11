@@ -3,5 +3,11 @@
   "container.lyph_backpack.backpack": "Backpack",
   "block.lyph_backpack.backpack": "Backpack",
   "key.lyph_backpack.backpack": "Open / take off the backpack (sneak)",
-  "key.category.lyph_backpack.backpack": "LyphBackpack"
+  "key.category.lyph_backpack.backpack": "LyphBackpack",
+  "lyph_backpack.config.zoom.start": "Starting zoom",
+  "lyph_backpack.config.zoom.start.tooltip": "Zoom factor each press of the zoom key starts from (spyglass in the backpack).",
+  "lyph_backpack.config.zoom.smooth": "Smooth zoom",
+  "lyph_backpack.config.zoom.smooth.tooltip": "Ease in and out instead of jumping.",
+  "lyph_backpack.config.zoom.sensitivity": "Mouse sensitivity while zoomed",
+  "lyph_backpack.config.zoom.sensitivity.tooltip": "1 = sensitivity divided by the zoom factor; lower is slower, higher is faster."
 }

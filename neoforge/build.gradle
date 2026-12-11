@@ -27,6 +27,11 @@ neoForge {
 	}
 }
 
+dependencies {
+	// LyphCore, embedded (jar-in-jar): LyphCore docs/API.md
+	jarJar(implementation("io.github.lyphmods.core:lyph_core-neoforge:${lyph_core_version}"))
+}
+
 // Loader attribute (mcgradleconventions): keeps each module's Minecraft on its own classpath.
 def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
 ['apiElements', 'runtimeElements', 'sourcesElements'].each { variant ->

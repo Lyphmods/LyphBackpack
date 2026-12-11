@@ -22,3 +22,10 @@ type = "required"
 versionRange = "${minecraft_version_range}"
 ordering = "NONE"
 side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "lyph_core"
+type = "required"
+versionRange = "[${lyph_core_version_min},)"
+ordering = "NONE"
+side = "BOTH"

@@ -1,6 +1,21 @@
-// Shared by the three modules: Java version, jar name, metadata expansion.
+// Shared by the three modules: Java version, jar name, metadata expansion, repositories.
 plugins {
 	id 'java-library'
+}
+
+repositories {
+	// Jars shared between Lyph mods, LyphCore first (handbook, ENGINEERING.md; LyphCore docs/API.md).
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = 'Lyph'
+				url = uri('https://raw.githubusercontent.com/Lyphmods/maven/main')
+			}
+		}
+		filter {
+			includeGroupAndSubgroups('io.github.lyphmods')
+		}
+	}
 }
 
 base {
@@ -34,6 +49,7 @@ processResources {
 		'fabric_loader_version'        : fabric_loader_version,
 		'neoforge_version'             : neoforge_version,
 		'neoforge_loader_version_range': neoforge_loader_version_range,
+		'lyph_core_version_min'        : lyph_core_version_min,
 	]
 	inputs.properties(expandProps)
 

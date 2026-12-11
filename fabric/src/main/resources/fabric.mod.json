@@ -15,6 +15,7 @@
 		"client": ["io.github.lyphmods.backpack.fabric.LyphBackpackFabricClient"]
 	},
 	"depends": {
+		"lyph_core": ">=${lyph_core_version_min}",
 		"fabricloader": ">=${fabric_loader_version}",
 		"fabric-api": "*",
 		"minecraft": "~${minecraft_version}",

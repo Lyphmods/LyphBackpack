@@ -1,5 +1,6 @@
 package io.github.lyphmods.backpack;
 
+import io.github.lyphmods.core.api.LyphConfigs;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -21,6 +22,7 @@ public final class LyphBackpack {
 	}
 
 	public static void init() {
+		LyphConfigs.register(BackpackConfig.CONFIG);
 		LOG.info("LyphBackpack loaded");
 	}
 }
