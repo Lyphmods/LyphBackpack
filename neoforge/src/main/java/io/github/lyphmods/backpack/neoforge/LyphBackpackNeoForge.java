@@ -6,6 +6,8 @@ import io.github.lyphmods.backpack.block.BackpackBlocks;
 import io.github.lyphmods.backpack.inventory.BackpackMenus;
 import io.github.lyphmods.backpack.item.BackpackItems;
 import io.github.lyphmods.backpack.network.BackpackKeyPayload;
+import io.github.lyphmods.backpack.network.ZoomPayload;
+import io.github.lyphmods.backpack.worn.ZoomSounds;
 import io.github.lyphmods.backpack.worn.WornBackpackActions;
 import io.github.lyphmods.backpack.worn.WornBackpacks;
 import net.minecraft.core.registries.Registries;
@@ -53,8 +55,11 @@ public final class LyphBackpackNeoForge {
 	}
 
 	private static void registerPayloads(RegisterPayloadHandlersEvent event) {
-		event.registrar("1").playToServer(BackpackKeyPayload.TYPE, BackpackKeyPayload.STREAM_CODEC,
-				(payload, context) -> WornBackpackActions.onKey((ServerPlayer) context.player()));
+		event.registrar("1")
+				.playToServer(BackpackKeyPayload.TYPE, BackpackKeyPayload.STREAM_CODEC,
+						(payload, context) -> WornBackpackActions.onKey((ServerPlayer) context.player()))
+				.playToServer(ZoomPayload.TYPE, ZoomPayload.STREAM_CODEC,
+						(payload, context) -> ZoomSounds.onZoom((ServerPlayer) context.player(), payload.zooming()));
 	}
 
 	/** Through the death drops list rather than the world, so grave mods collect the backpack too. */

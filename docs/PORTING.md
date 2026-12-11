@@ -24,7 +24,8 @@
 | Table de butin `minecraft:copy_components` (champ `modifier`) | common (données) | `loot_table/blocks/backpack.json` | Objet qui garde son contenu |
 | `fabricApi.configureTests`, `net.fabricmc.fabric.api.gametest.v1.GameTest`, `GameTestHelper#makeMockServerPlayerInLevel` (déprécié, à remplacer s'il disparaît) | fabric (tests) | `PlacedBackpackGameTest` | GameTests |
 | Fabric `AttachmentRegistry` (`persistent`, `copyOnDeath`, `syncWith`) / NeoForge `AttachmentType.builder` (`serialize`, `copyOnDeath`, `sync`) | fabric / neoforge | `*WornBackpackStorage` | Sac porté |
-| Fabric `PayloadTypeRegistry.serverboundPlay`, `ServerPlayNetworking`, `ClientPlayNetworking` / NeoForge `RegisterPayloadHandlersEvent`, `ClientPacketDistributor` | fabric / neoforge | entrées | Touche du sac |
+| Fabric `PayloadTypeRegistry.serverboundPlay`, `ServerPlayNetworking`, `ClientPlayNetworking` / NeoForge `RegisterPayloadHandlersEvent`, `ClientPacketDistributor` | fabric / neoforge | entrées | Touche du sac, début et fin du zoom (sons) |
+| `Level#playSound(Entity, double, double, double, SoundEvent, SoundSource, float, float)` (exclut l'entité donnée) | common `worn/ZoomSounds` | serveur | Sons du zoom pour les autres joueurs |
 | `KeyMapping` (`Category`, `InputConstants.Type.KEYBOARD`), `Minecraft#gui.screen()` | common (client) | `BackpackKeys` | Touche B (en 26.x, l'écran ouvert se lit par `gui.screen()`) |
 | Fabric `KeyMappingHelper`, `ClientTickEvents` / NeoForge `RegisterKeyMappingsEvent`, `ClientTickEvent.Post` | fabric / neoforge | entrées client | Touche B |
 | Fabric `ServerLivingEntityEvents.AFTER_DEATH` / NeoForge `LivingDropsEvent` ; `GameRules.KEEP_INVENTORY` | fabric / neoforge / common | `WornBackpackActions#takeDeathDrop` | Mort |

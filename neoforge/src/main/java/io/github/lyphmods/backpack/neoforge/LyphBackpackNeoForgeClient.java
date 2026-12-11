@@ -42,6 +42,7 @@ public final class LyphBackpackNeoForgeClient {
 		modBus.addListener(LyphBackpackNeoForgeClient::hideCapes);
 		NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) ->
 				BackpackKeys.tick(Minecraft.getInstance(), payload -> ClientPacketDistributor.sendToServer(payload)));
+		SpyglassZoom.install(payload -> ClientPacketDistributor.sendToServer(payload));
 		NeoForge.EVENT_BUS.addListener(LyphBackpackNeoForgeClient::slowTurnWhileZooming);
 		NeoForge.EVENT_BUS.addListener(LyphBackpackNeoForgeClient::scrollZoom);
 	}

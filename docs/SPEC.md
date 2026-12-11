@@ -100,7 +100,7 @@ Décision de Lyphmeno (handbook, BRAND.md) : le zoom n'existe que lorsqu'une lon
 - **Molette pendant l'appui** : règle le zoom (vers le haut, plus près), entre ×1,5 et ×20 ; la molette ne change alors pas d'objet dans la barre. Chaque nouvel appui repart du zoom de départ.
 - **Souris** : la sensibilité baisse avec le zoom (divisée par le facteur de zoom), pour viser aussi finement qu'à vue normale.
 - **Options** (menu Lyph de LyphCore, propres à chaque joueur) : zoom de départ (×1,5 à ×10, défaut ×4), transition fluide (oui par défaut ; sinon le zoom est immédiat), sensibilité pendant le zoom (×0,25 à ×2 de la baisse automatique, défaut ×1).
-- **Ni écran ni son de lunette** : pas de cache noir comme la longue-vue en main, la vue reste libre ; le son de la longue-vue joue au début et à la fin du zoom.
+- **Ni écran ni son de lunette** : pas de cache noir comme la longue-vue en main, la vue reste libre ; les sons de la longue-vue jouent au début et à la fin du zoom, **entendus aussi par les joueurs autour**, comme avec la longue-vue en main (le client prévient le serveur, qui les joue aux autres ; le joueur lui-même les entend tout de suite, sans attendre le serveur).
 - Conditions, vérifiées à chaque image : sac porté avec une longue-vue dans sa case, joueur vivant, pas en spectateur, aucun écran ouvert. Dès qu'une condition tombe, le zoom s'arrête (en douceur si la transition est fluide).
 - **Cas limites** :
   - sac retiré, posé, échangé ou tombé pendant le zoom : le zoom s'arrête ;
@@ -108,7 +108,7 @@ Décision de Lyphmeno (handbook, BRAND.md) : le zoom n'existe que lorsqu'une lon
   - mort : le zoom s'arrête ; avec keepInventory, il revient à la prochaine pression ;
   - **longue-vue vanilla tenue en main et utilisée** : elle garde son comportement vanilla (cache, zoom ×10) et notre zoom est suspendu tant qu'elle vise, pour ne jamais cumuler les deux ;
   - vue à la troisième personne : le zoom marche aussi (il resserre la caméra) ;
-  - serveur ou client sans le mod : impossible de se connecter (le mod ajoute un objet et un bloc, il doit être des deux côtés). Le zoom lui-même est purement client : aucun message réseau, le serveur ne fait que synchroniser le contenu des emplacements du sac porté.
+  - serveur ou client sans le mod : impossible de se connecter (le mod ajoute un objet et un bloc, il doit être des deux côtés). Le zoom lui-même est purement client ; seuls son début et sa fin sont envoyés au serveur, pour les sons (voir « Ni écran ni son de lunette »).
 
 ## 14. Emplacement lanterne (2026-12-11)
 - Accepte les lanternes : lanterne, lanterne des âmes, les huit lanternes en cuivre, et celles des autres mods par le tag `lyph_backpack:lanterns` (qui inclut `#c:lanterns` s'il existe).

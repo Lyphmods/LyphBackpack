@@ -83,6 +83,8 @@ Demande de Lyphmeno, choix laissés à l'agent :
   **Choix** : sac **posé**, vraie lumière de bloc (propriété d'état `lantern_light`, moteur de lumière du jeu, gratuit et compatible Sodium) ; sac **porté**, visuel, plus vraie lumière **déléguée aux mods de lumière dynamique** quand ils sont là : compat LambDynamicLights (Fabric et NeoForge, client), qui calcule déjà cette lumière pour les objets tenus en main et est fait pour tenir avec Sodium. Sans eux, comportement vanilla : un objet porté n'éclaire pas.
 - **LyphCore embarqué** (0.1.0, handbook, ENGINEERING.md) pour les options du zoom, toutes en `Scope.CLIENT`.
 
+- **Sons du zoom (ajout du 2026-12-11, demande de Lyphmeno)** : ceux de la longue-vue vanilla (`SPYGLASS_USE`, `SPYGLASS_STOP_USING`), entendus par tous comme en vanilla. Le client les joue tout de suite pour lui-même et envoie `ZoomPayload` ; le serveur (`ZoomSounds`) les joue aux autres joueurs, en excluant le joueur qui zoome. Il n'accepte un début qu'avec une longue-vue dans le sac porté, et un seul début avant chaque fin, pour qu'un client ne fasse pas entendre plus que la longue-vue vanilla.
+
 ## Ouvert
 - Licence du mod (provisoirement « All Rights Reserved »).
 - Geste pour dormir depuis le sac (SPEC.md §5, proposé : touche N).

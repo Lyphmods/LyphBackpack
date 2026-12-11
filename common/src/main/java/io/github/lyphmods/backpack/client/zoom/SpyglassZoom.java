@@ -5,25 +5,36 @@ import io.github.lyphmods.backpack.attachment.BackpackAttachment;
 import io.github.lyphmods.backpack.attachment.BackpackAttachments;
 import io.github.lyphmods.backpack.client.BackpackKeys;
 import io.github.lyphmods.backpack.core.ZoomMath;
+import io.github.lyphmods.backpack.network.ZoomPayload;
 import io.github.lyphmods.backpack.worn.WornBackpacks;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import java.util.function.Consumer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 
 /**
- * The zoom given by a spyglass stored in the worn backpack (SPEC.md §13), purely client-side.
- * Updated once per frame from the field-of-view hook; the mouse and wheel hooks read its state.
- * Suspended while the vanilla spyglass is in use, so the two never stack.
+ * The zoom given by a spyglass stored in the worn backpack (SPEC.md §13), client-side. Updated
+ * once per frame from the field-of-view hook; the mouse and wheel hooks read its state. Suspended
+ * while the vanilla spyglass is in use, so the two never stack. Its start and stop are sent to the
+ * server only so the players around hear the spyglass sounds (ZoomSounds).
  */
 public final class SpyglassZoom {
 	private static double target = 1.0;
 	private static double current = 1.0;
 	private static long lastFrameNanos;
 	private static boolean zooming;
+	private static Consumer<CustomPacketPayload> sendToServer = payload -> {
+	};
 
 	private SpyglassZoom() {
+	}
+
+	/** Set by the loader: how to send a payload to the server. */
+	public static void install(Consumer<CustomPacketPayload> sender) {
+		sendToServer = sender;
 	}
 
 	/** Called by the field-of-view hook every frame: returns the zoomed field of view. */
@@ -32,6 +43,7 @@ public final class SpyglassZoom {
 		if (wanted != zooming) {
 			target = wanted ? ZoomMath.clamp(BackpackConfig.ZOOM_START.get()) : 1.0;
 			play(wanted ? SoundEvents.SPYGLASS_USE : SoundEvents.SPYGLASS_STOP_USING);
+			sendToServer.accept(new ZoomPayload(wanted));
 			zooming = wanted;
 		}
 		long now = System.nanoTime();
