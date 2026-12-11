@@ -1,6 +1,7 @@
 package io.github.lyphmods.backpack.neoforge;
 
 import io.github.lyphmods.backpack.LyphBackpack;
+import io.github.lyphmods.backpack.attachment.BackpackAttachments;
 import io.github.lyphmods.backpack.block.BackpackBlocks;
 import io.github.lyphmods.backpack.inventory.BackpackMenus;
 import io.github.lyphmods.backpack.item.BackpackItems;
@@ -36,6 +37,7 @@ public final class LyphBackpackNeoForge {
 	}
 
 	private static void register(RegisterEvent event) {
+		event.register(Registries.DATA_COMPONENT_TYPE, helper -> BackpackAttachments.register(helper::register));
 		event.register(Registries.BLOCK, helper -> BackpackBlocks.registerBlocks(helper::register));
 		event.register(Registries.BLOCK_ENTITY_TYPE, helper -> BackpackBlocks.registerBlockEntityTypes(helper::register));
 		event.register(Registries.ITEM, helper -> BackpackItems.register(helper::register));

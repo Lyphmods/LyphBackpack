@@ -1,5 +1,7 @@
 package io.github.lyphmods.backpack.worn;
 
+import io.github.lyphmods.backpack.attachment.AttachmentContainer;
+import io.github.lyphmods.backpack.attachment.BackpackAttachments;
 import io.github.lyphmods.backpack.inventory.BackpackMenu;
 import io.github.lyphmods.backpack.inventory.BackpackMenus;
 import io.github.lyphmods.backpack.item.BackpackItem;
@@ -14,6 +16,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.gamerules.GameRules;
 import org.jspecify.annotations.Nullable;
 
@@ -55,7 +58,23 @@ public final class WornBackpackActions {
 				? backpack.getHoverName()
 				: Component.translatable("container.lyph_backpack.backpack");
 		player.openMenu(new SimpleMenuProvider((containerId, inventory, opener) ->
-				new BackpackMenu(BackpackMenus.backpack(), containerId, inventory, new WornBackpackContainer(player, backpack)), title));
+				new BackpackMenu(BackpackMenus.backpack(), containerId, inventory,
+						new WornBackpackContainer(player, backpack), wornAttachments(player, backpack)), title));
+	}
+
+	/**
+	 * The worn backpack's specialized slots: each change is written into the worn stack and
+	 * re-synced as its appearance, since other players see the lantern and the zoom needs the spyglass.
+	 */
+	private static AttachmentContainer wornAttachments(ServerPlayer player, ItemStack backpack) {
+		AttachmentContainer attachments = new AttachmentContainer(changed -> {
+			if (WornBackpacks.get(player) == backpack) {
+				backpack.set(BackpackAttachments.component(), BackpackAttachments.toComponent(changed));
+				WornBackpacks.set(player, backpack);
+			}
+		});
+		attachments.load(backpack.getOrDefault(BackpackAttachments.component(), ItemContainerContents.EMPTY));
+		return attachments;
 	}
 
 	/** Into the empty main hand, else the inventory, else on the ground at the player's feet. */

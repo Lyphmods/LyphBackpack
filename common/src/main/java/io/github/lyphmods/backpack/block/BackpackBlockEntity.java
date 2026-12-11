@@ -1,15 +1,27 @@
 package io.github.lyphmods.backpack.block;
 
+import io.github.lyphmods.backpack.attachment.AttachmentContainer;
+import io.github.lyphmods.backpack.attachment.BackpackAttachment;
+import io.github.lyphmods.backpack.attachment.BackpackAttachments;
 import io.github.lyphmods.backpack.inventory.BackpackMenu;
 import io.github.lyphmods.backpack.inventory.BackpackMenus;
 import io.github.lyphmods.backpack.inventory.BackpackStorage;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ItemContainerContents;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -18,10 +30,15 @@ import net.minecraft.world.level.storage.ValueOutput;
 /**
  * The contents of a backpack set on the ground. Moving between item and block goes through the
  * vanilla {@code minecraft:container} component, which {@link BaseContainerBlockEntity} reads when
- * placed and writes when collected. Hoppers obey the same storage rule as the screen.
+ * placed and writes when collected. Hoppers obey the same storage rule as the screen and never
+ * see the specialized slots, kept apart in {@link #attachments()} (SPEC.md §12); a lantern there
+ * lights the block through its {@code lantern_light} state.
  */
 public class BackpackBlockEntity extends BaseContainerBlockEntity {
+	private static final String ATTACHMENTS_KEY = "attachments";
+
 	private NonNullList<ItemStack> items = NonNullList.withSize(BackpackStorage.SIZE, ItemStack.EMPTY);
+	private final AttachmentContainer attachments = new AttachmentContainer(container -> attachmentsChanged());
 
 	public BackpackBlockEntity(BlockPos pos, BlockState state) {
 		super(BackpackBlocks.blockEntityType(), pos, state);
@@ -32,6 +49,23 @@ public class BackpackBlockEntity extends BaseContainerBlockEntity {
 		ItemStack stack = BackpackBlock.emptyItem();
 		stack.applyComponents(collectComponents());
 		return stack;
+	}
+
+	/** The specialized slots (spyglass, lantern), apart from the grid. */
+	public AttachmentContainer attachments() {
+		return attachments;
+	}
+
+	private void attachmentsChanged() {
+		setChanged();
+		if (level != null && !level.isClientSide()) {
+			int light = BackpackAttachments.lanternLight(attachments.getItem(BackpackAttachment.LANTERN.index()));
+			BlockState state = getBlockState();
+			if (state.hasProperty(BackpackBlock.LANTERN_LIGHT) && state.getValue(BackpackBlock.LANTERN_LIGHT) != light) {
+				level.setBlock(worldPosition, state.setValue(BackpackBlock.LANTERN_LIGHT, light), Block.UPDATE_ALL);
+			}
+			level.sendBlockUpdated(worldPosition, state, getBlockState(), Block.UPDATE_CLIENTS);
+		}
 	}
 
 	@Override
@@ -61,7 +95,7 @@ public class BackpackBlockEntity extends BaseContainerBlockEntity {
 
 	@Override
 	protected AbstractContainerMenu createMenu(int containerId, Inventory inventory) {
-		return new BackpackMenu(BackpackMenus.backpack(), containerId, inventory, this);
+		return new BackpackMenu(BackpackMenus.backpack(), containerId, inventory, this, attachments);
 	}
 
 	@Override
@@ -69,12 +103,38 @@ public class BackpackBlockEntity extends BaseContainerBlockEntity {
 		super.loadAdditional(input);
 		items = NonNullList.withSize(getContainerSize(), ItemStack.EMPTY);
 		ContainerHelper.loadAllItems(input, items);
+		attachments.load(input.read(ATTACHMENTS_KEY, ItemContainerContents.CODEC).orElse(ItemContainerContents.EMPTY));
 	}
 
 	@Override
 	protected void saveAdditional(ValueOutput output) {
 		super.saveAdditional(output);
 		ContainerHelper.saveAllItems(output, items, false);
+		output.store(ATTACHMENTS_KEY, ItemContainerContents.CODEC, BackpackAttachments.toComponent(attachments));
+	}
+
+	/** Specialized slots come from and go back to the item's {@code lyph_backpack:attachments} component. */
+	@Override
+	protected void applyImplicitComponents(DataComponentGetter components) {
+		super.applyImplicitComponents(components);
+		attachments.load(components.getOrDefault(BackpackAttachments.component(), ItemContainerContents.EMPTY));
+	}
+
+	@Override
+	protected void collectImplicitComponents(DataComponentMap.Builder components) {
+		super.collectImplicitComponents(components);
+		components.set(BackpackAttachments.component(), BackpackAttachments.toComponent(attachments));
+	}
+
+	/** Clients draw the hanging lantern, so they get the block entity's data. */
+	@Override
+	public Packet<ClientGamePacketListener> getUpdatePacket() {
+		return ClientboundBlockEntityDataPacket.create(this);
+	}
+
+	@Override
+	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+		return saveCustomOnly(registries);
 	}
 
 	/** The contents leave with the item (loot table, pick-up), never spilled on removal. */

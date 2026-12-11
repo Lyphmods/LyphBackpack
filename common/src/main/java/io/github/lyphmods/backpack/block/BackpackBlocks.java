@@ -28,7 +28,8 @@ public final class BackpackBlocks {
 				.sound(SoundType.WOOL)
 				.strength(0.8F)
 				.noOcclusion()
-				.pushReaction(PushReaction.POPPED));
+				.pushReaction(PushReaction.POPPED)
+				.lightLevel(state -> state.getValue(BackpackBlock.LANTERN_LIGHT)));
 		registrar.register(key, block);
 	}
 

@@ -1,9 +1,13 @@
 package io.github.lyphmods.backpack.item;
 
 import io.github.lyphmods.backpack.worn.WornBackpackActions;
+import io.github.lyphmods.backpack.attachment.BackpackAttachments;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemUtils;
+import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.BlockItem;
@@ -27,6 +31,16 @@ public class BackpackItem extends BlockItem {
 	@Override
 	public boolean canFitInsideContainerItems() {
 		return false;
+	}
+
+	/** Destroyed on the ground: the specialized slots spill too, not only the grid (SPEC.md §12). */
+	@Override
+	public void onDestroyed(ItemEntity entity) {
+		super.onDestroyed(entity);
+		ItemContainerContents attachments = entity.getItem().set(BackpackAttachments.component(), ItemContainerContents.EMPTY);
+		if (attachments != null) {
+			ItemUtils.onContainerDestroyed(entity, attachments.nonEmptyItemCopyStream());
+		}
 	}
 
 	/** Placed only while sneaking (SPEC.md §4); a plain right-click is for wearing it. */

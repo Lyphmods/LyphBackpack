@@ -1,5 +1,7 @@
 package io.github.lyphmods.backpack.block;
 
+import io.github.lyphmods.backpack.attachment.BackpackAttachment;
+import io.github.lyphmods.backpack.attachment.BackpackAttachments;
 import io.github.lyphmods.backpack.item.BackpackItems;
 import io.github.lyphmods.backpack.worn.WornBackpacks;
 import java.util.Map;
@@ -31,6 +33,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.PathComputationType;
@@ -43,22 +46,25 @@ import org.jspecify.annotations.Nullable;
 /**
  * The backpack set down on the ground (SPEC.md §4): opens like a chest, picked back up with an
  * empty hand while sneaking, and always drops as one item with its contents (loot table copies
- * the {@code minecraft:container} component), never spilling them.
+ * the {@code minecraft:container} component), never spilling them. A lantern in its specialized
+ * slot makes it give off that lantern's light ({@link #LANTERN_LIGHT}, SPEC.md §14).
  */
 public class BackpackBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
 	public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
+	/** Light of the lantern in the specialized slot, 0 without one: the block's light emission. */
+	public static final IntegerProperty LANTERN_LIGHT = IntegerProperty.create("lantern_light", 0, 15);
 	/** Front pocket facing north; matches the provisional block model. */
 	private static final Map<Direction, VoxelShape> SHAPES = Shapes.rotateHorizontal(Block.box(3.0, 0.0, 4.0, 13.0, 13.0, 12.0));
 
 	public BackpackBlock(Properties properties) {
 		super(properties);
-		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(WATERLOGGED, false));
+		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(WATERLOGGED, false).setValue(LANTERN_LIGHT, 0));
 	}
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(FACING, WATERLOGGED);
+		builder.add(FACING, WATERLOGGED, LANTERN_LIGHT);
 	}
 
 	/** The front pocket faces the player who sets it down. */
@@ -67,7 +73,9 @@ public class BackpackBlock extends BaseEntityBlock implements SimpleWaterloggedB
 		FluidState fluid = context.getLevel().getFluidState(context.getClickedPos());
 		return defaultBlockState()
 				.setValue(FACING, context.getHorizontalDirection().getOpposite())
-				.setValue(WATERLOGGED, fluid.is(Fluids.WATER));
+				.setValue(WATERLOGGED, fluid.is(Fluids.WATER))
+				.setValue(LANTERN_LIGHT, BackpackAttachments.lanternLight(
+						BackpackAttachments.get(context.getItemInHand(), BackpackAttachment.LANTERN)));
 	}
 
 	@Override
