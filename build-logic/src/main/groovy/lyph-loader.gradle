@@ -14,6 +14,8 @@ configurations {
 }
 
 dependencies {
+	// Optional compat compiled with the common sources, never shipped (docs/COMPATIBILITY.md).
+	compileOnly "dev.lambdaurora.lambdynamiclights:lambdynamiclights-api:${lambdynamiclights_version}"
 	// The attribute picks the common module's plain variant, so the loader does not inherit
 	// common's vanilla Minecraft (NeoForm) on top of its own.
 	compileOnly(project(':common')) {

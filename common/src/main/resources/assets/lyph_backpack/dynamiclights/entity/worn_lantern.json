@@ -1,0 +1,8 @@
+{
+  "match": {
+    "type": "minecraft:player"
+  },
+  "luminance": {
+    "type": "lyph_backpack:worn_lantern"
+  }
+}

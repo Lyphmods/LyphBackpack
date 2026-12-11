@@ -9,6 +9,10 @@ displayName = "${mod_name}"
 authors = "${mod_author}"
 description = '''${description}'''
 
+# LambDynamicLights compat (optional): only LambDynamicLights reads this entrypoint.
+[modproperties."${mod_id}"."yumi:entrypoints"]
+"lambdynlights:initializer" = "io.github.lyphmods.backpack.compat.dynamiclights.BackpackDynamicLights"
+
 [[dependencies.${mod_id}]]
 modId = "neoforge"
 type = "required"
@@ -32,3 +36,10 @@ side = "BOTH"
 
 [[mixins]]
 config = "lyph_backpack.mixins.json"
+
+[[dependencies.${mod_id}]]
+modId = "lambdynlights"
+type = "optional"
+versionRange = "[4.13,)"
+ordering = "NONE"
+side = "CLIENT"

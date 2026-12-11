@@ -16,6 +16,18 @@ repositories {
 			includeGroupAndSubgroups('io.github.lyphmods')
 		}
 	}
+	// LambDynamicLights API (optional compat: docs/COMPATIBILITY.md)
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = 'Gegy'
+				url = uri('https://maven.gegy.dev')
+			}
+		}
+		filter {
+			includeGroupAndSubgroups('dev.lambdaurora')
+		}
+	}
 	// Mixin annotations for the common module (the loaders bring their own Mixin at runtime).
 	maven {
 		name = 'Fabric'

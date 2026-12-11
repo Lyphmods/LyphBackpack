@@ -13,7 +13,11 @@
 	"mixins": ["lyph_backpack.mixins.json", "lyph_backpack.fabric.mixins.json"],
 	"entrypoints": {
 		"main": ["io.github.lyphmods.backpack.fabric.LyphBackpackFabric"],
-		"client": ["io.github.lyphmods.backpack.fabric.LyphBackpackFabricClient"]
+		"client": ["io.github.lyphmods.backpack.fabric.LyphBackpackFabricClient"],
+		"lambdynlights:initializer": ["io.github.lyphmods.backpack.compat.dynamiclights.BackpackDynamicLights"]
+	},
+	"suggests": {
+		"lambdynlights": "*"
 	},
 	"depends": {
 		"lyph_core": ">=${lyph_core_version_min}",
