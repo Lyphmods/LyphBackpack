@@ -12,7 +12,9 @@ neoForge {
 dependencies {
 	compileOnly "io.github.lyphmods.core:lyph_core-common:${lyph_core_version}"
 	compileOnly "net.fabricmc:sponge-mixin:${mixin_version}"
-	compileOnly "dev.lambdaurora.lambdynamiclights:lambdynamiclights-api:${lambdynamiclights_version}"
+	compileOnly("dev.lambdaurora.lambdynamiclights:lambdynamiclights-api:${lambdynamiclights_version}") {
+		transitive = false // only its own classes are used; spares the build a network fetch
+	}
 	testImplementation platform("org.junit:junit-bom:${junit_version}")
 	testImplementation 'org.junit.jupiter:junit-jupiter'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
