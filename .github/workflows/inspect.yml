@@ -11,7 +11,7 @@ on:
         description: 'Space-separated fully qualified class names'
         required: true
       mode:
-        description: 'javap (signatures) or source (decompiled with Vineflower)'
+        description: 'javap (signatures), source (decompiled with Vineflower) or list (classes of the jars whose path contains the given words)'
         required: false
         default: 'javap'
       project:
@@ -47,6 +47,12 @@ jobs:
           CP=$(paste -sd: classpath.txt)
           if [ "$MODE" = source ]; then
             curl -sSLo vineflower.jar https://repo1.maven.org/maven2/org/vineflower/vineflower/1.11.1/vineflower-1.11.1.jar
+          fi
+          if [ "$MODE" = list ]; then
+            for word in $CLASSES; do
+              grep -F "$word" classpath.txt | while read -r jar; do echo "== $jar"; unzip -l "$jar" | awk '{print $4}' | grep '\.class$' | grep -v '\$' ; done
+            done
+            exit 0
           fi
           for c in $CLASSES; do
             echo "::group::$c"
