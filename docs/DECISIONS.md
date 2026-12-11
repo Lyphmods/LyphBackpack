@@ -86,4 +86,3 @@ Demande de Lyphmeno, choix laissés à l'agent :
 ## Ouvert
 - Licence du mod (provisoirement « All Rights Reserved »).
 - Geste pour dormir depuis le sac (SPEC.md §5, proposé : touche N).
-- Comment le jar `api` de LyphSleepingBag arrive dans LyphBackpack (ROADMAP.md, étape 5).

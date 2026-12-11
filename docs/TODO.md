@@ -5,7 +5,7 @@ Vue courte. Le détail est dans [ROADMAP.md](ROADMAP.md), le comportement attend
 _Dernière mise à jour : 2026-12-11._
 
 ## Priorités
-1. **Étape 5** : compat LyphSleepingBag (ROADMAP.md) ; d'abord décider comment le jar `api` arrive ici. LyphSleepingBag est prêt (API version 1) ; son intégration attend l'étape 5.
+1. **Étape 5** : compat LyphSleepingBag (ROADMAP.md). Le jar `api` arrivera par le Maven Lyph (handbook, ENGINEERING.md, 2026-12-10) : il faut d'abord que la CI de LyphSleepingBag l'y publie (il n'y est pas au 2026-12-11). Le sac de couchage prendra une case dans le panneau des emplacements spécialisés.
 
 ## À vérifier en jeu (Lyphmeno)
 - IN_GAME_TESTING.md, « Mise en place », étapes 1 à 4 (l'étape 4 surtout sur NeoForge) et « Emplacements spécialisés » (le zoom surtout sur NeoForge, la lumière avec LambDynamicLights), sur les deux loaders.

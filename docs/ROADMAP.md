@@ -47,7 +47,7 @@ Chaque étape se termine par une CI verte sur les deux loaders et une vérificat
 
 ## Étapes suivantes
 5. **Compat LyphSleepingBag** (API version 1, SPEC.md §5) : case dédiée (`isSleepingBag`), rendu sur le sac (`color`, caché si `isInSleepingBag`), touche pour dormir (`trySleep`), `rollUp` si le sac quitte le dos ou le sac de couchage sa case pendant le sommeil, recette conditionnelle, dépendance optionnelle déclarée aux deux loaders.
-   - **Décision ouverte, à prendre au début de l'étape** : comment le jar `api` de LyphSleepingBag arrive ici.
+   - **Arrivée du jar `api`** : tranchée par le handbook (2026-12-10) : par le dépôt Maven Lyph (`Lyphmods/maven`), comme LyphCore, dès que LyphSleepingBag l'y publie. Les options ci-dessous sont caduques.
      - Copie dans `libs/`, versionnée dans le dépôt : le plus simple, marche hors ligne et en CI ; mise à jour à la main à chaque version de l'API.
      - Version GitHub de LyphSleepingBag, téléchargée par Gradle : pas de binaire dans le dépôt ; demande des versions publiées, et un jeton en CI tant que le dépôt est privé.
      - Maven de Modrinth (`maven.modrinth.com`) : la manière habituelle entre mods ; seulement une fois LyphSleepingBag publié sur Modrinth, qui sert le jar complet du mod et pas le jar `api` (compiler contre le jar complet en `compileOnly` reste possible).
