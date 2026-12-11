@@ -1,0 +1,102 @@
+package io.github.lyphmods.backpack.gametest;
+
+import static io.github.lyphmods.backpack.gametest.PlacedBackpackGameTest.survivalPlayer;
+
+import io.github.lyphmods.backpack.attachment.BackpackAttachment;
+import io.github.lyphmods.backpack.attachment.BackpackAttachments;
+import io.github.lyphmods.backpack.block.BackpackBlock;
+import io.github.lyphmods.backpack.block.BackpackBlockEntity;
+import io.github.lyphmods.backpack.block.BackpackBlocks;
+import io.github.lyphmods.backpack.inventory.BackpackMenu;
+import io.github.lyphmods.backpack.inventory.BackpackStorage;
+import io.github.lyphmods.backpack.item.BackpackItems;
+import io.github.lyphmods.backpack.worn.WornBackpackActions;
+import io.github.lyphmods.backpack.worn.WornBackpacks;
+import java.util.List;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.ItemContainerContents;
+
+/** The specialized slots (SPEC.md §12 to §14). */
+public class AttachmentGameTest {
+	private static final BlockPos POS = new BlockPos(1, 2, 1);
+
+	@GameTest
+	public void eachSlotTakesOnlyItsKind(GameTestHelper helper) {
+		helper.setBlock(POS, BackpackBlocks.block());
+		ServerPlayer player = survivalPlayer(helper);
+		player.openMenu(helper.getBlockEntity(POS, BackpackBlockEntity.class));
+		Slot spyglass = attachmentSlot(player, BackpackAttachment.SPYGLASS);
+		Slot lantern = attachmentSlot(player, BackpackAttachment.LANTERN);
+		helper.assertTrue(spyglass.mayPlace(new ItemStack(Items.SPYGLASS)), "the spyglass slot takes a spyglass");
+		helper.assertFalse(spyglass.mayPlace(new ItemStack(Items.LANTERN)), "the spyglass slot refuses a lantern");
+		helper.assertTrue(lantern.mayPlace(new ItemStack(Items.SOUL_LANTERN)), "the lantern slot takes a soul lantern");
+		helper.assertTrue(lantern.mayPlace(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace("waxed_oxidized_copper_lantern")))), "the lantern slot takes copper lanterns");
+		helper.assertFalse(lantern.mayPlace(new ItemStack(Items.TORCH)), "the lantern slot refuses a torch");
+		helper.assertTrue(lantern.getMaxStackSize() == 1, "one lantern per slot");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void aLanternLightsThePlacedBackpackAndHoppersCannotReachIt(GameTestHelper helper) {
+		helper.setBlock(POS, BackpackBlocks.block());
+		BackpackBlockEntity backpack = helper.getBlockEntity(POS, BackpackBlockEntity.class);
+		backpack.attachments().setItem(BackpackAttachment.LANTERN.index(), new ItemStack(Items.SOUL_LANTERN));
+		helper.assertBlockProperty(POS, BackpackBlock.LANTERN_LIGHT, 10);
+		backpack.attachments().setItem(BackpackAttachment.LANTERN.index(), new ItemStack(Items.LANTERN));
+		helper.assertBlockProperty(POS, BackpackBlock.LANTERN_LIGHT, 15);
+		helper.assertTrue(backpack.getContainerSize() == BackpackStorage.SIZE, "hoppers only see the 27-slot grid");
+		backpack.attachments().setItem(BackpackAttachment.LANTERN.index(), ItemStack.EMPTY);
+		helper.assertBlockProperty(POS, BackpackBlock.LANTERN_LIGHT, 0);
+		helper.succeed();
+	}
+
+	@GameTest
+	public void attachmentsTravelWithTheBlockAndTheItem(GameTestHelper helper) {
+		helper.setBlock(POS, BackpackBlocks.block());
+		helper.getBlockEntity(POS, BackpackBlockEntity.class).attachments()
+				.setItem(BackpackAttachment.SPYGLASS.index(), new ItemStack(Items.SPYGLASS));
+		helper.getLevel().destroyBlock(helper.absolutePos(POS), true);
+		ItemStack dropped = helper.getEntities(net.minecraft.world.entity.EntityTypes.ITEM).getFirst().getItem();
+		helper.assertTrue(BackpackAttachments.has(dropped, BackpackAttachment.SPYGLASS), "the dropped backpack keeps its spyglass");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void aLanternPutInTheWornBackpackShowsInItsAppearance(GameTestHelper helper) {
+		ServerPlayer player = survivalPlayer(helper);
+		WornBackpacks.set(player, new ItemStack(BackpackItems.backpack()));
+		WornBackpackActions.onKey(player);
+		Slot lantern = attachmentSlot(player, BackpackAttachment.LANTERN);
+		lantern.set(new ItemStack(Items.LANTERN));
+		lantern.setChanged();
+		helper.assertTrue(BackpackAttachments.has(WornBackpacks.get(player), BackpackAttachment.LANTERN), "the worn backpack holds the lantern");
+		helper.assertTrue(BackpackAttachments.has(WornBackpacks.appearance(player), BackpackAttachment.LANTERN), "other players see the lantern");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void aDestroyedBackpackSpillsItsAttachments(GameTestHelper helper) {
+		ItemStack backpack = new ItemStack(BackpackItems.backpack());
+		backpack.set(BackpackAttachments.component(), ItemContainerContents.fromItems(List.of(new ItemStack(Items.SPYGLASS))));
+		BlockPos at = helper.absolutePos(POS);
+		ItemEntity entity = new ItemEntity(helper.getLevel(), at.getX() + 0.5, at.getY(), at.getZ() + 0.5, backpack);
+		helper.getLevel().addFreshEntity(entity);
+		entity.hurtServer(helper.getLevel(), helper.getLevel().damageSources().lava(), 100.0F);
+		helper.assertItemEntityPresent(Items.SPYGLASS);
+		helper.succeed();
+	}
+
+	private static Slot attachmentSlot(ServerPlayer player, BackpackAttachment kind) {
+		BackpackMenu menu = (BackpackMenu) player.containerMenu;
+		return menu.getSlot(BackpackStorage.SIZE + kind.index());
+	}
+}
