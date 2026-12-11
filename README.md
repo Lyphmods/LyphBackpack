@@ -1,11 +1,11 @@
 # LyphBackpack
 
-Un sac à dos dans l'esprit vanilla, pour Fabric et NeoForge (Minecraft 26.3) :
-- porté **sur le dos**, sans prendre la place du plastron, et ouvert d'une touche ;
-- **posable au sol** comme un bloc, et ouvrable une fois posé ;
-- la **taille d'un coffre**, améliorable plus tard ;
-- avec un **sac de couchage** pour passer la nuit n'importe où, sans changer son point de réapparition.
+A backpack in the vanilla spirit, for Fabric and NeoForge (Minecraft 26.3):
+- worn **on the back**, without taking the chestplate's place, and opened with a key;
+- **can be placed on the ground** as a block, and opened once placed;
+- the **size of a chest**, upgradable later;
+- with a **sleeping bag** to skip the night anywhere, without changing your respawn point.
 
-Fait partie des mods [Lyph](https://github.com/Lyphmods/handbook). En développement : visuels provisoires.
+Part of the [Lyph](https://github.com/Lyphmods/handbook) mods. In development: placeholder visuals.
 
-Documentation : [docs/README.md](docs/README.md).
+Documentation: [docs/README.md](docs/README.md).

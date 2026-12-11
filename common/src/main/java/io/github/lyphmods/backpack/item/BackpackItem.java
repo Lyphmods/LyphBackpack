@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.Block;
 
 /**
  * The backpack as an item. Its contents live in the vanilla {@code minecraft:container} component,
- * like a shulker box, so they follow the item everywhere (DECISIONS.md, "Contenu dans l'objet");
+ * like a shulker box, so they follow the item everywhere (DECISIONS.md, "Contents in the item");
  * {@link BlockItem} also empties them on the ground when the item is destroyed (SPEC.md §7).
  */
 public class BackpackItem extends BlockItem {

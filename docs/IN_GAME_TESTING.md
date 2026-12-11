@@ -1,55 +1,54 @@
-# Tests en jeu
+# In-game testing
 
-Ce que Lyphmeno doit vérifier lui-même, une section par fonctionnalité, **sur les deux loaders** : `./gradlew :fabric:runClient` et `./gradlew :neoforge:runClient`.
+What Lyphmeno must check himself, one section per feature, **on both loaders**: `./gradlew :fabric:runClient` and `./gradlew :neoforge:runClient`.
 
-## Mise en place (2026-12-08)
-- Le jeu démarre sur chaque loader, et LyphBackpack apparaît dans la liste des mods (Mod Menu sur Fabric si installé, bouton « Mods » sur NeoForge).
-- Le journal contient la ligne `LyphBackpack loaded`.
-- Limite connue : le mod n'ajoute encore rien en jeu.
+## Setup (2026-12-08)
+- The game starts on each loader, and LyphBackpack shows up in the mod list (Mod Menu on Fabric if installed, "Mods" button on NeoForge).
+- The log contains the line `LyphBackpack loaded`.
+- Known limit at the time: the mod didn't add anything in game yet.
 
-## Étape 1 : le sac comme objet (2026-12-09)
-- Le sac à dos est dans l'onglet créatif « Outils et utilitaires », après les bundles, avec une texture provisoire.
-- Recette (provisoire) : ficelle, cuir, ficelle / cuir, coffre, cuir / cuir, cuir, cuir.
-- Il ne s'empile pas.
-- On ne peut le mettre ni dans un bundle, ni dans une boîte de Shulker.
-- Limite connue : il ne s'ouvre pas encore (étapes 2 et 3).
+## Step 1: the backpack as an item (2026-12-09)
+- The backpack is in the "Tools & Utilities" creative tab, after the bundles, with a placeholder texture.
+- Recipe (placeholder): string, leather, string / leather, chest, leather / leather, leather, leather.
+- It doesn't stack.
+- It can be put neither in a bundle nor in a Shulker box.
 
-## Étape 2 : le sac posé (2026-12-09)
-- Accroupi + clic droit sur un bloc, sac en main : le sac est posé, face à soi (modèle provisoire : un pavé brun avec une poche). Clic droit **sans** s'accroupir : rien n'est posé.
-- Clic droit sur le sac posé : l'écran du sac (fond de coffre). Ouvert par deux joueurs en même temps : ils voient le même contenu en direct.
-- Les boîtes de Shulker et les sacs à dos sont refusés dans l'écran (clic et clic-maj).
-- Accroupi, mains vides, clic droit : le sac revient dans l'inventaire avec son contenu.
-- Le casser (main, pioche, explosion de TNT, piston) : un seul objet tombe, et il garde son contenu ; en créatif aussi, s'il n'est pas vide.
-- Posé dans l'eau : il est immergé, l'eau reste.
-- Un entonnoir le remplit et le vide ; un comparateur donne un signal selon son remplissage.
-- Jeté dans la lave avec du contenu : le sac disparaît et son contenu tombe dans la lave.
+## Step 2: the placed backpack (2026-12-09)
+- Sneak + right-click on a block, backpack in hand: the backpack is placed, facing you (placeholder model: a brown block with a pocket). Right-click **without** sneaking: nothing is placed.
+- Right-click on the placed backpack: the backpack screen (chest background). Opened by two players at once: they see the same contents live.
+- Shulker boxes and backpacks are refused in the screen (click and shift-click).
+- Sneaking, empty hands, right-click: the backpack comes back into the inventory with its contents.
+- Breaking it (hand, pickaxe, TNT explosion, piston): a single item drops, and it keeps its contents; in creative too, if it isn't empty.
+- Placed in water: it is waterlogged, the water stays.
+- A hopper fills and empties it; a comparator gives a signal according to how full it is.
+- Thrown into lava with contents: the backpack disappears and its contents drop into the lava.
 
-## Étape 3 : le sac porté (2026-12-09)
-- Clic droit dans le vide, sac en main : il disparaît de la main (porté, mais **pas encore visible** : étape 4). Avec un sac déjà porté : les deux sont échangés.
-- Touche B (Options > Commandes, catégorie « LyphBackpack ») : l'écran du sac porté s'ouvre, avec son contenu. Rien ne se passe si un autre écran est ouvert.
-- Accroupi + B : le sac revient dans la main vide (sinon l'inventaire, sinon au sol).
-- Reprendre un sac posé (accroupi, mains vides) : il va directement sur le dos si le dos est libre.
-- Se déconnecter et revenir : le sac est toujours porté, avec son contenu.
-- Mourir sans keepInventory : le sac tombe avec son contenu. Avec `/gamerule keepInventory true` : il est toujours porté à la réapparition.
-- En multijoueur, un autre joueur ne peut pas ouvrir le sac porté de quelqu'un.
+## Step 3: the worn backpack (2026-12-09)
+- Right-click in the air, backpack in hand: it disappears from the hand (worn). With a backpack already worn: the two are swapped.
+- B key (Options > Controls, "LyphBackpack" category): the worn backpack's screen opens, with its contents. Nothing happens if another screen is open.
+- Sneak + B: the backpack comes back into the empty hand (otherwise the inventory, otherwise the ground).
+- Picking up a placed backpack (sneaking, empty hands): it goes straight onto the back if the back is free.
+- Disconnect and come back: the backpack is still worn, with its contents.
+- Die without keepInventory: the backpack drops with its contents. With `/gamerule keepInventory true`: it is still worn on respawn.
+- In multiplayer, another player cannot open someone's worn backpack.
 
-## Étape 4 : le rendu sur le dos (2026-12-09)
-Déjà vu en CI sur Fabric (captures sur la branche `screenshots`) : le sac est collé au dos, poche vers l'extérieur, et suit le corps accroupi. À vérifier en jeu :
-- **Sur NeoForge** aussi (la CI n'y prend pas de captures).
-- En vue à la troisième personne (F5), de dos et de profil ; en nageant et en volant en élytres.
-- Avec un plastron : le sac ne rentre pas dans l'armure.
-- Avec une cape : elle disparaît pendant que le sac est porté, et revient quand on le retire.
-- Effet d'invisibilité : le sac disparaît aussi.
-- En multijoueur : un autre joueur voit le sac sur votre dos.
-- Limite connue : le sac n'apparaît pas en vue à la première personne (comme une armure).
+## Step 4: rendering on the back (2026-12-09)
+Already seen in CI on Fabric (screenshots on the `screenshots` branch): the backpack sits on the back, pocket outwards, and follows the body when sneaking. To check in game:
+- **On NeoForge** too (CI takes no screenshots there).
+- In third-person view (F5), from behind and in profile; swimming and flying with elytra.
+- With a chestplate: the backpack doesn't go into the armour.
+- With a cape: it disappears while the backpack is worn, and comes back when it is taken off.
+- Invisibility effect: the backpack disappears too.
+- In multiplayer: another player sees the backpack on your back.
+- Known limit: the backpack doesn't show in first-person view (like armour).
 
-## Emplacements spécialisés : longue-vue et lanterne (2026-12-11)
-Déjà vu en CI sur Fabric (captures `zoom_off`, `zoom_on`, `placed_facing_north_and_east`, `worn_from_behind`) : lanterne pendue sur le sac porté et posé, zoom actif sans grossir la main. À vérifier **sur les deux loaders** :
-- **Écran** : un panneau à droite de la grille avec deux cases (longue-vue en haut, lanterne en bas), icônes fantômes quand elles sont vides. Elles refusent tout le reste ; clic-maj depuis l'inventaire range une longue-vue ou une lanterne dans sa case. Un clic dans le panneau ne fait pas tomber l'objet tenu.
-- **Zoom** (sac porté, longue-vue dans sa case) : C maintenue zoome, relâcher revient ; la molette règle le zoom pendant l'appui sans changer d'objet dans la barre ; la souris est plus lente quand on zoome ; sons de la longue-vue au début et à la fin, **entendus aussi par un deuxième joueur à côté** (serveur avec deux clients), une seule fois chacun. Sans longue-vue, ou sac retiré ou posé, rien ne se passe. **Surtout sur NeoForge** : la sensibilité (passe par l'inverse de la formule vanilla) et la molette.
-- **Longue-vue vanilla en main** : clic droit, cache et zoom vanilla ; C pendant ce temps ne zoome pas plus.
-- **Options** : menu Échap › bouton Lyph › LyphBackpack : zoom de départ, zoom fluide (désactivé : saut immédiat), sensibilité.
-- **Touche** : C est aussi « Enregistrer la barre d'outils » de vanilla (créatif) ; vérifier que les deux restent utilisables et que la touche se change dans Options › Commandes.
-- **Lanterne** : pend sur le côté du sac porté (visible des autres joueurs) et du sac posé, dans son apparence (lanterne, des âmes, en cuivre). Sac posé : il éclaire comme la lanterne (15, ou 10 pour celle des âmes) ; retirer la lanterne éteint.
-- **Avec LambDynamicLights** (Fabric et NeoForge) : la nuit, un joueur qui porte un sac avec une lanterne éclaire autour de lui. Sans ce mod, la lanterne portée n'éclaire pas (voulu).
-- **Mort** : le sac tombe avec sa longue-vue et sa lanterne ; un sac brûlé dans la lave les laisse tomber.
+## Specialized slots: spyglass and lantern (2026-12-11)
+Already seen in CI on Fabric (screenshots `zoom_off`, `zoom_on`, `placed_facing_north_and_east`, `worn_from_behind`): lantern hanging on the worn and placed backpack, zoom active without enlarging the hand. To check **on both loaders**:
+- **Screen**: a panel to the right of the grid with two slots (spyglass at the top, lantern at the bottom), ghost icons when they are empty. They refuse everything else; shift-click from the inventory puts a spyglass or a lantern into its slot. A click in the panel doesn't drop the held item.
+- **Zoom** (worn backpack, spyglass in its slot): holding C zooms, releasing comes back; the wheel adjusts the zoom while held without changing the hotbar item; the mouse is slower while zooming; spyglass sounds at the start and the end, **also heard by a second player nearby** (server with two clients), once each. Without a spyglass, or with the backpack taken off or placed, nothing happens. **Especially on NeoForge**: sensitivity (goes through the inverse of the vanilla formula) and the wheel.
+- **Vanilla spyglass in hand**: right-click, vanilla overlay and zoom; C during that time doesn't zoom further.
+- **Options**: Escape menu › Lyph button › LyphBackpack: starting zoom, smooth zoom (disabled: immediate jump), sensitivity.
+- **Key**: C is also vanilla's "Save Toolbar Activator" (creative); check that both stay usable and that the key can be changed in Options › Controls.
+- **Lantern**: hangs on the side of the worn backpack (visible to other players) and the placed backpack, with its own look (lantern, soul, copper). Placed backpack: it gives light like the lantern (15, or 10 for the soul lantern); removing the lantern turns it off.
+- **With LambDynamicLights** (Fabric and NeoForge): at night, a player wearing a backpack with a lantern lights up their surroundings. Without this mod, the worn lantern gives no light (intended).
+- **Death**: the backpack drops with its spyglass and lantern; a backpack burnt in lava drops them.

@@ -1,45 +1,44 @@
-# Compatibilité avec les autres mods
+# Compatibility with other mods
 
-Règles : Lyphmods/handbook, ENGINEERING.md (API du loader avant les mixins, jamais `@Overwrite`, MixinExtras plutôt que `@Redirect`, `compat/` isolé, dépendances de compilation seulement).
+Rules: Lyphmods/handbook, ENGINEERING.md (loader API before mixins, never `@Overwrite`, MixinExtras rather than `@Redirect`, isolated `compat/`, compile-only dependencies).
 
-## Nos mixins
-| Mixin | Loader | Cible | Type | Pourquoi aucune API ne convient | Risque de conflit |
+## Our mixins
+| Mixin | Loader | Target | Type | Why no API fits | Conflict risk |
 |---|---|---|---|---|---|
+| `CameraMixin` | both (client) | `Camera#calculateFov(float)` | `@Inject` at `RETURN`, return value divided by the zoom | Fabric has no field of view event; NeoForge's event (`ViewportEvent.ComputeFov`) also fires for the hand's field of view, which must not zoom | Low: another zoom (Zoomify, OkZoomer, Logical Zoom) touching the same return stacks with ours; both only activate on their key |
+| `MouseHandlerMixin#scrollZoom` | Fabric (client) | `MouseHandler#onScroll(long, double, double)` | `@Inject` at head, cancellable | Fabric has no wheel event outside screens (NeoForge: `InputEvent.MouseScrollingEvent`) | Low: only cancels the wheel during our zoom; a mod using it at the same moment doesn't receive it |
+| `MouseHandlerMixin#slowTurnWhileZooming` | Fabric (client) | `MouseHandler#turnPlayer(double)`, call to `LocalPlayer#turn(DD)V` | `@WrapOperation` (MixinExtras) | Fabric has no sensitivity event (NeoForge: `CalculatePlayerTurnEvent`) | Low: chainable with other `@WrapOperation`s; factor 1 outside the zoom |
 
-| `CameraMixin` | les deux (client) | `Camera#calculateFov(float)` | `@Inject` au `RETURN`, valeur de retour divisée par le zoom | Fabric n'a pas d'événement de champ de vision ; l'événement de NeoForge (`ViewportEvent.ComputeFov`) est aussi déclenché pour le champ de vision de la main, qui ne doit pas zoomer | Faible : un autre zoom (Zoomify, OkZoomer, Logical Zoom) qui touche au même retour se cumule avec le nôtre ; les deux ne s'activent que sur leur touche |
-| `MouseHandlerMixin#scrollZoom` | Fabric (client) | `MouseHandler#onScroll(long, double, double)` | `@Inject` en tête, annulable | Fabric n'a pas d'événement de molette hors écran (NeoForge : `InputEvent.MouseScrollingEvent`) | Faible : n'annule la molette que pendant notre zoom ; un mod qui l'utilise aussi au même moment ne la reçoit pas |
-| `MouseHandlerMixin#slowTurnWhileZooming` | Fabric (client) | `MouseHandler#turnPlayer(double)`, appel à `LocalPlayer#turn(DD)V` | `@WrapOperation` (MixinExtras) | Fabric n'a pas d'événement de sensibilité (NeoForge : `CalculatePlayerTurnEvent`) | Faible : chaînable avec d'autres `@WrapOperation` ; facteur 1 hors zoom |
+What could still need a mixin: step 9 (a "back" slot in the inventory screen).
 
-Ce qui pourrait encore demander un mixin : l'étape 9 (case « dos » dans l'écran d'inventaire).
-
-## Mods d'emplacements (case « dos »)
-Les trois sont soutenus, chacun dans son `compat/` (DECISIONS.md). Ordre si plusieurs sont présents : Accessories, Curios, Trinkets Updated. État vérifié le 2026-12-08 sur Modrinth :
+## Slot mods ("back" slot)
+All three are supported, each in its own `compat/` (DECISIONS.md). Order if several are present: Accessories, Curios, Trinkets Updated. State checked on 2026-12-08 on Modrinth:
 
 | Mod | Fabric | NeoForge | Minecraft 26.x | Notes |
 |---|---|---|---|---|
-| **Trinkets Updated** (fork de Trinkets) | Oui | Oui | 26.3 (4.2.1) | Seul à couvrir les deux loaders en 26.3, avec la même API sur les deux |
-| **Curios** | Non | Oui | 26.3 (17.0.0-beta) | Le standard des modpacks NeoForge |
-| **Accessories** (Wisp Forest) | Oui | Oui | Non (dernière : 1.21.10) | Conçu pour les deux loaders, avec des couches de compatibilité Curios et Trinkets ; à reprendre s'il passe en 26.x |
-| Trinkets (original) | Oui | Non | Non (dernière : 1.21.1) | Abandonné |
+| **Trinkets Updated** (fork of Trinkets) | Yes | Yes | 26.3 (4.2.1) | The only one covering both loaders in 26.3, with the same API on both |
+| **Curios** | No | Yes | 26.3 (17.0.0-beta) | The standard of NeoForge modpacks |
+| **Accessories** (Wisp Forest) | Yes | Yes | No (latest: 1.21.10) | Designed for both loaders, with Curios and Trinkets compatibility layers; to revisit if it moves to 26.x |
+| Trinkets (original) | Yes | No | No (latest: 1.21.1) | Abandoned |
 
-## Mods Lyph
-| Mod | Dépendance | Ce que la compat ajoute |
+## Lyph mods
+| Mod | Dependency | What the compat adds |
 |---|---|---|
-| LyphSleepingBag | Optionnelle (`suggests` / `optional`), API version 1, jar `api` en `compileOnly` | Case dédiée, rendu sur le sac, touche pour dormir, `rollUp`, recette conditionnelle (SPEC.md §5) ; une seule classe importe l'API |
+| LyphSleepingBag | Optional (`suggests` / `optional`), API version 1, `api` jar as `compileOnly` | Dedicated slot, rendering on the backpack, key to sleep, `rollUp`, conditional recipe (SPEC.md §5); a single class imports the API |
 
-## Lumière dynamique
-| Mod | Loaders | Version visée | Ce que la compat fait |
+## Dynamic lights
+| Mod | Loaders | Targeted version | What the compat does |
 |---|---|---|---|
-| LambDynamicLights | Fabric, NeoForge (client) | 4.13.1+26.3, API en `compileOnly` | Le joueur qui porte un sac avec une lanterne émet la lumière de cette lanterne (type `lyph_backpack:worn_lantern`, fichier `assets/lyph_backpack/dynamiclights/entity/worn_lantern.json`), chargé par le point d'entrée `lambdynlights:initializer` seulement si LambDynamicLights est là |
+| LambDynamicLights | Fabric, NeoForge (client) | 4.13.1+26.3, API as `compileOnly` (non-transitive) | A player wearing a backpack with a lantern emits that lantern's light (type `lyph_backpack:worn_lantern`, file `assets/lyph_backpack/dynamiclights/entity/worn_lantern.json`), loaded by the `lambdynlights:initializer` entry point only if LambDynamicLights is there |
 
 ## Zoom
-Mods de zoom (Zoomify, OkZoomer, Logical Zoom) : non testés. Notre zoom ne s'active que sur sa touche, avec une longue-vue dans le sac ; si deux zooms sont actifs ensemble, ils se multiplient.
+Zoom mods (Zoomify, OkZoomer, Logical Zoom): not tested. Our zoom only activates on its key, with a spyglass in the backpack; if two zooms are active together, they multiply.
 
-## Mods cibles
-| Mod | Version testée | État | Notes |
+## Target mods
+| Mod | Tested version | State | Notes |
 |---|---|---|---|
-| Sodium | | Non testé | Rendu du sac sur le dos ; lumière du sac posé (vraie lumière de bloc) |
-| Iris + Bliss | | Non testé | Rendu du sac sur le dos |
-| ImmediatelyFast | | Non testé | |
-| Entity Culling | | Non testé | |
-| Lithium | | Non testé | Entonnoirs sur le sac posé |
+| Sodium | | Not tested | Backpack rendering on the back; light of the placed backpack (real block light) |
+| Iris + Bliss | | Not tested | Backpack rendering on the back |
+| ImmediatelyFast | | Not tested | |
+| Entity Culling | | Not tested | |
+| Lithium | | Not tested | Hoppers on the placed backpack |

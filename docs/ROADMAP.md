@@ -1,61 +1,67 @@
-# Feuille de route
+# Roadmap
 
-Chaque étape se termine par une CI verte sur les deux loaders et une vérification en jeu par Lyphmeno (IN_GAME_TESTING.md). Comportement attendu : [SPEC.md](SPEC.md).
+Each step ends with CI green on both loaders and an in-game check by Lyphmeno (IN_GAME_TESTING.md). Expected behaviour: [SPEC.md](SPEC.md).
 
-## Fait : 0. Mise en place
-- [x] Dépôt multiloader (`common/`, `fabric/`, `neoforge/`), Minecraft 26.3
-- [x] CI : un job par loader, démarrage d'un serveur dédié sur chacun, commit-lint
-- [x] Docs de départ et spécification
-- [x] Réponses aux questions ouvertes de la spécification
-- [ ] Vérification en jeu : le mod se charge sur les deux loaders
+## Done: 0. Setup
+- [x] Multiloader repository (`common/`, `fabric/`, `neoforge/`), Minecraft 26.3
+- [x] CI: one job per loader, a dedicated server started on each, commit-lint
+- [x] Starter docs and specification
+- [x] Answers to the specification's open questions
+- [ ] In-game check: the mod loads on both loaders
 
-## Fait : 1. Le sac comme objet (2026-12-09)
-- [x] Objet `lyph_backpack:backpack` (pile de 1), contenu dans le composant vanilla `minecraft:container`
-- [x] Règle « ce qui ne rentre pas » (`BackpackStorage`, tag `lyph_backpack:not_storable`) : pas de sac dans un sac, ni par une boîte de Shulker, ni par un bundle
-- [x] Contenu qui tombe si l'objet au sol est détruit
-- [x] Écran du sac (`BackpackMenu`, `BackpackScreen`, fond de coffre provisoire), ouvrable à partir de l'étape 2
-- [x] Recette provisoire, onglet créatif « Outils et utilitaires », texture provisoire
-- Pas de niveau ni de GameTests à cette étape (DECISIONS.md, 2026-12-09)
+## Done: 1. The backpack as an item (2026-12-09)
+- [x] Item `lyph_backpack:backpack` (stack of 1), contents in the vanilla `minecraft:container` component
+- [x] "What doesn't fit" rule (`BackpackStorage`, tag `lyph_backpack:not_storable`): no backpack in a backpack, neither through a Shulker box nor a bundle
+- [x] Contents drop if the item on the ground is destroyed
+- [x] Backpack screen (`BackpackMenu`, `BackpackScreen`, placeholder chest background), openable from step 2
+- [x] Placeholder recipe, "Tools & Utilities" creative tab, placeholder texture
+- No level nor GameTests at this step (DECISIONS.md, 2026-12-09)
 
-## Fait : 2. Le sac posé (2026-12-09)
-- [x] Bloc `lyph_backpack:backpack` (orienté, immergeable, petite forme) et son entité de bloc
-- [x] Poser accroupi, ouvrir à plusieurs, reprendre accroupi main vide (dans l'inventaire, sur le dos à l'étape 3)
-- [x] Casser, exploser, pousser au piston : un seul objet tombe, avec son contenu (table de butin `copy_components`) ; en créatif aussi s'il n'est pas vide
-- [x] Entonnoirs (même règle que l'écran) et comparateurs
-- [x] GameTests serveur (Fabric) : poser et reprendre, clic droit simple sans poser, casse, entonnoirs, objet détruit
+## Done: 2. The placed backpack (2026-12-09)
+- [x] Block `lyph_backpack:backpack` (oriented, waterloggable, small shape) and its block entity
+- [x] Place while sneaking, open with several players, pick up while sneaking with an empty hand (into the inventory, onto the back at step 3)
+- [x] Break, explode, push with a piston: a single item drops, with its contents (`copy_components` loot table); in creative too if it isn't empty
+- [x] Hoppers (same rule as the screen) and comparators
+- [x] Server GameTests (Fabric): place and pick up, plain right-click without placing, breaking, hoppers, destroyed item
 
-## Fait : 3. Le sac porté (2026-12-09)
-- [x] Stockage sur le joueur par les attachements de données de chaque loader (`WornBackpackStorage`), aspect sans contenu synchronisé aux autres joueurs
-- [x] Mettre : clic droit sac en main (échange avec le sac déjà porté) ; reprendre un sac posé le met sur le dos s'il est libre
-- [x] Touche B : ouvrir ; accroupi + B : retirer (main vide, sinon inventaire, sinon au sol)
-- [x] Mort sans keepInventory : le sac tombe avec son contenu (sur NeoForge par la liste des butins de mort, pour les mods de tombe) ; avec keepInventory : gardé
-- [x] Écran du sac porté fermé dès que le sac quitte le dos (pas de duplication)
-- [x] GameTests : mettre et échanger, ouvrir et enregistrer, retirer et fermer l'écran, mort
+## Done: 3. The worn backpack (2026-12-09)
+- [x] Storage on the player through each loader's data attachments (`WornBackpackStorage`), appearance without contents synced to other players
+- [x] Put on: right-click with the backpack in hand (swap with the backpack already worn); picking up a placed backpack puts it on the back if it is free
+- [x] B key: open; sneak + B: take off (empty hand, otherwise inventory, otherwise ground)
+- [x] Death without keepInventory: the backpack drops with its contents (on NeoForge through the death drops list, for grave mods); with keepInventory: kept
+- [x] Worn backpack screen closed as soon as the backpack leaves the back (no duplication)
+- [x] GameTests: put on and swap, open and save, take off and close the screen, death
 
-## Fait : 4. Le rendu sur le dos (2026-12-09)
-- [x] Couche de rendu du joueur (`BackpackLayer`) : le modèle du sac posé, collé au dos, suit le corps (accroupi, nage)
-- [x] Un pixel plus loin avec un plastron ; rien sur un joueur invisible ; cape cachée
-- [x] Sans mixin : enregistrement de couche et cape par les API des deux loaders
-- [x] Captures d'écran en CI (`screenshots.yml`, test client Fabric) : de dos, de face, de côté, avec plastron, accroupi, sac posé
+## Done: 4. Rendering on the back (2026-12-09)
+- [x] Player render layer (`BackpackLayer`): the placed backpack's model, stuck to the back, follows the body (sneaking, swimming)
+- [x] One pixel further out with a chestplate; nothing on an invisible player; cape hidden
+- [x] Without a mixin: layer and cape registered through both loaders' APIs
+- [x] Screenshots in CI (`screenshots.yml`, Fabric client test): from behind, from the front, from the side, with a chestplate, sneaking, placed backpack
 
-## Fait : emplacements spécialisés (2026-12-11, SPEC.md §12 à §14)
-- [x] LyphCore 0.1.0 embarqué ; options du zoom dans le menu Lyph
-- [x] Emplacements : composant `lyph_backpack:attachments`, panneau à droite de l'écran avec icônes fantômes, sac porté et posé, entonnoirs exclus, GameTests (5)
-- [x] Zoom : touche C maintenue, molette (×1,5 à ×20), sensibilité, transition fluide ; calcul dans `core` (tests JUnit) ; mixin de caméra sur les deux loaders, souris et molette par événements (NeoForge) ou mixins (Fabric)
-- [x] Lanterne : pend sur le sac porté et posé ; vraie lumière de bloc pour le sac posé ; compat LambDynamicLights pour le sac porté
-- [x] Captures d'écran (Fabric) : lanternes, zoom
+## Done: specialized slots (2026-12-11, SPEC.md §12 to §14)
+- [x] LyphCore 0.1.0 embedded; zoom options in the Lyph menu
+- [x] Slots: `lyph_backpack:attachments` component, panel to the right of the screen with ghost icons, worn and placed backpack, hoppers excluded, GameTests (5)
+- [x] Zoom: hold C, wheel (×1.5 to ×20), sensitivity, smooth transition; maths in `core` (JUnit tests); camera mixin on both loaders, mouse and wheel through events (NeoForge) or mixins (Fabric); spyglass sounds heard by everyone
+- [x] Lantern: hangs on the worn and placed backpack; real block light for the placed backpack; LambDynamicLights compat for the worn backpack
+- [x] Screenshots (Fabric): lanterns, zoom
 
-## Étapes suivantes
-5. **Compat LyphSleepingBag** (API version 1, SPEC.md §5) : case dédiée (`isSleepingBag`), rendu sur le sac (`color`, caché si `isInSleepingBag`), touche pour dormir (`trySleep`), `rollUp` si le sac quitte le dos ou le sac de couchage sa case pendant le sommeil, recette conditionnelle, dépendance optionnelle déclarée aux deux loaders.
-   - **Arrivée du jar `api`** : tranchée par le handbook (2026-12-10) : par le dépôt Maven Lyph (`Lyphmods/maven`), comme LyphCore, dès que LyphSleepingBag l'y publie. Les options ci-dessous sont caduques.
-     - Copie dans `libs/`, versionnée dans le dépôt : le plus simple, marche hors ligne et en CI ; mise à jour à la main à chaque version de l'API.
-     - Version GitHub de LyphSleepingBag, téléchargée par Gradle : pas de binaire dans le dépôt ; demande des versions publiées, et un jeton en CI tant que le dépôt est privé.
-     - Maven de Modrinth (`maven.modrinth.com`) : la manière habituelle entre mods ; seulement une fois LyphSleepingBag publié sur Modrinth, qui sert le jar complet du mod et pas le jar `api` (compiler contre le jar complet en `compileOnly` reste possible).
-   - À vérifier : une recette avec les conditions des deux loaders (`fabric:load_conditions` et `neoforge:conditions`) dans le même JSON de `common/`.
-6. **Mods d'emplacements** (`compat/`) : Trinkets Updated (deux loaders) et Curios (NeoForge) ; Accessories à son passage en 26.x.
-7. **Améliorations** : thème et recettes avec le design ; niveaux 36 → 54 cases.
-8. **Visuels définitifs** (design de Lyphmeno et de sa compagne).
-9. **Case « dos » dans l'écran d'inventaire**, sans mod d'emplacements (tout à la fin).
+## Next steps
+1. **Lantern on and off, and swinging** (SPEC.md §14, 2026-12-11): right-click on the lantern slot to switch it off or on, unlit look, extinguish and light sounds heard by everyone; the lantern on the worn backpack swings with the player's movement.
+2. **Step 5 — LyphSleepingBag compat** (API version 1, SPEC.md §5): dedicated slot (`isSleepingBag`), rendering on the backpack (`color`, hidden if `isInSleepingBag`), key to sleep (`trySleep`), `rollUp` if the backpack leaves the back or the sleeping bag leaves its slot during sleep, conditional recipe, optional dependency declared on both loaders.
+   - **The `api` jar** comes through the Lyph Maven repository (`Lyphmods/maven`, handbook, 2026-12-10), like LyphCore, as soon as LyphSleepingBag publishes it there.
+   - To check: a recipe with both loaders' conditions (`fabric:load_conditions` and `neoforge:conditions`) in the same JSON in `common/`.
+3. **Step 6 — Slot mods** (`compat/`): Trinkets Updated (both loaders) and Curios (NeoForge); Accessories when it moves to 26.x.
+4. **Step 7 — Upgrades** (SPEC.md §10, decisions of 2026-12-11):
+   - **Crafting grid** in the backpack screen (decided).
+   - **Extra rows** (27 → 36 → 45 → 54, decided in principle): the cost and the way to apply an upgrade are still open; Lyphmeno wants something different from the usual ore-based recipes.
+   - **Compass and map slots** (liked): a compass in its slot gives its indicator without holding it, modded compasses included (through a tag); a map in its slot could give a small map view (a minimap is a big piece of work, to weigh).
+5. **Step 8 — Final visuals** (design by Lyphmeno and his partner).
+6. **Step 9 — "Back" slot in the inventory screen**, without a slot mod (at the very end).
 
-## Dette technique
-_(Rien pour l'instant.)_
+## Later (noted, not scheduled)
+- **Sorting and restocking** (Lyphmeno, 2026-12-11): items picked up go straight into the backpack by filter; an emptied hotbar stack is refilled from the backpack. To be weighed against LyphSorting (handbook, BRAND.md).
+- **Dyeing the backpack** (postponed, 2026-12-11: too much 3D work for now).
+- Backpack + elytra fusion (Lyphmeno's idea, 2026-12-08).
+
+## Technical debt
+_(Nothing for now.)_

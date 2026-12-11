@@ -1,124 +1,124 @@
-# Spécification de LyphBackpack
+# LyphBackpack specification
 
-Ce que le mod fait, vu du joueur, et ce qui se passe dans les cas limites. Les choix marqués **(proposé)** attendent la validation de Lyphmeno (questions en bas de page) ; le reste est décidé (DECISIONS.md).
+What the mod does, from the player's point of view, and what happens in edge cases. Choices marked **(proposed)** are waiting for Lyphmeno's validation (questions at the bottom of the page); the rest is decided (DECISIONS.md).
 
-_Dernière mise à jour : 2026-12-11._
+_Last updated: 2026-12-11._
 
-## 1. Les objets
+## 1. Items
 
-| Objet | Forme | Rôle |
+| Item | Form | Role |
 |---|---|---|
-| Sac à dos | Objet (pile de 1) et bloc | Inventaire transportable, porté sur le dos ou posé |
-| Sac de couchage | Objet du mod LyphSleepingBag (optionnel), accroché au sac | Dormir n'importe où, sans point de réapparition |
+| Backpack | Item (stack of 1) and block | Portable inventory, worn on the back or placed |
+| Sleeping bag | Item of the LyphSleepingBag mod (optional), attached to the backpack | Sleep anywhere, without a respawn point |
 
-Visuels provisoires tant que le design n'est pas fait (STYLE.md du handbook ; référence retenue par Lyphmeno : le sac « Camping Backpack », un add-on Bedrock) : un même modèle cubique 16×16 sert pour l'objet, le bloc posé et le sac porté.
+Placeholder visuals until the design is done (the handbook's STYLE.md; reference chosen by Lyphmeno: the "Camping Backpack", a Bedrock add-on): one cubic 16×16 model is used for the item, the placed block and the worn backpack.
 
-## 2. Contenu du sac
-- **27 emplacements** (un coffre simple) au départ. La taille vient du **niveau** du sac (composant de données), pour que les améliorations ajoutent des rangées sans changer le format de sauvegarde.
-- Le contenu vit **dans l'objet** (composant de données), comme une boîte de Shulker : il suit le sac quand on le jette, le ramasse, le pose ou le porte.
-- **Ce qui ne rentre pas dans un sac** : les objets que le jeu refuse déjà dans un conteneur portable (boîtes de Shulker, autres sacs à dos : `Item#canFitInsideContainerItems`), plus le tag de données `lyph_backpack:not_storable` (vide par défaut, pour les modpacks). Donc **pas de sac dans un sac**, ni directement, ni par une boîte de Shulker. Le sac ne rentre pas non plus dans un bundle ni dans une boîte de Shulker.
-- Ouvrir le sac affiche l'écran d'un coffre, avec le nom du sac (renommable à l'enclume), plus un panneau d'**emplacements spécialisés** à droite : longue-vue et lanterne (§12 à §14), et le sac de couchage si LyphSleepingBag est installé (§5).
+## 2. Backpack contents
+- **27 slots** (a single chest) to start with. The size comes from the backpack's **level** (data component), so upgrades add rows without changing the save format.
+- The contents live **in the item** (data component), like a Shulker box: they follow the backpack when it is thrown, picked up, placed or worn.
+- **What doesn't fit in a backpack**: the items the game already refuses in a portable container (Shulker boxes, other backpacks: `Item#canFitInsideContainerItems`), plus the data tag `lyph_backpack:not_storable` (empty by default, for modpacks). So **no backpack inside a backpack**, neither directly nor through a Shulker box. The backpack doesn't fit in a bundle or a Shulker box either.
+- Opening the backpack shows a chest screen, with the backpack's name (renamable at an anvil), plus a panel of **specialized slots** on the right: spyglass and lantern (§12 to §14), and the sleeping bag if LyphSleepingBag is installed (§5).
 
-## 3. Porter le sac
-- Le sac porté est **en plus** de l'armure : le plastron, les élytres et le sac coexistent.
-- **Sans mod d'emplacements** : le sac porté est stocké sur le joueur (attachement de données du loader), sauvegardé avec lui.
-- **Avec un mod d'emplacements** : il va dans sa case « dos » (§9).
-- **Mettre le sac** : clic droit dans le vide avec le sac en main, comme une armure. Si un sac est déjà porté, les deux sont échangés.
-- **Retirer le sac** : touche « ouvrir le sac » en restant accroupi → il va dans la main vide, sinon dans l'inventaire, sinon il est posé au sol devant soi comme objet.
-- **Ouvrir le sac porté** : une touche (défaut **B**), seulement si aucun écran n'est ouvert.
-- **Ouvrir un sac tenu en main** : non. Un sac s'ouvre porté ou posé, pas depuis l'inventaire : c'est ce qui donne du sens au fait de le porter.
-- Visible sur le dos pour tous les joueurs ; décalé vers l'extérieur quand un plastron est porté ; caché si le joueur est invisible. La cape du joueur est cachée quand un sac est porté.
-- Les autres joueurs voient le sac mais **pas son contenu** : seul l'aspect (niveau, sac de couchage présent) est synchronisé.
+## 3. Wearing the backpack
+- The worn backpack comes **in addition to** armour: chestplate, elytra and backpack coexist.
+- **Without a slot mod**: the worn backpack is stored on the player (the loader's data attachment), saved with them.
+- **With a slot mod**: it goes into its "back" slot (§9).
+- **Putting it on**: right-click in the air with the backpack in hand, like armour. If a backpack is already worn, the two are swapped.
+- **Taking it off**: the "open backpack" key while sneaking → it goes into the empty hand, otherwise into the inventory, otherwise it is dropped on the ground in front of the player as an item.
+- **Opening the worn backpack**: a key (default **B**), only if no screen is open.
+- **Opening a backpack held in hand**: no. A backpack opens worn or placed, not from the inventory: that is what makes wearing it meaningful.
+- Visible on the back for every player; pushed outwards when a chestplate is worn; hidden if the player is invisible. The player's cape is hidden while a backpack is worn.
+- Other players see the backpack but **not its contents**: only the appearance (level, sleeping bag present, specialized slots) is synced.
 
-## 4. Poser le sac
-- **Poser** : accroupi + clic droit sur un bloc, sac en main. Orienté face au joueur. Hors d'un bloc plein (petite forme), peut être immergé (waterlogged).
-- **Ouvrir** : clic droit sur le sac posé. Plusieurs joueurs peuvent l'ouvrir en même temps et voient le même contenu en direct, comme un coffre.
-- **Reprendre** : accroupi + clic droit main vide → le sac va directement sur le dos s'il est libre, sinon dans l'inventaire.
-- **Casser** (à la main, rapide) : le sac tombe **comme objet avec tout son contenu**, comme une boîte de Shulker. Jamais de contenu éparpillé.
-- **Explosion** : même règle (l'objet tombe, intact).
-- **Entonnoirs et comparateurs** : le sac posé se comporte comme un coffre (remplissage, vidage, signal).
-- Le sac posé n'est pas un point de réapparition et ne fait rien d'autre.
+## 4. Placing the backpack
+- **Placing**: sneak + right-click on a block, backpack in hand. Faces the player. Not a full block (small shape), can be waterlogged.
+- **Opening**: right-click on the placed backpack. Several players can open it at the same time and see the same contents live, like a chest.
+- **Picking up**: sneak + right-click with an empty hand → the backpack goes straight onto the back if it is free, otherwise into the inventory.
+- **Breaking** (by hand, fast): the backpack drops **as an item with all its contents**, like a Shulker box. Contents are never scattered.
+- **Explosion**: same rule (the item drops, intact).
+- **Hoppers and comparators**: the placed backpack behaves like a chest (filling, emptying, signal).
+- The placed backpack is not a respawn point and does nothing else.
 
-## 5. Sac de couchage (avec LyphSleepingBag seulement)
-Le sac de couchage est un mod séparé et optionnel, **LyphSleepingBag** (DECISIONS.md, 2026-12-09) : c'est lui qui définit l'objet (16 couleurs, tag `lyph_sleepingbag:sleeping_bags`) et toutes les règles du sommeil (règle du lit de paille de 26.3 : jamais de point de réapparition, refus sans explosion dans le Nether et l'End). LyphBackpack passe uniquement par son API publique, version 1 (`io.github.lyphmods.sleepingbag.api.SleepingBags`, voir le docs/API.md de LyphSleepingBag).
+## 5. Sleeping bag (with LyphSleepingBag only)
+The sleeping bag is a separate, optional mod, **LyphSleepingBag** (DECISIONS.md, 2026-12-09): it defines the item (16 colours, tag `lyph_sleepingbag:sleeping_bags`) and all the sleeping rules (26.3's straw bed rule: never a respawn point, refused without explosion in the Nether and the End). LyphBackpack goes only through its public API, version 1 (`io.github.lyphmods.sleepingbag.api.SleepingBags`, see LyphSleepingBag's docs/API.md).
 
-Si LyphSleepingBag est installé :
-- **Case dédiée** dans l'écran du sac : n'accepte qu'un objet pour lequel `SleepingBags.isSleepingBag(stack)` est vrai. On y accroche un sac de couchage, on l'en retire, on en change la couleur. L'objet accroché est gardé dans le composant de données du sac à dos, avec le contenu : il suit le sac partout (porté, posé, jeté, mort).
-- **Rendu** : le rouleau se dessine sur le sac (porté, posé, en objet) dans la couleur donnée par `SleepingBags.color(stack)`. Pendant que le porteur dort, `SleepingBags.isInSleepingBag(player)` est vrai (côté client aussi, sans réseau) et le rouleau est caché sur le sac.
-- **Dormir** : avec un sac porté qui a un sac de couchage accroché, une touche **(proposé : N)** envoie « dormir » au serveur, qui appelle `SleepingBags.trySleep(player, objet de la case)`. LyphSleepingBag déroule le sac de couchage aux pieds du joueur, dans la direction de son regard, applique toutes les règles et affiche lui-même les messages de refus. LyphBackpack ne gère aucun message ni aucune règle de sommeil.
-- **L'objet ne quitte jamais la case** pendant le sommeil (`trySleep` le lit seulement) : au réveil, il n'y a rien à rendre, le sac de couchage est « réenroulé sur le sac » sans rien faire.
-- **Sac à dos retiré ou posé pendant le sommeil** (commande, autre mod, mod d'emplacements) **ou sac de couchage retiré de sa case** : LyphBackpack appelle `SleepingBags.rollUp(player)`, qui réveille le joueur et réenroule le sac déroulé. Un joueur qui dort ne peut pas lui-même ouvrir, retirer ou poser son sac ; ce cas vient donc toujours de l'extérieur.
-- **Recette « sac avec sac de couchage »** : sac à dos + n'importe quel sac de couchage du tag, résultat avec ce sac de couchage accroché (sa couleur est gardée). Recette conditionnelle, active seulement si LyphSleepingBag est chargé.
-- Le mod est déclaré comme dépendance **optionnelle** (`suggests` sur Fabric, `type = "optional"` sur NeoForge).
+If LyphSleepingBag is installed:
+- **Dedicated slot** in the backpack screen: accepts only an item for which `SleepingBags.isSleepingBag(stack)` is true. A sleeping bag is attached there, removed, or swapped for another colour. The attached item is kept in the backpack's data component, with the contents: it follows the backpack everywhere (worn, placed, thrown, death).
+- **Rendering**: the roll is drawn on the backpack (worn, placed, as an item) in the colour given by `SleepingBags.color(stack)`. While the wearer sleeps, `SleepingBags.isInSleepingBag(player)` is true (client-side too, without networking) and the roll is hidden on the backpack.
+- **Sleeping**: with a worn backpack that has a sleeping bag attached, a key **(proposed: N)** sends "sleep" to the server, which calls `SleepingBags.trySleep(player, item in the slot)`. LyphSleepingBag unrolls the sleeping bag at the player's feet, in the direction they are looking, applies every rule and shows the refusal messages itself. LyphBackpack handles no sleeping message and no sleeping rule.
+- **The item never leaves the slot** during sleep (`trySleep` only reads it): on waking, there is nothing to give back, the sleeping bag is "rolled back onto the backpack" without doing anything.
+- **Backpack taken off or placed during sleep** (command, another mod, slot mod) **or sleeping bag removed from its slot**: LyphBackpack calls `SleepingBags.rollUp(player)`, which wakes the player and rolls up the unrolled bag. A sleeping player cannot open, take off or place their backpack themselves; this case therefore always comes from outside.
+- **"Backpack with sleeping bag" recipe**: backpack + any sleeping bag of the tag, result with that sleeping bag attached (its colour is kept). Conditional recipe, active only if LyphSleepingBag is loaded.
+- The mod is declared as an **optional** dependency (`suggests` on Fabric, `type = "optional"` on NeoForge).
 
-Sans LyphSleepingBag : ni case, ni rendu, ni touche, ni recette, et aucune classe de l'API n'est chargée. Si on retire LyphSleepingBag d'un monde, les sacs de couchage accrochés sont perdus (comportement normal de Minecraft quand on retire un mod).
+Without LyphSleepingBag: no slot, no rendering, no key, no recipe, and no API class is loaded. If LyphSleepingBag is removed from a world, the attached sleeping bags are lost (Minecraft's normal behaviour when a mod is removed).
 
-## 6. Mort du joueur
-- **Sans keepInventory** : le sac porté tombe **comme objet, avec son contenu**, avec le reste de l'inventaire. Il peut donc brûler (§7) ou disparaître au bout de 5 minutes, comme le reste. Une protection (tombe) viendra d'un futur mod Lyph de base, pas de celui-ci.
-- **Avec keepInventory** : le joueur réapparaît avec son sac sur le dos.
-- Avec un mod d'emplacements, c'est lui qui gère la mort (ses propres règles de conservation).
+## 6. Player death
+- **Without keepInventory**: the worn backpack drops **as an item, with its contents**, along with the rest of the inventory. It can therefore burn (§7) or despawn after 5 minutes, like the rest. Protection (a grave) will come from a future basic Lyph mod, not this one.
+- **With keepInventory**: the player respawns with the backpack on their back.
+- With a slot mod, that mod handles death (its own keeping rules).
 
-## 7. Le sac comme objet au sol
-- Détruit par la lave, le feu, un cactus ou le vide : **le contenu tombe** (sauf dans le vide), comme une boîte de Shulker détruite.
-- Pas résistant au feu.
+## 7. The backpack as an item on the ground
+- Destroyed by lava, fire, a cactus or the void: **the contents drop** (except in the void), like a destroyed Shulker box.
+- Not fire resistant.
 
-## 8. Multijoueur et sécurité
-- Toutes les règles sont appliquées par le serveur ; le client envoie seulement « ouvrir », « retirer », « dormir ».
-- **Pas de duplication** : un écran de sac se ferme dès que le sac n'est plus là où il a été ouvert (sac retiré, cassé, déplacé, joueur mort ou trop loin). Le sac lui-même ne peut pas être déplacé pendant qu'il est ouvert.
-- Un seul joueur peut ouvrir le sac qu'il porte : lui-même.
-- Un serveur doit avoir le mod ; un client sans le mod ne peut pas rejoindre (contenu enregistré).
+## 8. Multiplayer and safety
+- Every rule is applied by the server; the client only sends "open", "take off", "sleep", and the start and end of the zoom (for sounds).
+- **No duplication**: a backpack screen closes as soon as the backpack is no longer where it was opened (backpack taken off, broken, moved, player dead or too far). The backpack itself cannot be moved while it is open.
+- Only one player can open the backpack they wear: themselves.
+- A server must have the mod; a client without the mod cannot join (registered content).
 
-## 9. Mods d'emplacements (compat/)
-- Si un mod d'emplacements est présent, le sac se porte dans **sa** case « dos », et toutes les règles du §3 s'appliquent (touche, rendu, mort gérée par le mod).
-- Un sac déjà porté via l'attachement (mod ajouté en cours de partie) reste porté et utilisable ; le prochain sac mis va dans la case du mod.
-- **Les trois mods sont soutenus** (Accessories, Trinkets Updated, Curios), chacun dans son propre package `compat/`, dès qu'il existe pour la version du jeu : en 26.3, Trinkets Updated (Fabric et NeoForge) et Curios (NeoForge) ; Accessories quand il passera en 26.x (COMPATIBILITY.md).
-- Si plusieurs sont présents, un seul sert, dans cet ordre : Accessories, puis Curios (NeoForge), puis Trinkets Updated. Accessories et ses couches de compatibilité absorbent déjà les cases de Curios et Trinkets.
-- Sans aucun de ces mods, rien ne manque : le sac porté reste compatible avec les élytres et le plastron.
-- **Plus tard, tout à la fin** : sans mod d'emplacements, une case « dos » ajoutée à l'écran d'inventaire, pour la clarté.
+## 9. Slot mods (compat/)
+- If a slot mod is present, the backpack is worn in **its** "back" slot, and all the rules of §3 apply (key, rendering, death handled by the mod).
+- A backpack already worn through the attachment (mod added mid-game) stays worn and usable; the next backpack put on goes into the mod's slot.
+- **All three mods are supported** (Accessories, Trinkets Updated, Curios), each in its own `compat/` package, as soon as it exists for the game version: in 26.3, Trinkets Updated (Fabric and NeoForge) and Curios (NeoForge); Accessories when it moves to 26.x (COMPATIBILITY.md).
+- If several are present, only one is used, in this order: Accessories, then Curios (NeoForge), then Trinkets Updated. Accessories and its compatibility layers already absorb the slots of Curios and Trinkets.
+- Without any of these mods, nothing is missing: the worn backpack stays compatible with elytra and chestplates.
+- **Later, at the very end**: without a slot mod, a "back" slot added to the inventory screen, for clarity.
 
-## 10. Améliorations (plus tard)
-- Pas de paliers fer, diamant, netherite : un thème propre (améthyste ?), à décider avec le design.
-- Techniquement : chaque niveau ajoute une rangée (27 → 36 → 45 → 54). Un sac amélioré garde son contenu.
+## 10. Upgrades (later)
+- No iron, diamond, netherite tiers: a theme of its own (amethyst?), to be decided with the design.
+- Technically: each level adds a row (27 → 36 → 45 → 54). An upgraded backpack keeps its contents.
 
-## 11. Hors périmètre (pour l'instant)
-Filtres, ramassage automatique, outils intégrés, réservoirs de fluides, couleurs du sac lui-même : rien de tout cela sans décision explicite.
+## 11. Out of scope (for now)
+Filters, automatic pickup, built-in tools, fluid tanks, colours of the backpack itself: none of this without an explicit decision.
 
-Idée de Lyphmeno (2026-12-08), à décider plus tard : **une fusion sac à dos + élytres**.
+Lyphmeno's idea (2026-12-08), to be decided later: **a backpack + elytra fusion**.
 
-## 12. Emplacements spécialisés (2026-12-11)
-Des cases à part, à droite de la grille, qui n'acceptent chacune qu'une sorte d'objet et donnent un effet au sac. Même modèle pour toutes : longue-vue (§13), lanterne (§14), et plus tard le sac de couchage (§5).
-- **Une case par sorte**, un seul objet par case. Ce qu'une case accepte est un **tag d'objets** (`lyph_backpack:spyglasses`, `lyph_backpack:lanterns`), pour que les modpacks y ajoutent les objets des autres mods.
-- L'objet rangé **suit le sac partout**, comme son contenu : porté, posé, repris, jeté, mort, onglet créatif (clic molette avec données). Il est gardé dans un composant de données à part, `lyph_backpack:attachments`, pas dans les 27 cases : les améliorations (§10) peuvent ajouter des rangées sans le déplacer.
-- Les **entonnoirs** ne voient que la grille, jamais les emplacements spécialisés (un entonnoir ne vole pas la lanterne d'un sac posé).
-- Un sac **détruit au sol** (lave, cactus…) laisse tomber aussi ses objets d'emplacements.
-- Les **autres joueurs** voient les objets d'emplacements (la lanterne sur le dos) : ils font partie de l'aspect synchronisé, contrairement au contenu de la grille.
-- Clic-maj depuis l'inventaire : une longue-vue ou une lanterne va d'abord dans sa case si elle est libre, sinon dans la grille.
+## 12. Specialized slots (2026-12-11)
+Separate slots, to the right of the grid, each accepting only one kind of item and giving the backpack an effect. Same model for all of them: spyglass (§13), lantern (§14), and later the sleeping bag (§5).
+- **One slot per kind**, one item per slot. What a slot accepts is an **item tag** (`lyph_backpack:spyglasses`, `lyph_backpack:lanterns`), so modpacks can add other mods' items.
+- The stored item **follows the backpack everywhere**, like its contents: worn, placed, picked up, thrown, death, creative tab (middle click with data). It is kept in a separate data component, `lyph_backpack:attachments`, not in the 27 slots: upgrades (§10) can add rows without moving it.
+- **Hoppers** only see the grid, never the specialized slots (a hopper doesn't steal the lantern of a placed backpack).
+- A backpack **destroyed on the ground** (lava, cactus…) also drops its slot items.
+- **Other players** see the slot items (the lantern on the back): they are part of the synced appearance, unlike the grid contents.
+- Shift-click from the inventory: a spyglass or a lantern goes to its slot first if it is free, otherwise into the grid.
 
-## 13. Emplacement longue-vue : le zoom (2026-12-11)
-Décision de Lyphmeno (handbook, BRAND.md) : le zoom n'existe que lorsqu'une longue-vue est rangée dans son emplacement du sac **porté**. Ce n'est pas un module de LyphEssentials.
-- **Touche maintenue** (défaut **C**, Options › Commandes, catégorie « LyphBackpack ») : le champ de vision se resserre tant qu'elle est enfoncée, et revient en la relâchant.
-- **Molette pendant l'appui** : règle le zoom (vers le haut, plus près), entre ×1,5 et ×20 ; la molette ne change alors pas d'objet dans la barre. Chaque nouvel appui repart du zoom de départ.
-- **Souris** : la sensibilité baisse avec le zoom (divisée par le facteur de zoom), pour viser aussi finement qu'à vue normale.
-- **Options** (menu Lyph de LyphCore, propres à chaque joueur) : zoom de départ (×1,5 à ×10, défaut ×4), transition fluide (oui par défaut ; sinon le zoom est immédiat), sensibilité pendant le zoom (×0,25 à ×2 de la baisse automatique, défaut ×1).
-- **Ni écran ni son de lunette** : pas de cache noir comme la longue-vue en main, la vue reste libre ; les sons de la longue-vue jouent au début et à la fin du zoom, **entendus aussi par les joueurs autour**, comme avec la longue-vue en main (le client prévient le serveur, qui les joue aux autres ; le joueur lui-même les entend tout de suite, sans attendre le serveur).
-- Conditions, vérifiées à chaque image : sac porté avec une longue-vue dans sa case, joueur vivant, pas en spectateur, aucun écran ouvert. Dès qu'une condition tombe, le zoom s'arrête (en douceur si la transition est fluide).
-- **Cas limites** :
-  - sac retiré, posé, échangé ou tombé pendant le zoom : le zoom s'arrête ;
-  - longue-vue retirée de sa case (il faut ouvrir l'écran, ce qui coupe déjà le zoom) : plus de zoom à la prochaine pression ;
-  - mort : le zoom s'arrête ; avec keepInventory, il revient à la prochaine pression ;
-  - **longue-vue vanilla tenue en main et utilisée** : elle garde son comportement vanilla (cache, zoom ×10) et notre zoom est suspendu tant qu'elle vise, pour ne jamais cumuler les deux ;
-  - vue à la troisième personne : le zoom marche aussi (il resserre la caméra) ;
-  - serveur ou client sans le mod : impossible de se connecter (le mod ajoute un objet et un bloc, il doit être des deux côtés). Le zoom lui-même est purement client ; seuls son début et sa fin sont envoyés au serveur, pour les sons (voir « Ni écran ni son de lunette »).
+## 13. Spyglass slot: the zoom (2026-12-11)
+Lyphmeno's decision (handbook, BRAND.md): the zoom exists only while a spyglass is stored in its slot of the **worn** backpack. It is not a LyphEssentials module.
+- **Held key** (default **C**, Options › Controls, "LyphBackpack" category): the field of view narrows while it is held, and comes back when it is released.
+- **Mouse wheel while held**: adjusts the zoom (up, closer), between ×1.5 and ×20; the wheel then doesn't change the selected hotbar item. Each new press starts again from the starting zoom.
+- **Mouse**: sensitivity drops with the zoom (divided by the zoom factor), to aim as finely as at normal view.
+- **Options** (LyphCore's Lyph menu, per player): starting zoom (×1.5 to ×10, default ×4), smooth transition (yes by default; otherwise the zoom is immediate), sensitivity while zooming (×0.25 to ×2 of the automatic drop, default ×1).
+- **No scope overlay**: no black mask like the spyglass in hand, the view stays free; the spyglass sounds play at the start and end of the zoom, **also heard by the players around**, as with the spyglass in hand (the client tells the server, which plays them to the others; the player themselves hears them immediately, without waiting for the server).
+- Conditions, checked every frame: backpack worn with a spyglass in its slot, player alive, not in spectator mode, no screen open. As soon as a condition fails, the zoom stops (smoothly if the transition is smooth).
+- **Edge cases**:
+  - backpack taken off, placed, swapped or dropped during the zoom: the zoom stops;
+  - spyglass removed from its slot (that requires opening the screen, which already cuts the zoom): no zoom on the next press;
+  - death: the zoom stops; with keepInventory, it comes back on the next press;
+  - **vanilla spyglass held in hand and used**: it keeps its vanilla behaviour (overlay, ×10 zoom) and our zoom is suspended while it is scoping, so the two never stack;
+  - third-person view: the zoom works too (it narrows the camera);
+  - server or client without the mod: cannot connect (the mod adds an item and a block, it must be on both sides). The zoom itself is client-side; only its start and end are sent to the server, for the sounds (see "No scope overlay").
 
-## 14. Emplacement lanterne (2026-12-11)
-- Accepte les lanternes : lanterne, lanterne des âmes, les huit lanternes en cuivre, et celles des autres mods par le tag `lyph_backpack:lanterns` (qui inclut `#c:lanterns` s'il existe).
-- **Visible** : la lanterne pend sur le côté du sac, porté comme posé, avec son propre modèle (une lanterne d'un autre mod garde son apparence).
-- **Lumière** (choix détaillé dans DECISIONS.md, 2026-12-11) :
-  - **sac posé** : vraie lumière de bloc, au niveau de la lanterne rangée (15 pour une lanterne, 10 pour une lanterne des âmes), par le moteur de lumière du jeu : rien à faire tenir avec Sodium ;
-  - **sac porté** : la lanterne éclaire **si un mod de lumière dynamique est installé** (LambDynamicLights, Fabric et NeoForge) : le joueur émet alors la lumière de sa lanterne, comme s'il la tenait en main. Sans un tel mod, elle est seulement visible, comme une lanterne tenue en main en vanilla.
-- Pas d'effet de jeu à la place de la lumière (vision nocturne ou autre) : ce serait une triche par rapport à vanilla.
+## 14. Lantern slot (2026-12-11)
+- Accepts lanterns: lantern, soul lantern, the eight copper lanterns, and other mods' lanterns through the tag `lyph_backpack:lanterns` (which includes `#c:lanterns` if it exists).
+- **Visible**: the lantern hangs on the side of the backpack, worn or placed, with its own model (another mod's lantern keeps its look).
+- **Light** (choice detailed in DECISIONS.md, 2026-12-11):
+  - **placed backpack**: real block light, at the level of the stored lantern (15 for a lantern, 10 for a soul lantern), through the game's light engine: nothing to make work with Sodium;
+  - **worn backpack**: the lantern gives light **if a dynamic lights mod is installed** (LambDynamicLights, Fabric and NeoForge): the player then emits their lantern's light, as if they held it in hand. Without such a mod, it is only visible, like a lantern held in hand in vanilla.
+- No gameplay effect instead of light (night vision or other): that would be cheating compared with vanilla.
 
-## Questions ouvertes (Lyphmeno)
-Répondues le 2026-12-08 (DECISIONS.md). Restent :
-1. Geste pour dormir (§5, proposé : touche N).
-2. Licence du mod.
+## Open questions (Lyphmeno)
+Answered on 2026-12-08 (DECISIONS.md). Remaining:
+1. Gesture to sleep (§5, proposed: N key).
+2. The mod's licence.

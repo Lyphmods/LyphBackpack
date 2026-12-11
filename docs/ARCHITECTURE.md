@@ -1,64 +1,66 @@
 # Architecture
 
-Organisation multiloader (handbook, ENGINEERING.md ; DECISIONS.md, « Organisation des modules »).
+Multiloader layout (handbook, ENGINEERING.md; DECISIONS.md, "Module layout").
 
 ```
-build-logic/   plugins Gradle partagés : lyph-common (Java, jar, métadonnées), lyph-loader (compile common dans le jar du loader)
-common/        Minecraft vanilla (NeoForm), aucun import de loader
-  core/        Java pur, testé par JUnit (CoreIsolationTest vérifie l'absence d'import Minecraft ou loader)
-  platform/    `Registrar` : enregistrer dans un registre à la manière du loader
-  worn/        sac porté : stockage (interface implémentée par chaque loader), actions, contenu ouvert
-  client/      code client uniquement (rendu, écrans, touches)
-  attachment/  emplacements spécialisés (longue-vue, lanterne)
-  mixin/       mixins communs aux deux loaders (CameraMixin)
-  compat/      intégrations chargées seulement si le mod visé est là (LambDynamicLights ; mods d'emplacements à l'étape 6)
-fabric/        point d'entrée Fabric, implémentations Fabric de platform/
-neoforge/      point d'entrée NeoForge, implémentations NeoForge de platform/
+build-logic/   shared Gradle plugins: lyph-common (Java, jar, metadata), lyph-loader (compiles common into the loader's jar)
+common/        vanilla Minecraft (NeoForm), no loader import
+  core/        pure Java, tested with JUnit (CoreIsolationTest checks there is no Minecraft or loader import)
+  platform/    `Registrar`: register into a registry the loader's way
+  worn/        worn backpack: storage (interface implemented by each loader), actions, open contents, zoom sounds
+  client/      client-only code (rendering, screens, keys)
+  attachment/  specialized slots (spyglass, lantern)
+  mixin/       mixins shared by both loaders (CameraMixin)
+  compat/      integrations loaded only if the target mod is there (LambDynamicLights; slot mods at step 6)
+fabric/        Fabric entry point, Fabric implementations of platform/
+neoforge/      NeoForge entry point, NeoForge implementations of platform/
 ```
 
 ## Classes
-| Classe | Module | Responsabilité |
+| Class | Module | Responsibility |
 |---|---|---|
-| `LyphBackpack` | common | Identifiant du mod, journal, `init()` appelé par chaque loader |
-| `LyphBackpackFabric` | fabric | Point d'entrée Fabric (`ModInitializer`) |
-| `LyphBackpackNeoForge` | neoforge | Point d'entrée NeoForge (`@Mod`) |
-| `CoreIsolationTest` | common (test) | Garde-fou : `core` reste en Java pur |
-| `platform.Registrar` | common | Enregistrer une valeur dans un registre, à la manière de chaque loader |
-| `item.BackpackItem` | common | L'objet : refusé dans les conteneurs portables, contenu qui tombe s'il est détruit |
-| `item.BackpackItems` | common | Enregistrement de l'objet, place dans l'onglet créatif |
-| `inventory.BackpackStorage` | common | Ce qu'un sac accepte, taille (27 cases) |
-| `inventory.BackpackSlot` | common | Case de la grille du sac, filtrée par `BackpackStorage` |
-| `inventory.BackpackMenu` | common | Logique de l'écran : grille + inventaire, clic-maj comme un coffre |
-| `inventory.BackpackMenus` | common | Type de menu, construit par le loader (constructeur privé en vanilla) |
-| `client.BackpackScreen` | common (client) | Écran, fond de coffre provisoire |
-| `LyphBackpackFabricClient` / `LyphBackpackNeoForgeClient` | fabric / neoforge | Entrées client : enregistrement de l'écran |
-| `block.BackpackBlock` | common | Sac posé : poser, ouvrir, reprendre, casser (contenu toujours dans l'objet), eau, comparateur |
-| `block.BackpackBlockEntity` | common | Contenu du sac posé ; passage objet ↔ bloc par le composant `minecraft:container` |
-| `block.BackpackBlocks` | common | Enregistrement du bloc et du type d'entité de bloc |
-| `worn.WornBackpackStorage` | common | Où le sac porté est gardé (implémenté par chaque loader) |
-| `worn.WornBackpacks` | common | Point d'accès unique au sac porté (et, plus tard, aux mods d'emplacements) |
-| `worn.WornBackpackActions` | common | Mettre, ouvrir, retirer, mort ; appliqué côté serveur |
-| `worn.WornBackpackContainer` | common | Contenu du sac porté pendant que son écran est ouvert, écrit à chaque changement |
-| `network.BackpackKeyPayload` | common | Message client → serveur « touche du sac pressée » |
-| `client.BackpackKeys` | common (client) | Touche B, envoyée à chaque tick client si aucun écran n'est ouvert |
-| `FabricWornBackpackStorage` / `NeoForgeWornBackpackStorage` | fabric / neoforge | Attachements de données de chaque loader |
-| `client.BackpackLayer` | common (client) | Le sac dessiné sur le dos (modèle du bloc), plastron, invisibilité |
-| `client.WornBackpackRendering` | common (client) | Aspect du sac porté d'un joueur affiché, retrouvé par son identifiant ; cape cachée |
-| `BackpackConfig` | common | Options de LyphBackpack dans LyphCore (zoom) |
-| `attachment.BackpackAttachment` | common | Les sortes d'emplacements spécialisés (longue-vue, lanterne) et leur tag |
-| `attachment.BackpackAttachments` | common | Composant `lyph_backpack:attachments`, lecture, lumière d'une lanterne |
-| `attachment.AttachmentSlot`, `attachment.AttachmentContainer` | common | Case spécialisée de l'écran ; contenu des emplacements pendant que l'écran est ouvert |
-| `core.ZoomMath` | common (Java pur) | Calcul du zoom : limites, molette, transition, sensibilité |
-| `client.zoom.SpyglassZoom` | common (client) | État du zoom, appelé par les crochets de champ de vision, souris et molette |
-| `client.LanternModels` | common (client) | Lanterne dessinée sur le côté du sac (porté et posé) |
-| `client.BackpackBlockEntityRenderer` | common (client) | Lanterne du sac posé |
-| `mixin.CameraMixin` | common (client, deux loaders) | Champ de vision zoomé |
-| `fabric.mixin.MouseHandlerMixin` | fabric (client) | Molette et sensibilité pendant le zoom (NeoForge : événements) |
-| `compat.dynamiclights.*` | common (client) | Compat LambDynamicLights : lumière de la lanterne portée |
-| `PlacedBackpackGameTest`, `WornBackpackGameTest`, `AttachmentGameTest` | fabric (gametest) | GameTests du sac posé, du sac porté et des emplacements spécialisés |
-| `BackpackScreenshotClientGameTest` | fabric (gametest) | Test client : captures du sac porté et posé (`screenshots.yml`) |
+| `LyphBackpack` | common | Mod id, logger, `init()` called by each loader |
+| `LyphBackpackFabric` | fabric | Fabric entry point (`ModInitializer`) |
+| `LyphBackpackNeoForge` | neoforge | NeoForge entry point (`@Mod`) |
+| `CoreIsolationTest` | common (test) | Safeguard: `core` stays pure Java |
+| `platform.Registrar` | common | Register a value into a registry, each loader's way |
+| `item.BackpackItem` | common | The item: refused in portable containers, contents drop if it is destroyed |
+| `item.BackpackItems` | common | Item registration, place in the creative tab |
+| `inventory.BackpackStorage` | common | What a backpack accepts, size (27 slots) |
+| `inventory.BackpackSlot` | common | Slot of the backpack grid, filtered by `BackpackStorage` |
+| `inventory.BackpackMenu` | common | Screen logic: grid + specialized slots + inventory, shift-click like a chest |
+| `inventory.BackpackMenus` | common | Menu type, built by the loader (private constructor in vanilla) |
+| `client.BackpackScreen` | common (client) | Screen, placeholder chest background, specialized slots panel |
+| `LyphBackpackFabricClient` / `LyphBackpackNeoForgeClient` | fabric / neoforge | Client entry points: screen, keys, rendering, zoom hooks |
+| `block.BackpackBlock` | common | Placed backpack: place, open, pick up, break (contents always in the item), water, comparator, lantern light |
+| `block.BackpackBlockEntity` | common | Contents of the placed backpack; item ↔ block through the `minecraft:container` and `lyph_backpack:attachments` components |
+| `block.BackpackBlocks` | common | Block and block entity type registration |
+| `worn.WornBackpackStorage` | common | Where the worn backpack is kept (implemented by each loader) |
+| `worn.WornBackpacks` | common | Single access point to the worn backpack (and, later, to slot mods) |
+| `worn.WornBackpackActions` | common | Put on, open, take off, death; applied server-side |
+| `worn.WornBackpackContainer` | common | Contents of the worn backpack while its screen is open, written on every change |
+| `worn.ZoomSounds` | common | Server side of the zoom sounds: plays the spyglass sounds to the other players |
+| `network.BackpackKeyPayload` | common | Client → server message "backpack key pressed" |
+| `network.ZoomPayload` | common | Client → server message "zoom started / stopped" (sounds only) |
+| `client.BackpackKeys` | common (client) | B and C keys; B sent every client tick if no screen is open |
+| `FabricWornBackpackStorage` / `NeoForgeWornBackpackStorage` | fabric / neoforge | Each loader's data attachments |
+| `client.BackpackLayer` | common (client) | The backpack drawn on the back (block model), chestplate, invisibility |
+| `client.WornBackpackRendering` | common (client) | Appearance of a shown player's worn backpack, found by its id; cape hidden |
+| `BackpackConfig` | common | LyphBackpack's options in LyphCore (zoom) |
+| `attachment.BackpackAttachment` | common | The kinds of specialized slots (spyglass, lantern) and their tag |
+| `attachment.BackpackAttachments` | common | `lyph_backpack:attachments` component, reading, a lantern's light |
+| `attachment.AttachmentSlot`, `attachment.AttachmentContainer` | common | Specialized slot of the screen; slot contents while the screen is open |
+| `core.ZoomMath` | common (pure Java) | Zoom maths: limits, wheel, transition, sensitivity |
+| `client.zoom.SpyglassZoom` | common (client) | Zoom state, called by the field of view, mouse and wheel hooks |
+| `client.LanternModels` | common (client) | Lantern drawn on the side of the backpack (worn and placed) |
+| `client.BackpackBlockEntityRenderer` | common (client) | Lantern of the placed backpack |
+| `mixin.CameraMixin` | common (client, both loaders) | Zoomed field of view |
+| `fabric.mixin.MouseHandlerMixin` | fabric (client) | Wheel and sensitivity during the zoom (NeoForge: events) |
+| `compat.dynamiclights.*` | common (client) | LambDynamicLights compat: light of the worn lantern |
+| `PlacedBackpackGameTest`, `WornBackpackGameTest`, `AttachmentGameTest` | fabric (gametest) | GameTests of the placed backpack, the worn backpack and the specialized slots |
+| `BackpackScreenshotClientGameTest` | fabric (gametest) | Client test: screenshots of the worn and placed backpack (`screenshots.yml`) |
 
-## Prévu (d'après SPEC.md)
-- `core` : règles d'admission d'un objet dans un sac, niveaux et taille d'inventaire, place nécessaire au sac de couchage, choix de la destination d'un sac retiré (main, inventaire, sol).
-- Données : composant de contenu (liste d'objets + niveau), synchronisé seulement en aspect vers les autres joueurs.
-- Le sac porté est lu par une seule interface (`WornBackpack`) : case d'un mod d'emplacements si présent, sinon attachement du joueur.
+## Planned (from SPEC.md)
+- `core`: rules for admitting an item into a backpack, levels and inventory size, room needed for the sleeping bag, choosing where a removed backpack goes (hand, inventory, ground).
+- Data: a level component, synced only as appearance to other players.
+- The worn backpack is read through a single interface (`WornBackpacks`): a slot mod's slot if present, otherwise the player's attachment.

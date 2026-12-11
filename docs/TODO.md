@@ -1,23 +1,22 @@
-# Ce qu'il reste à faire
+# What is left to do
 
-Vue courte. Le détail est dans [ROADMAP.md](ROADMAP.md), le comportement attendu dans [SPEC.md](SPEC.md). **À mettre à jour à chaque fin de tâche.**
+Short view. The details are in [ROADMAP.md](ROADMAP.md), the expected behaviour in [SPEC.md](SPEC.md). **Update at the end of every task.**
 
-_Dernière mise à jour : 2026-12-11._
+_Last updated: 2026-12-11._
 
-## Priorités
-1. **Étape 5** : compat LyphSleepingBag (ROADMAP.md). Le jar `api` arrivera par le Maven Lyph (handbook, ENGINEERING.md, 2026-12-10) : il faut d'abord que la CI de LyphSleepingBag l'y publie (il n'y est pas au 2026-12-11). Le sac de couchage prendra une case dans le panneau des emplacements spécialisés.
+## Priorities
+1. **Lantern on and off, and swinging** (ROADMAP.md, next step 1).
+2. **Step 5**: LyphSleepingBag compat (ROADMAP.md). Its `api` jar comes through the Lyph Maven repository (handbook, ENGINEERING.md): LyphSleepingBag's CI must publish it there first (not there on 2026-12-11). The sleeping bag will take a slot in the specialized slots panel.
 
-## À vérifier en jeu (Lyphmeno)
-- IN_GAME_TESTING.md, « Mise en place », étapes 1 à 4 (l'étape 4 surtout sur NeoForge) et « Emplacements spécialisés » (le zoom surtout sur NeoForge, la lumière avec LambDynamicLights), sur les deux loaders.
+## To check in game (Lyphmeno)
+- IN_GAME_TESTING.md, "Setup", steps 1 to 4 (step 4 especially on NeoForge) and "Specialized slots" (zoom especially on NeoForge, sounds with two players, light with LambDynamicLights), on both loaders.
 
-## À décider (Lyphmeno)
-- Touche du zoom : C (demandée) recoupe « Enregistrer la barre d'outils » de vanilla en créatif ; la garder ou en choisir une autre.
-- Geste pour dormir depuis le sac (SPEC.md §5, proposé : touche N) : à trancher avant l'étape 5.
-- Arrivée du jar `api` de LyphSleepingBag (ROADMAP.md, étape 5).
-- Thème des améliorations (améthyste ?) et visuels définitifs : avec le design.
-- Licence du mod.
+## To decide (Lyphmeno)
+- Gesture to sleep from the backpack (SPEC.md §5, proposed: N key): to settle before step 5.
+- Upgrades: cost and way to apply them, outside the usual ores (ROADMAP.md, step 7); theme (amethyst?) and final visuals with the design.
+- The mod's licence.
 
-## Plus tard
-- Fusion sac à dos + élytres (idée de Lyphmeno).
-- Compat Accessories dès sa sortie en 26.x.
-- Portage vers Minecraft 26.4 dès que NeoForge le publie (DECISIONS.md).
+## Later
+- Sorting and restocking, dyeing, backpack + elytra fusion (ROADMAP.md, "Later").
+- Accessories compat as soon as it is out for 26.x.
+- Port to Minecraft 26.4 as soon as NeoForge publishes it (DECISIONS.md).

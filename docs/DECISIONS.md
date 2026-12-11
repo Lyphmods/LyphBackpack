@@ -1,90 +1,89 @@
-# Décisions
+# Decisions
 
-Une entrée par décision : date, titre, ce qui est décidé, pourquoi, ce qui a été écarté. Ce qui est décidé ici ne change pas sans accord explicite de Lyphmeno. Les décisions communes à tous les mods sont dans Lyphmods/handbook.
+One entry per decision: date, title, what is decided, why, what was rejected. What is decided here does not change without Lyphmeno's explicit agreement. Decisions shared by all mods are in Lyphmods/handbook.
 
 ## 2026-12-08 — Fabric + NeoForge, Minecraft 26.3, Java 25
-Règle commune Lyph (handbook, ENGINEERING.md) : deux loaders dès le départ, organisation multiloader (Fabric Loom, ModDevGradle), sans Architectury.
-Version : Lyphmeno veut la dernière version stable. Minecraft 26.4 sort le 2026-12-08, mais NeoForge ne publie encore que pour 26.3 (26.3.0.119) ; Fabric API suit déjà 26.4. On part donc sur **26.3**, la dernière version stable disponible sur les deux loaders, et on porte vers 26.4 dès que NeoForge le publie (PORTING.md).
+Shared Lyph rule (handbook, ENGINEERING.md): two loaders from the start, multiloader layout (Fabric Loom, ModDevGradle), without Architectury.
+Version: Lyphmeno wants the latest stable version. Minecraft 26.4 comes out on 2026-12-08, but NeoForge only publishes for 26.3 so far (26.3.0.119); Fabric API already follows 26.4. So we start on **26.3**, the latest stable version available on both loaders, and port to 26.4 as soon as NeoForge publishes it (PORTING.md).
 
-## 2026-12-08 — Organisation des modules
-- `common/` compile contre Minecraft vanilla (NeoForm, noms officiels : depuis 26.1 le jeu n'est plus obfusqué) ; ses sources sont compilées dans le jar de chaque loader, il n'est jamais publié seul (modèle de jaredlll08/MultiLoader-Template, CC0).
-- `core` est un **package** de `common`, pas un module : la règle « Java pur » est vérifiée par un test (`CoreIsolationTest`) plutôt que par Gradle, pour garder trois modules simples.
-- La séparation serveur/client du handbook (`src/main` / `src/client`) devient une séparation **par package** (`client/`) : ModDevGradle ne sépare pas les sources par environnement. Rien hors de `client/` ne référence une classe client ; les loaders n'appellent `client/` que depuis leur point d'entrée client.
+## 2026-12-08 — Module layout
+- `common/` compiles against vanilla Minecraft (NeoForm, official names: since 26.1 the game is no longer obfuscated); its sources are compiled into each loader's jar, it is never published on its own (model: jaredlll08/MultiLoader-Template, CC0).
+- `core` is a **package** of `common`, not a module: the "pure Java" rule is checked by a test (`CoreIsolationTest`) rather than by Gradle, to keep three simple modules.
+- The handbook's server/client split (`src/main` / `src/client`) becomes a split **by package** (`client/`): ModDevGradle doesn't split sources by environment. Nothing outside `client/` references a client class; the loaders only call `client/` from their client entry point.
 
-## 2026-12-08 — Comportement de base (demande de Lyphmeno)
-- Porté sur le dos, jamais à la place du plastron. Sans autre mod, stocké sur le joueur, affiché sur le dos, ouvert par une touche. Avec un mod d'emplacements, dans sa case « dos » (`compat/` isolé). La case « dos » dans l'écran d'inventaire vient tout à la fin.
-- Posable comme un bloc, ouvrable posé.
-- Taille d'un coffre au départ ; améliorations sur un thème propre, pas fer, diamant, netherite.
-- Sac de couchage : dormir n'importe où, passer la nuit, sans changer le point de réapparition.
+## 2026-12-08 — Basic behaviour (Lyphmeno's request)
+- Worn on the back, never in place of the chestplate. Without another mod, stored on the player, shown on the back, opened with a key. With a slot mod, in its "back" slot (isolated `compat/`). The "back" slot in the inventory screen comes at the very end.
+- Placeable as a block, openable when placed.
+- The size of a chest to start with; upgrades on a theme of their own, not iron, diamond, netherite.
+- Sleeping bag: sleep anywhere, skip the night, without changing the respawn point.
 
-## 2026-12-08 — Contenu dans l'objet, pas de sac dans un sac
-Le contenu vit dans un composant de données de l'objet, comme une boîte de Shulker : c'est le mécanisme vanilla, il suit l'objet partout sans registre global. Les objets refusés sont ceux que le jeu refuse déjà dans un conteneur portable (`canFitInsideContainerItems` : boîtes de Shulker, sacs), plus un tag de données pour les modpacks. Écarté : identifiant unique par sac avec contenu stocké dans le monde (plus de cas de désynchronisation, inutile ici).
+## 2026-12-08 — Contents in the item, no backpack inside a backpack
+The contents live in a data component of the item, like a Shulker box: it is the vanilla mechanism, it follows the item everywhere without a global registry. Refused items are those the game already refuses in a portable container (`canFitInsideContainerItems`: Shulker boxes, backpacks), plus a data tag for modpacks. Rejected: a unique id per backpack with contents stored in the world (more desync cases, useless here).
 
-## 2026-12-08 — Réponses de Lyphmeno aux questions de la spécification
-- **Gestes** : clic droit dans le vide sac en main pour le mettre ; accroupi + touche B pour le retirer ; pas d'ouverture depuis la main ou l'inventaire (le sac s'ouvre porté ou posé).
-- **Mort** : le sac porté tombe comme un objet, avec son contenu. La protection de l'inventaire à la mort viendra d'un futur mod Lyph « de base » (tombe), pas de celui-ci.
-- **Sac de couchage** : objet séparé, en 16 couleurs, réenroulé au réveil. Deux recettes du sac à dos (avec et sans). Une case dédiée dans l'écran du sac permet d'en accrocher un plus tard ou d'en changer la couleur.
-- **Mods d'emplacements** : soutenir les trois (Accessories, Trinkets Updated, Curios) chacun dans son `compat/`, tant que ça reste simple ; sinon on s'en passe, le sac porté sans emplacement restant compatible avec les élytres. En 26.3 : Trinkets Updated et Curios ; Accessories à son passage en 26.x.
-- Idée notée pour plus tard : fusion sac à dos + élytres.
+## 2026-12-08 — Lyphmeno's answers to the specification's questions
+- **Gestures**: right-click in the air with the backpack in hand to put it on; sneak + B key to take it off; no opening from the hand or the inventory (the backpack opens worn or placed).
+- **Death**: the worn backpack drops as an item, with its contents. Protecting the inventory on death will come from a future "basic" Lyph mod (grave), not this one.
+- **Sleeping bag**: separate item, in 16 colours, rolled up on waking. Two backpack recipes (with and without). A dedicated slot in the backpack screen lets one be attached later or its colour changed.
+- **Slot mods**: support all three (Accessories, Trinkets Updated, Curios), each in its `compat/`, as long as it stays simple; otherwise we go without, the worn backpack without a slot staying compatible with elytra. In 26.3: Trinkets Updated and Curios; Accessories when it moves to 26.x.
+- Idea noted for later: backpack + elytra fusion.
 
-## 2026-12-09 — Le sac de couchage devient un mod séparé : LyphSleepingBag
-Le sac de couchage (objet, couleurs, sommeil sans point de réapparition, réenroulement) vit dans son propre mod, autonome, `Lyphmods/LyphSleepingBag`. LyphBackpack en dépend **de façon optionnelle** : s'il est installé, un package `compat/` ajoute la case dédiée dans l'écran du sac, le rendu sur le sac, la touche pour dormir (qui délègue à LyphSleepingBag) et la recette « sac avec sac de couchage » (recette conditionnelle) ; sinon rien de tout cela n'existe.
-Pourquoi : chaque mod a du sens seul (mods Lyph « de base »), LyphBackpack sort plus vite, et la partie la plus risquée se teste à part. LyphSleepingBag est codé en premier ; la compat vient après, contre son API réelle.
-Conséquence acceptée : retirer LyphSleepingBag d'un monde fait perdre les sacs de couchage accrochés aux sacs (comportement normal de Minecraft quand on retire un mod).
+## 2026-12-09 — The sleeping bag becomes a separate mod: LyphSleepingBag
+The sleeping bag (item, colours, sleeping without a respawn point, rolling up) lives in its own standalone mod, `Lyphmods/LyphSleepingBag`. LyphBackpack depends on it **optionally**: if it is installed, a `compat/` package adds the dedicated slot in the backpack screen, the rendering on the backpack, the key to sleep (which delegates to LyphSleepingBag) and the "backpack with sleeping bag" recipe (conditional recipe); otherwise none of this exists.
+Why: each mod makes sense alone ("basic" Lyph mods), LyphBackpack ships sooner, and the riskiest part is tested separately. LyphSleepingBag is coded first; the compat comes after, against its real API.
+Accepted consequence: removing LyphSleepingBag from a world loses the sleeping bags attached to backpacks (Minecraft's normal behaviour when a mod is removed).
 
-## 2026-12-09 — Intégration de LyphSleepingBag par son API version 1
-LyphSleepingBag est prêt (étapes 1 à 3, CI verte sur les deux loaders). LyphBackpack l'utilise **uniquement** par son API publique, `io.github.lyphmods.sleepingbag.api.SleepingBags` (`isSleepingBag`, `color`, `trySleep`, `isInSleepingBag`, `rollUp`, `SleepResult`), selon son docs/API.md :
-- compilation contre le jar `api` de LyphSleepingBag en `compileOnly`, jamais inclus dans notre jar ;
-- **une seule classe de compat** importe l'API (`compat/sleepingbag/SleepingBagCompat`), chargée seulement après `isModLoaded("lyph_sleepingbag")` (Fabric) / `ModList.get().isLoaded("lyph_sleepingbag")` (NeoForge), l'identifiant écrit en texte ;
-- dépendance déclarée optionnelle : `suggests` (Fabric), `type = "optional"` (NeoForge).
-L'objet sac de couchage reste dans la case du sac à dos pendant le sommeil (choix de LyphSleepingBag, « L'objet ne quitte jamais l'inventaire ») : aucune logique de retour au réveil chez nous. Nous appelons `rollUp` si, pendant que le porteur dort, le sac à dos quitte le dos ou est posé, ou si le sac de couchage quitte sa case. Le rouleau est caché sur le sac quand `isInSleepingBag` est vrai.
-Pas de code d'intégration avant l'étape 5.
+## 2026-12-09 — Integrating LyphSleepingBag through its API version 1
+LyphSleepingBag is ready (steps 1 to 3, CI green on both loaders). LyphBackpack uses it **only** through its public API, `io.github.lyphmods.sleepingbag.api.SleepingBags` (`isSleepingBag`, `color`, `trySleep`, `isInSleepingBag`, `rollUp`, `SleepResult`), according to its docs/API.md:
+- compiled against LyphSleepingBag's `api` jar as `compileOnly`, never included in our jar;
+- **a single compat class** imports the API (`compat/sleepingbag/SleepingBagCompat`), loaded only after `isModLoaded("lyph_sleepingbag")` (Fabric) / `ModList.get().isLoaded("lyph_sleepingbag")` (NeoForge), the id written as a string;
+- dependency declared optional: `suggests` (Fabric), `type = "optional"` (NeoForge).
+The sleeping bag item stays in the backpack's slot during sleep (LyphSleepingBag's choice, "The item never leaves the inventory"): no logic to give it back on waking on our side. We call `rollUp` if, while the wearer sleeps, the backpack leaves the back or is placed, or if the sleeping bag leaves its slot. The roll is hidden on the backpack when `isInSleepingBag` is true.
+No integration code before step 5.
 
-## 2026-12-09 — Démarrage d'un serveur dans la CI
-Repris du template du handbook (venu de LyphSleepingBag) : chaque job de la CI démarre un serveur dédié de son loader (`.github/smoke-server.sh`) et échoue s'il n'atteint pas « Done » ou si son journal signale une erreur qui nous concerne. Pourquoi : la compilation ne voit pas les erreurs d'enregistrement, d'états de blocs, ni de recettes et tags JSON, et une session cloud ne peut pas lancer le jeu.
+## 2026-12-09 — Starting a server in CI
+Taken from the handbook's template (which came from LyphSleepingBag): each CI job starts a dedicated server of its loader (`.github/smoke-server.sh`) and fails if it doesn't reach "Done" or if its log reports an error concerning us. Why: compilation doesn't see registration errors, block state errors, or JSON recipe and tag errors, and a cloud session cannot launch the game.
 
-## 2026-12-09 — Étape 1 : composant vanilla, écran à nous, pas encore de niveau
-- Le contenu est le composant **vanilla** `minecraft:container` (celui des boîtes de Shulker) : l'entité de bloc du sac posé le lit et l'écrit d'elle-même, la destruction de l'objet au sol le vide, l'info-bulle l'affiche. Aucun composant à nous pour le contenu.
-- Menu et écran à nous (`BackpackMenu`, `BackpackScreen`) plutôt que ceux du coffre : les cases doivent refuser ce qui ne rentre pas côté client aussi, et la case du sac de couchage (étape 5) demandera une autre disposition. Le constructeur de `MenuType` étant privé en vanilla (ouvert par chaque loader), le type de menu est construit dans le module du loader.
-- Le **niveau** (améliorations) n'est pas ajouté avant l'étape 7 : sans niveau, un sac a 27 cases ; un composant de niveau ajouté plus tard aura 0 par défaut, sans migration.
-- Pas de GameTests pour l'instant : la logique de cette étape tient dans des règles vanilla, et le démarrage du serveur en CI vérifie enregistrements, recette et tag. À reprendre quand une règle à nous mérite un test en jeu (étape 2 ou 3).
-- Pas de package `core` encore : aucune logique pure à cette étape ; on n'y met pas de code artificiel.
+## 2026-12-09 — Step 1: vanilla component, our own screen, no level yet
+- The contents are the **vanilla** `minecraft:container` component (the one of Shulker boxes): the placed backpack's block entity reads and writes it on its own, destroying the item on the ground empties it, the tooltip shows it. No component of ours for the contents.
+- Our own menu and screen (`BackpackMenu`, `BackpackScreen`) rather than the chest's: the slots must refuse what doesn't fit client-side too, and the sleeping bag slot (step 5) will need another layout. Since `MenuType`'s constructor is private in vanilla (opened by each loader), the menu type is built in the loader's module.
+- The **level** (upgrades) is not added before step 7: without a level, a backpack has 27 slots; a level component added later will default to 0, without migration.
+- No GameTests for now: this step's logic consists of vanilla rules, and the server start in CI checks registration, recipe and tag. To revisit when a rule of ours deserves an in-game test (step 2 or 3).
+- No `core` package yet: no pure logic at this step; we don't put artificial code there.
 
-## 2026-12-09 — Étape 2 : le sac posé
-- L'entité de bloc hérite de `BaseContainerBlockEntity` : le composant `minecraft:container` passe tout seul de l'objet au bloc et retour. Sa suppression ne répand jamais le contenu (`preRemoveSideEffects` vide) : il part toujours dans l'objet, par la table de butin (`copy_components`, comme la boîte de Shulker) ou par la reprise en main.
-- Clic droit simple avec le sac en main : rien n'est posé (le geste servira à le mettre sur le dos) ; seul le clic droit accroupi pose.
-- Pistons : le sac posé saute et tombe comme objet (`PushReaction.POPPED`), avec son contenu.
-- **GameTests sur Fabric seulement** (`fabric/src/gametest`, lancés par `./gradlew build`, donc par la CI) : la logique testée est dans `common`, identique sur les deux loaders ; côté NeoForge, le démarrage du serveur en CI vérifie le chargement. Écarté pour l'instant : une seconde infrastructure de tests sur NeoForge.
+## 2026-12-09 — Step 2: the placed backpack
+- The block entity extends `BaseContainerBlockEntity`: the `minecraft:container` component goes by itself from the item to the block and back. Removing it never spills the contents (`preRemoveSideEffects` empty): they always go into the item, through the loot table (`copy_components`, like the Shulker box) or by being picked up.
+- Plain right-click with the backpack in hand: nothing is placed (the gesture will be used to put it on the back); only the sneaking right-click places it.
+- Pistons: the placed backpack pops and drops as an item (`PushReaction.POPPED`), with its contents.
+- **GameTests on Fabric only** (`fabric/src/gametest`, run by `./gradlew build`, so by CI): the tested logic is in `common`, identical on both loaders; on the NeoForge side, the server start in CI checks loading. Rejected for now: a second test infrastructure on NeoForge.
 
-## 2026-12-09 — Étape 3 : le sac porté
-- Deux attachements par joueur : le sac complet (sauvegardé, jamais synchronisé) et son **aspect** sans contenu (sauvegardé, synchronisé à tous les clients qui voient le joueur) : les autres voient le sac, pas ce qu'il contient (SPEC.md §3). Les deux sont copiés à la mort, ce qui ne compte qu'avec keepInventory.
-- Le client n'envoie qu'un message sans contenu, « touche du sac pressée » ; le serveur décide d'ouvrir ou de retirer selon que le joueur est accroupi.
-- L'écran du sac porté écrit chaque changement dans le sac porté lui-même et n'est valide que tant que **ce même objet** est porté par un joueur vivant : retirer, échanger ou mourir ferme l'écran.
-- Mort : sur NeoForge, le sac est ajouté à la liste des butins de mort (`LivingDropsEvent`), que les mods de tombe récupèrent ; Fabric n'a pas d'équivalent, il est ajouté au monde après la mort.
+## 2026-12-09 — Step 3: the worn backpack
+- Two attachments per player: the full backpack (saved, never synced) and its **appearance** without contents (saved, synced to every client that sees the player): others see the backpack, not what is inside (SPEC.md §3). Both are copied on death, which only matters with keepInventory.
+- The client only sends a message without contents, "backpack key pressed"; the server decides between opening and taking off depending on whether the player is sneaking.
+- The worn backpack screen writes every change into the worn backpack itself and is only valid as long as **that same item** is worn by a living player: taking it off, swapping it or dying closes the screen.
+- Death: on NeoForge, the backpack is added to the death drops list (`LivingDropsEvent`), which grave mods collect; Fabric has no equivalent, it is added to the world after death.
 
-## 2026-12-09 — Étape 4 : le rendu sur le dos, sans mixin
-- La couche dessine le **modèle de bloc du sac posé** : un seul modèle à faire évoluer avec le design.
-- La couche retrouve le joueur par l'identifiant d'entité de son état de rendu (`AvatarRenderState#id`) et lit l'aspect synchronisé : pas de donnée ajoutée à l'état de rendu, donc ni mixin sur Fabric (qui n'a pas d'événement d'extraction) ni double code.
-- Cape : `LivingEntityFeatureRenderEvents.ALLOW_CAPE_RENDER` (Fabric) et un modificateur d'état de rendu (NeoForge).
-- **Captures d'écran en CI** : `screenshots.yml` (lancé à la main) fait tourner le test client Fabric sous un écran virtuel (Xvfb, OpenGL logiciel de Mesa par EGL : SDL3 ne trouve pas de visuel GLX sur Xvfb) et publie les images sur la branche `screenshots`, réécrite à chaque fois. Exception assumée à la règle « une seule branche `ci-check` » : c'est une branche de résultats, poussée par la CI. Pourquoi : une session cloud ne peut ni lancer le jeu ni télécharger les artefacts de la CI, mais peut lire une branche.
+## 2026-12-09 — Step 4: rendering on the back, without a mixin
+- The layer draws the **block model of the placed backpack**: a single model to evolve with the design.
+- The layer finds the player through the entity id of its render state (`AvatarRenderState#id`) and reads the synced appearance: no data added to the render state, so no mixin on Fabric (which has no extraction event) and no duplicated code.
+- Cape: `LivingEntityFeatureRenderEvents.ALLOW_CAPE_RENDER` (Fabric) and a render state modifier (NeoForge).
+- **Screenshots in CI**: `screenshots.yml` (started by hand) runs the Fabric client test under a virtual screen (Xvfb, Mesa software OpenGL through EGL: SDL3 doesn't find a GLX visual on Xvfb) and publishes the images on the `screenshots` branch, rewritten each time. Accepted exception to the "single `ci-check` branch" rule: it is a results branch, pushed by CI. Why: a cloud session can neither launch the game nor download CI artefacts, but can read a branch.
 
-## 2026-12-11 — Emplacements spécialisés : longue-vue et lanterne (SPEC.md §12 à §14)
-Demande de Lyphmeno, choix laissés à l'agent :
-- **Stockage** : composant de données à part, `lyph_backpack:attachments` (même type que le contenu vanilla, `ItemContainerContents`, une position par sorte d'emplacement), et non des cases de plus dans `minecraft:container`. Pourquoi : les améliorations ajouteront des rangées à la grille sans déplacer ces objets ; les entonnoirs et comparateurs ne les voient pas ; l'infobulle du contenu ne les mélange pas à la grille. Le sac posé les garde dans son entité de bloc et les recopie dans l'objet (composants implicites, table de butin).
-- **Écran** : un panneau à droite du fond de coffre, une case par sorte avec une icône fantôme. Le sac de couchage (étape 5) y prendra sa place.
-- **Touche du zoom : C, dans la catégorie « LyphBackpack »** (règle du handbook : une catégorie au nom du mod ; « catégorie de touches Lyph » lu comme la catégorie du mod Lyph). C est aussi la touche vanilla « Enregistrer la barre d'outils » (créatif) : gardée parce que Lyphmeno l'a demandée (habitude d'OptiFine) et que le conflit ne joue qu'en créatif, en maintenant C puis un chiffre ; signalé à Lyphmeno.
-- **Zoom** : de ×1,5 à ×20, repart du zoom de départ à chaque appui (prévisible) ; molette ×1,15 par cran ; transition fluide par approche exponentielle (environ 0,1 s) ; sensibilité divisée par le zoom puis multipliée par l'option. Le calcul vit dans `core` (Java pur, testé).
-- **Branchement** (vérifié dans le code de 26.3) : champ de vision par un **mixin sur les deux loaders** (`CameraMixin`), car l'événement de NeoForge `ViewportEvent.ComputeFov` est aussi déclenché pour le champ de vision de la main : l'utiliser aurait grossi la main pendant le zoom, ce que la longue-vue vanilla ne fait pas. Souris et molette : événements sur NeoForge (`CalculatePlayerTurnEvent`, `InputEvent.MouseScrollingEvent`), mixins sur Fabric qui n'a pas d'API (`MouseHandlerMixin`, MixinExtras). Sur NeoForge, la baisse de sensibilité passe par l'inverse de la formule vanilla (racine cubique, `ZoomMath#vanillaSensitivityFor`) ; sur Fabric, le mouvement final est multiplié.
-- **Longue-vue vanilla utilisée** : notre zoom est suspendu, jamais cumulé.
-- **Lumière de la lanterne**, trois options étudiées :
-  1. *Visuel seulement* : sûr et gratuit, mais une lanterne qui n'éclaire pas déçoit, surtout posée.
-  2. *Vraie lumière faite par nous* : des blocs de lumière invisibles qui suivent le joueur. Écartée : des changements de blocs côté serveur à chaque pas, des reconstructions de chunks (saccades, encore plus avec Sodium), des conflits avec l'eau, les plantes et les blocs des autres mods, et des blocs oubliés en cas de crash.
-  3. *Effet réduit* (vision nocturne, aura) : écartée, c'est un gain de jeu que la lanterne n'a pas en vanilla.
-  **Choix** : sac **posé**, vraie lumière de bloc (propriété d'état `lantern_light`, moteur de lumière du jeu, gratuit et compatible Sodium) ; sac **porté**, visuel, plus vraie lumière **déléguée aux mods de lumière dynamique** quand ils sont là : compat LambDynamicLights (Fabric et NeoForge, client), qui calcule déjà cette lumière pour les objets tenus en main et est fait pour tenir avec Sodium. Sans eux, comportement vanilla : un objet porté n'éclaire pas.
-- **LyphCore embarqué** (0.1.0, handbook, ENGINEERING.md) pour les options du zoom, toutes en `Scope.CLIENT`.
+## 2026-12-11 — Specialized slots: spyglass and lantern (SPEC.md §12 to §14)
+Lyphmeno's request, choices left to the agent:
+- **Storage**: a separate data component, `lyph_backpack:attachments` (same type as the vanilla contents, `ItemContainerContents`, one position per kind of slot), and not extra slots in `minecraft:container`. Why: upgrades will add rows to the grid without moving these items; hoppers and comparators don't see them; the contents tooltip doesn't mix them with the grid. The placed backpack keeps them in its block entity and copies them back into the item (implicit components, loot table).
+- **Screen**: a panel to the right of the chest background, one slot per kind with a ghost icon. The sleeping bag (step 5) will take its place there.
+- **Zoom key: C, in the "LyphBackpack" category** (handbook rule: a category named after the mod; "Lyph key category" read as the Lyph mod's category). C is also the vanilla "Save Toolbar Activator" key (creative): kept because Lyphmeno asked for it (OptiFine habit) and the conflict only matters in creative, holding C then a number; reported to Lyphmeno, who agreed (2026-12-11).
+- **Zoom**: from ×1.5 to ×20, starts again from the starting zoom on each press (predictable); wheel ×1.15 per notch; smooth transition by exponential approach (about 0.1 s); sensitivity divided by the zoom then multiplied by the option. The maths lives in `core` (pure Java, tested).
+- **Wiring** (checked in the 26.3 code): field of view through a **mixin on both loaders** (`CameraMixin`), because NeoForge's `ViewportEvent.ComputeFov` event also fires for the hand's field of view: using it would have enlarged the hand during the zoom, which the vanilla spyglass doesn't do. Mouse and wheel: events on NeoForge (`CalculatePlayerTurnEvent`, `InputEvent.MouseScrollingEvent`), mixins on Fabric, which has no API (`MouseHandlerMixin`, MixinExtras). On NeoForge, the sensitivity drop goes through the inverse of the vanilla formula (cube root, `ZoomMath#vanillaSensitivityFor`); on Fabric, the final movement is multiplied.
+- **Vanilla spyglass in use**: our zoom is suspended, never stacked.
+- **Lantern light**, three options studied:
+  1. *Visual only*: safe and free, but a lantern that gives no light disappoints, especially when placed.
+  2. *Real light made by us*: invisible light blocks following the player. Rejected: server-side block changes at every step, chunk rebuilds (stutter, even more with Sodium), conflicts with water, plants and other mods' blocks, and leftover blocks after a crash.
+  3. *Reduced effect* (night vision, aura): rejected, it is a gameplay gain the lantern doesn't have in vanilla.
+  **Choice**: **placed** backpack, real block light (block state property `lantern_light`, the game's light engine, free and Sodium-compatible); **worn** backpack, visual, plus real light **delegated to dynamic lights mods** when they are there: LambDynamicLights compat (Fabric and NeoForge, client), which already computes this light for items held in hand and is made to work with Sodium. Without them, vanilla behaviour: a worn item gives no light.
+- **LyphCore embedded** (0.1.0, handbook, ENGINEERING.md) for the zoom options, all `Scope.CLIENT`.
+- **Zoom sounds (added on 2026-12-11, Lyphmeno's request)**: those of the vanilla spyglass (`SPYGLASS_USE`, `SPYGLASS_STOP_USING`), heard by everyone as in vanilla. The client plays them immediately for itself and sends `ZoomPayload`; the server (`ZoomSounds`) plays them to the other players, excluding the zooming player. It only accepts a start with a spyglass in the worn backpack, and a single start before each end, so a client cannot make others hear more than the vanilla spyglass.
 
-- **Sons du zoom (ajout du 2026-12-11, demande de Lyphmeno)** : ceux de la longue-vue vanilla (`SPYGLASS_USE`, `SPYGLASS_STOP_USING`), entendus par tous comme en vanilla. Le client les joue tout de suite pour lui-même et envoie `ZoomPayload` ; le serveur (`ZoomSounds`) les joue aux autres joueurs, en excluant le joueur qui zoome. Il n'accepte un début qu'avec une longue-vue dans le sac porté, et un seul début avant chaque fin, pour qu'un client ne fasse pas entendre plus que la longue-vue vanilla.
-
-## Ouvert
-- Licence du mod (provisoirement « All Rights Reserved »).
-- Geste pour dormir depuis le sac (SPEC.md §5, proposé : touche N).
+## Open
+- The mod's licence (provisionally "All Rights Reserved").
+- Gesture to sleep from the backpack (SPEC.md §5, proposed: N key).
