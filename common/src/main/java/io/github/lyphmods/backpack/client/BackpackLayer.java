@@ -11,11 +11,14 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Draws the worn backpack on the player's back (SPEC.md §3), using the placed backpack's block
  * model so both always look alike. Follows the body (crouching, swimming), sits a little further
- * out over a chestplate, and is not drawn on invisible players.
+ * out over a chestplate, and is not drawn on invisible players. A lantern in its specialized slot
+ * hangs on the side (SPEC.md §14).
  */
 public class BackpackLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
 	private static final BlockDisplayContext DISPLAY_CONTEXT = BlockDisplayContext.create();
@@ -37,7 +40,8 @@ public class BackpackLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
 
 	@Override
 	public void submit(PoseStack poseStack, SubmitNodeCollector collector, int lightCoords, AvatarRenderState state, float yRot, float xRot) {
-		if (state.isInvisible || WornBackpackRendering.appearance(state).isEmpty()) {
+		ItemStack appearance = WornBackpackRendering.appearance(state);
+		if (state.isInvisible || appearance.isEmpty()) {
 			return;
 		}
 		BlockModelRenderState model = new BlockModelRenderState();
@@ -50,6 +54,12 @@ public class BackpackLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
 		poseStack.translate(-0.5F, TOP_GAP + HEIGHT, BACK_Z + STRAP_SIDE_Z + outward);
 		poseStack.scale(1.0F, -1.0F, -1.0F);
 		model.submit(poseStack, collector, lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
+		BlockState lantern = LanternModels.lanternOf(appearance);
+		if (lantern != null) {
+			BlockModelRenderState lanternModel = new BlockModelRenderState();
+			LanternModels.resolve(blockModelResolver, lanternModel, lantern);
+			LanternModels.submit(lanternModel, poseStack, collector, lightCoords, state.outlineColor);
+		}
 		poseStack.popPose();
 	}
 }

@@ -1,6 +1,8 @@
 package io.github.lyphmods.backpack.neoforge;
 
 import io.github.lyphmods.backpack.LyphBackpack;
+import io.github.lyphmods.backpack.block.BackpackBlocks;
+import io.github.lyphmods.backpack.client.BackpackBlockEntityRenderer;
 import io.github.lyphmods.backpack.client.BackpackKeys;
 import io.github.lyphmods.backpack.client.BackpackLayer;
 import io.github.lyphmods.backpack.client.WornBackpackRendering;
@@ -35,6 +37,8 @@ public final class LyphBackpackNeoForgeClient {
 		modBus.addListener(LyphBackpackNeoForgeClient::registerScreens);
 		modBus.addListener(LyphBackpackNeoForgeClient::registerKeys);
 		modBus.addListener(LyphBackpackNeoForgeClient::addLayers);
+		modBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
+				event.registerBlockEntityRenderer(BackpackBlocks.blockEntityType(), BackpackBlockEntityRenderer::new));
 		modBus.addListener(LyphBackpackNeoForgeClient::hideCapes);
 		NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) ->
 				BackpackKeys.tick(Minecraft.getInstance(), payload -> ClientPacketDistributor.sendToServer(payload)));

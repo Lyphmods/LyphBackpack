@@ -1,6 +1,8 @@
 package io.github.lyphmods.backpack.fabric;
 
 import io.github.lyphmods.backpack.LyphBackpack;
+import io.github.lyphmods.backpack.block.BackpackBlocks;
+import io.github.lyphmods.backpack.client.BackpackBlockEntityRenderer;
 import io.github.lyphmods.backpack.client.BackpackKeys;
 import io.github.lyphmods.backpack.client.BackpackLayer;
 import io.github.lyphmods.backpack.client.WornBackpackRendering;
@@ -14,6 +16,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRenderEven
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 
 /** Fabric client entry point: screen, backpack key, backpack drawn on the back. */
@@ -21,6 +24,7 @@ public final class LyphBackpackFabricClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		MenuScreens.register(BackpackMenus.backpack(), BackpackScreen::new);
+		BlockEntityRenderers.register(BackpackBlocks.blockEntityType(), BackpackBlockEntityRenderer::new);
 		KeyMapping.Category category = KeyMapping.Category.register(LyphBackpack.id("backpack"));
 		BackpackKeys.create(category).forEach(KeyMappingHelper::registerKeyMapping);
 		ClientTickEvents.END_CLIENT_TICK.register(minecraft -> BackpackKeys.tick(minecraft, ClientPlayNetworking::send));

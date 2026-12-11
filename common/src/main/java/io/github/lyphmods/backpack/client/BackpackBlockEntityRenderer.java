@@ -1,0 +1,70 @@
+package io.github.lyphmods.backpack.client;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import io.github.lyphmods.backpack.attachment.BackpackAttachment;
+import io.github.lyphmods.backpack.block.BackpackBlock;
+import io.github.lyphmods.backpack.block.BackpackBlockEntity;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.block.BlockModelRenderState;
+import net.minecraft.client.renderer.block.BlockModelResolver;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * Draws the lantern hanging on a placed backpack (SPEC.md §14). The backpack itself is a plain
+ * block model; only the lantern, which depends on the stored item, needs a renderer.
+ */
+public class BackpackBlockEntityRenderer implements BlockEntityRenderer<BackpackBlockEntity, BackpackBlockEntityRenderer.State> {
+	private final BlockModelResolver blockModelResolver;
+
+	public BackpackBlockEntityRenderer(BlockEntityRendererProvider.Context context) {
+		this.blockModelResolver = context.blockModelResolver();
+	}
+
+	@Override
+	public State createRenderState() {
+		return new State();
+	}
+
+	@Override
+	public void extractRenderState(BackpackBlockEntity backpack, State state, float partialTick, Vec3 cameraPosition,
+			ModelFeatureRenderer.@Nullable CrumblingOverlay crumbling) {
+		BlockEntityRenderer.super.extractRenderState(backpack, state, partialTick, cameraPosition, crumbling);
+		BlockState lantern = LanternModels.stateFor(backpack.attachments().getItem(BackpackAttachment.LANTERN.index()));
+		state.hasLantern = lantern != null;
+		if (lantern != null) {
+			LanternModels.resolve(blockModelResolver, state.lantern, lantern);
+		}
+		BlockState block = backpack.getBlockState();
+		state.facing = block.hasProperty(BackpackBlock.FACING) ? block.getValue(BackpackBlock.FACING) : Direction.NORTH;
+	}
+
+	@Override
+	public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+		if (!state.hasLantern) {
+			return;
+		}
+		poseStack.pushPose();
+		// Same turn as the blockstate's "y" rotation: clockwise seen from above, north = 0.
+		poseStack.translate(0.5F, 0.0F, 0.5F);
+		poseStack.rotateDegrees(Axis.YP, -state.facing.toYRot() + 180.0F);
+		poseStack.translate(-0.5F, 0.0F, -0.5F);
+		LanternModels.submit(state.lantern, poseStack, collector, state.lightCoords, 0);
+		poseStack.popPose();
+	}
+
+	/** What the renderer needs from a placed backpack: its lantern, if any, and which way it faces. */
+	public static class State extends BlockEntityRenderState {
+		final BlockModelRenderState lantern = new BlockModelRenderState();
+		boolean hasLantern;
+		Direction facing = Direction.NORTH;
+	}
+}

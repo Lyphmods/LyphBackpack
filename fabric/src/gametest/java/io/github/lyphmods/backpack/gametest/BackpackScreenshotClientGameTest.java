@@ -1,13 +1,23 @@
 package io.github.lyphmods.backpack.gametest;
 
+import io.github.lyphmods.backpack.attachment.BackpackAttachment;
+import io.github.lyphmods.backpack.attachment.BackpackAttachments;
+import io.github.lyphmods.backpack.block.BackpackBlockEntity;
+import io.github.lyphmods.backpack.client.BackpackKeys;
 import io.github.lyphmods.backpack.item.BackpackItems;
+import java.util.List;
 import io.github.lyphmods.backpack.worn.WornBackpacks;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.minecraft.client.CameraType;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.ItemContainerContents;
 
 /**
  * Screenshots of the backpack worn and placed, to check the provisional rendering from a cloud
@@ -25,9 +35,16 @@ public class BackpackScreenshotClientGameTest implements FabricClientGameTest {
 			server.runCommand("tp @a 0.5 -60 0.5 0 0");
 			context.waitTicks(40);
 			server.runOnServer(minecraftServer -> WornBackpacks.set(minecraftServer.getPlayerList().getPlayers().getFirst(),
-					new ItemStack(BackpackItems.backpack())));
+					backpackWith(Items.SPYGLASS, Items.LANTERN)));
 			server.runCommand("setblock 2 -60 3 lyph_backpack:backpack[facing=north]");
 			server.runCommand("setblock -2 -60 3 lyph_backpack:backpack[facing=east]");
+			server.runOnServer(minecraftServer -> {
+				ServerLevel level = minecraftServer.overworld();
+				((BackpackBlockEntity) level.getBlockEntity(new BlockPos(2, -60, 3))).attachments()
+						.setItem(BackpackAttachment.LANTERN.index(), new ItemStack(Items.LANTERN));
+				((BackpackBlockEntity) level.getBlockEntity(new BlockPos(-2, -60, 3))).attachments()
+						.setItem(BackpackAttachment.LANTERN.index(), new ItemStack(Items.SOUL_LANTERN));
+			});
 
 			screenshot(context, CameraType.THIRD_PERSON_BACK, "worn_from_behind");
 			screenshot(context, CameraType.THIRD_PERSON_FRONT, "worn_from_the_front");
@@ -42,7 +59,25 @@ public class BackpackScreenshotClientGameTest implements FabricClientGameTest {
 			context.runOnClient(minecraft -> minecraft.options.keyShift.setDown(false));
 			server.runCommand("tp @a 0.5 -59 6.5 180 30");
 			screenshot(context, CameraType.FIRST_PERSON, "placed_facing_north_and_east");
+
+			server.runCommand("tp @a 0.5 -60 0.5 0 0");
+			server.runCommand("setblock 0 -60 24 minecraft:oak_log");
+			screenshot(context, CameraType.FIRST_PERSON, "zoom_off");
+			context.runOnClient(minecraft -> BackpackKeys.zoom().setDown(true));
+			screenshot(context, CameraType.FIRST_PERSON, "zoom_on");
+			context.runOnClient(minecraft -> BackpackKeys.zoom().setDown(false));
+			screenshot(context, CameraType.FIRST_PERSON, "zoom_released");
+
+			server.runCommand("time set midnight");
+			server.runCommand("tp @a 0.5 -60 0.5 0 0");
+			screenshot(context, CameraType.THIRD_PERSON_BACK, "lantern_at_night");
 		}
+	}
+
+	private static ItemStack backpackWith(Item spyglass, Item lantern) {
+		ItemStack backpack = new ItemStack(BackpackItems.backpack());
+		backpack.set(BackpackAttachments.component(), ItemContainerContents.fromItems(List.of(new ItemStack(spyglass), new ItemStack(lantern))));
+		return backpack;
 	}
 
 	private static void screenshot(ClientGameTestContext context, CameraType camera, String name) {
