@@ -14,7 +14,9 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
 import net.minecraft.client.CameraType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
+import net.minecraft.util.Unit;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemContainerContents;
@@ -71,6 +73,19 @@ public class BackpackScreenshotClientGameTest implements FabricClientGameTest {
 			server.runCommand("time set midnight");
 			server.runCommand("tp @a 0.5 -60 0.5 0 0");
 			screenshot(context, CameraType.THIRD_PERSON_BACK, "lantern_at_night");
+			server.runOnServer(minecraftServer -> {
+				ServerPlayer player = minecraftServer.getPlayerList().getPlayers().getFirst();
+				ItemStack switchedOff = backpackWith(Items.SPYGLASS, Items.LANTERN);
+				switchedOff.set(BackpackAttachments.lanternUnlitComponent(), Unit.INSTANCE);
+				WornBackpacks.set(player, switchedOff);
+			});
+			screenshot(context, CameraType.THIRD_PERSON_BACK, "lantern_off_at_night");
+			server.runCommand("time set noon");
+			screenshot(context, CameraType.THIRD_PERSON_BACK, "lantern_off_by_day");
+			context.runOnClient(minecraft -> minecraft.options.keyUp.setDown(true));
+			context.waitTicks(4);
+			context.takeScreenshot("lantern_swinging_while_walking");
+			context.runOnClient(minecraft -> minecraft.options.keyUp.setDown(false));
 		}
 	}
 
