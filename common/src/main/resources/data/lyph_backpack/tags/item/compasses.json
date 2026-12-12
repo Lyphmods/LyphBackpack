@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:compass",
+    "minecraft:recovery_compass",
+    {
+      "id": "#c:compasses",
+      "required": false
+    }
+  ]
+}

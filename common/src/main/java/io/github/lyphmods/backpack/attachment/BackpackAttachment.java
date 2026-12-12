@@ -9,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 /**
- * The specialized slots of a backpack (SPEC.md §12): each takes one item of one kind, decided by
+ * The specialized slots of a backpack (SPEC.md §12 to §15): each takes one item of one kind, decided by
  * an item tag so modpacks can add other mods' items. The ordinal is the item's position in the
  * {@code lyph_backpack:attachments} component: append new kinds, never reorder. Some kinds can be
  * switched off without taking the item out (SPEC.md §14): the backpack then carries a marker
@@ -17,7 +17,8 @@ import org.jspecify.annotations.Nullable;
  */
 public enum BackpackAttachment {
 	SPYGLASS("spyglasses", "spyglass", null),
-	LANTERN("lanterns", "lantern", "lantern_unlit");
+	LANTERN("lanterns", "lantern", "lantern_unlit"),
+	COMPASS("compasses", "compass", "compass_off");
 
 	private final TagKey<Item> accepted;
 	private final Identifier emptyIcon;

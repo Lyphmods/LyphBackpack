@@ -21,8 +21,8 @@ import net.minecraft.world.item.ItemStack;
  * The backpack screen's logic: a chest-sized grid of {@link BackpackSlot}s, the specialized slots
  * in a side panel (SPEC.md §12), then the player's inventory. Whatever holds the backpack (block
  * entity, worn backpack) supplies both containers; the grid's {@code stillValid} decides when the
- * screen closes. Right-clicking a switchable slot (lantern, SPEC.md §14) with an empty cursor
- * switches it off or on.
+ * screen closes. Right-clicking a switchable slot (lantern, SPEC.md §14; compass, §15) with an
+ * empty cursor switches it off or on.
  */
 public class BackpackMenu extends AbstractContainerMenu {
 	public static final int SLOT_SIZE = 18;
@@ -34,6 +34,8 @@ public class BackpackMenu extends AbstractContainerMenu {
 	private static final int FIRST_ATTACHMENT = BackpackStorage.SIZE;
 	private static final int FIRST_PLAYER_SLOT = FIRST_ATTACHMENT + BackpackAttachment.count();
 	private static final int RIGHT_BUTTON = 1;
+	/** The compass's lock sound, a little lower when its corner display is switched off (SPEC.md §15). */
+	private static final float COMPASS_OFF_PITCH = 0.8F;
 
 	private final Container grid;
 	private final AttachmentContainer attachments;
@@ -104,12 +106,14 @@ public class BackpackMenu extends AbstractContainerMenu {
 	private void toggle(BackpackAttachment kind, Player player) {
 		boolean on = !attachments.isOn(kind);
 		attachments.setOn(kind, on);
-		player.level().playSound(player, player.getX(), player.getY(), player.getZ(),
-				switchSound(kind, on), SoundSource.PLAYERS, 1.0F, 1.0F);
+		playSwitchSound(kind, on, player);
 	}
 
-	private static SoundEvent switchSound(BackpackAttachment kind, boolean on) {
-		return on ? SoundEvents.FLINTANDSTEEL_USE : SoundEvents.CANDLE_EXTINGUISH;
+	private static void playSwitchSound(BackpackAttachment kind, boolean on, Player player) {
+		SoundEvent sound = kind == BackpackAttachment.COMPASS ? SoundEvents.LODESTONE_COMPASS_LOCK
+				: on ? SoundEvents.FLINTANDSTEEL_USE : SoundEvents.CANDLE_EXTINGUISH;
+		float pitch = kind == BackpackAttachment.COMPASS && !on ? COMPASS_OFF_PITCH : 1.0F;
+		player.level().playSound(player, player.getX(), player.getY(), player.getZ(), sound, SoundSource.PLAYERS, 1.0F, pitch);
 	}
 
 	@Override

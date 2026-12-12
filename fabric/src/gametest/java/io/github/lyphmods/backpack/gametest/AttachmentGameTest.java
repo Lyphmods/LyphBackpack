@@ -19,6 +19,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Unit;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
@@ -26,7 +27,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemContainerContents;
 
-/** The specialized slots (SPEC.md §12 to §14). */
+/** The specialized slots (SPEC.md §12 to §15). */
 public class AttachmentGameTest {
 	private static final BlockPos POS = new BlockPos(1, 2, 1);
 
@@ -43,6 +44,10 @@ public class AttachmentGameTest {
 		helper.assertTrue(lantern.mayPlace(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace("waxed_oxidized_copper_lantern")))), "the lantern slot takes copper lanterns");
 		helper.assertFalse(lantern.mayPlace(new ItemStack(Items.TORCH)), "the lantern slot refuses a torch");
 		helper.assertTrue(lantern.getMaxStackSize() == 1, "one lantern per slot");
+		Slot compass = attachmentSlot(player, BackpackAttachment.COMPASS);
+		helper.assertTrue(compass.mayPlace(new ItemStack(Items.COMPASS)), "the compass slot takes a compass");
+		helper.assertTrue(compass.mayPlace(new ItemStack(Items.RECOVERY_COMPASS)), "the compass slot takes a recovery compass");
+		helper.assertFalse(compass.mayPlace(new ItemStack(Items.CLOCK)), "the compass slot refuses a clock");
 		helper.succeed();
 	}
 
@@ -118,6 +123,44 @@ public class AttachmentGameTest {
 		backpack.attachments().setItem(BackpackAttachment.LANTERN.index(), ItemStack.EMPTY);
 		backpack.attachments().setItem(BackpackAttachment.LANTERN.index(), new ItemStack(Items.SOUL_LANTERN));
 		helper.assertBlockProperty(POS, BackpackBlock.LANTERN_LIGHT, 10);
+		helper.succeed();
+	}
+
+	@GameTest
+	public void rightClickingTheCompassSwitchesItsDisplayOffAndPuttingOneSwitchesItOn(GameTestHelper helper) {
+		ServerPlayer player = survivalPlayer(helper);
+		WornBackpacks.set(player, new ItemStack(BackpackItems.backpack()));
+		WornBackpackActions.onKey(player);
+		BackpackMenu menu = (BackpackMenu) player.containerMenu;
+		int compassSlot = BackpackStorage.SIZE + BackpackAttachment.COMPASS.index();
+		Slot compass = menu.getSlot(compassSlot);
+		compass.set(new ItemStack(Items.COMPASS));
+		compass.setChanged();
+		helper.assertTrue(BackpackAttachments.isOn(WornBackpacks.appearance(player), BackpackAttachment.COMPASS), "a compass comes in switched on");
+
+		menu.clicked(compassSlot, 1, ContainerInput.PICKUP, player);
+		helper.assertTrue(compass.hasItem() && menu.getCarried().isEmpty(), "the compass stays in its slot");
+		helper.assertFalse(BackpackAttachments.isOn(WornBackpacks.appearance(player), BackpackAttachment.COMPASS), "the wearer's client sees it switched off");
+		helper.assertTrue(BackpackAttachments.isOn(WornBackpacks.get(player), BackpackAttachment.LANTERN), "the lantern's state is its own");
+
+		compass.set(ItemStack.EMPTY);
+		compass.set(new ItemStack(Items.RECOVERY_COMPASS));
+		compass.setChanged();
+		helper.assertTrue(BackpackAttachments.isOn(WornBackpacks.get(player), BackpackAttachment.COMPASS), "putting a compass in switches it on");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void aSwitchedOffCompassStaysOffOnThePlacedBackpack(GameTestHelper helper) {
+		ItemStack item = new ItemStack(BackpackItems.backpack());
+		item.set(BackpackAttachments.component(), ItemContainerContents.fromItems(List.of(ItemStack.EMPTY, ItemStack.EMPTY, new ItemStack(Items.COMPASS))));
+		item.set(BackpackAttachments.switchedOffComponent(BackpackAttachment.COMPASS), Unit.INSTANCE);
+		helper.setBlock(POS, BackpackBlocks.block());
+		BackpackBlockEntity backpack = helper.getBlockEntity(POS, BackpackBlockEntity.class);
+		backpack.applyComponentsFromItemStack(item);
+		helper.assertFalse(backpack.attachments().isOn(BackpackAttachment.COMPASS), "placing keeps it switched off");
+		helper.assertTrue(backpack.attachments().isOn(BackpackAttachment.LANTERN), "and leaves the lantern alone");
+		helper.assertFalse(BackpackAttachments.isOn(backpack.toItemStack(), BackpackAttachment.COMPASS), "picking up keeps it switched off");
 		helper.succeed();
 	}
 

@@ -91,13 +91,13 @@ Filters, automatic pickup, built-in tools, fluid tanks, colours of the backpack 
 Lyphmeno's idea (2026-12-08), to be decided later: **a backpack + elytra fusion**.
 
 ## 12. Specialized slots (2026-12-11)
-Separate slots, to the right of the grid, each accepting only one kind of item and giving the backpack an effect. Same model for all of them: spyglass (§13), lantern (§14), and later the sleeping bag (§5).
-- **One slot per kind**, one item per slot. What a slot accepts is an **item tag** (`lyph_backpack:spyglasses`, `lyph_backpack:lanterns`), so modpacks can add other mods' items.
+Separate slots, to the right of the grid, each accepting only one kind of item and giving the backpack an effect. Same model for all of them: spyglass (§13), lantern (§14), compass (§15), and later the sleeping bag (§5).
+- **One slot per kind**, one item per slot. What a slot accepts is an **item tag** (`lyph_backpack:spyglasses`, `lyph_backpack:lanterns`, `lyph_backpack:compasses`), so modpacks can add other mods' items.
 - The stored item **follows the backpack everywhere**, like its contents: worn, placed, picked up, thrown, death, creative tab (middle click with data). It is kept in a separate data component, `lyph_backpack:attachments`, not in the 27 slots: upgrades (§10) can add rows without moving it.
 - **Hoppers** only see the grid, never the specialized slots (a hopper doesn't steal the lantern of a placed backpack).
 - A backpack **destroyed on the ground** (lava, cactus…) also drops its slot items.
 - **Other players** see the slot items (the lantern on the back): they are part of the synced appearance, unlike the grid contents.
-- Shift-click from the inventory: a spyglass or a lantern goes to its slot first if it is free, otherwise into the grid.
+- Shift-click from the inventory: a spyglass, a lantern or a compass goes to its slot first if it is free, otherwise into the grid.
 
 ## 13. Spyglass slot: the zoom (2026-12-11)
 Lyphmeno's decision (handbook, BRAND.md): the zoom exists only while a spyglass is stored in its slot of the **worn** backpack. It is not a LyphEssentials module.
