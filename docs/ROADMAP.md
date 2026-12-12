@@ -51,13 +51,18 @@ Each step ends with CI green on both loaders and an in-game check by Lyphmeno (I
 - [x] Swinging pendulum on the worn backpack (`core.LanternSwing`, JUnit tests), sway with each step
 - [x] Screenshots (Fabric): switched off by night and by day, walking
 
+## Done: the spyglass on the backpack (2026-12-12, SPEC.md §13)
+- [x] Spyglass strapped on the side of the worn and placed backpack; at the eye, arm raised, while zooming (third person and others); who zooms is synced (`zooming` attachment)
+- [x] NeoForge: render state modifier; Fabric: `AvatarRendererMixin`
+- [x] Screenshot (Fabric): `spyglass_at_the_eye`
+
 ## Next steps
 1. **Step 5 — LyphSleepingBag compat** (API version 1, SPEC.md §5): dedicated slot (`isSleepingBag`), rendering on the backpack (`color`, hidden if `isInSleepingBag`), key to sleep (`trySleep`), `rollUp` if the backpack leaves the back or the sleeping bag leaves its slot during sleep, conditional recipe, optional dependency declared on both loaders.
    - **The `api` jar** comes through the Lyph Maven repository (`Lyphmods/maven`, handbook, 2026-12-10), like LyphCore, as soon as LyphSleepingBag publishes it there.
    - To check: a recipe with both loaders' conditions (`fabric:load_conditions` and `neoforge:conditions`) in the same JSON in `common/`.
 2. **Step 6 — Slot mods** (`compat/`): Trinkets Updated (both loaders) and Curios (NeoForge); Accessories when it moves to 26.x.
 3. **Step 7 — Upgrades** (SPEC.md §10, decisions of 2026-12-11 and 2026-12-12):
-   - **Compass slot** (decided 2026-12-12, SPEC.md §15): a specialized slot; a small animated compass in a corner of the screen, switched on and off like the lantern. **In progress.**
+   - [x] **Compass slot** (2026-12-12, SPEC.md §15): tag `lyph_backpack:compasses`, third specialized slot, corner display (option: corner), switched off by right-click (`compass_off`), drawn on the front pocket; switchable slots generalized; GameTests (2), screenshots (Fabric). To check in game.
    - **Crafting grid** (decided 2026-12-12): a 3×3 grid in the backpack screen, given by an upgrade item to craft (not always there, not in a slot).
    - **Extra rows** (27 → 36 → 45 → 54, decided in principle): cost still open; the phantom membrane appeals but is tedious to get, and could serve another upgrade.
    - **How upgrades are applied**: still open (lead: smithing table, like diamond → netherite). A proposal comes before any code.

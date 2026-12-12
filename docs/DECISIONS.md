@@ -106,6 +106,13 @@ Lyphmeno's decisions:
 - **Extra rows**: the cost is still open. The phantom membrane appeals (almost useless in vanilla) but is tedious to get; it could serve another upgrade instead.
 - **How upgrades are applied**: still open. Lead: the smithing table, like diamond → netherite.
 
+## 2026-12-12 — Compass slot (SPEC.md §15)
+Lyphmeno's request (compass slot, corner display, on and off like the lantern); choices left to the agent:
+- **Corner display**: the compass item drawn by the game's GUI item rendering (`GuiGraphicsExtractor#item` with the wearer as holder), as in the hotbar: needle, target, wobble and other mods' compasses come for free. A HUD element on each loader (Fabric `HudElementRegistry`, NeoForge `RegisterGuiLayersEvent`), no mixin. 16 px, 4 px from the edges, **top left by default** (the corner with nothing in vanilla outside F3), hidden with F1, in spectator mode and with F3.
+- **Switching off, generalized**: the lantern's on/off state became a property of the slot kind (`BackpackAttachment#switchable`), with one marker component per kind (`lantern_unlit`, `compass_off`) and the same key in the placed backpack's data. The lantern keeps its component and data names: existing backpacks load unchanged. The screen syncs the switched-off kinds as a bit mask.
+- **Switch sound**: vanilla's `LODESTONE_COMPASS_LOCK`, pitch 0.8 when switched off. A proposal, to be confirmed by ear (handbook, STYLE.md).
+- **On the backpack**: the compass is drawn flat on the front pocket, the only free face (spyglass and lantern on the sides). Its needle is computed like an item frame's, from where the backpack is and the way the pocket faces (`ItemOwner` of our own). For the local player, the wearer is not passed as the holder: the game would apply to it the wobble it keeps for the compass in hand, shared with this one (consequence: on your own back, a recovery compass spins; others' backs and the corner display are right).
+
 ## Open
 - The mod's licence (provisionally "All Rights Reserved").
 - Gesture to sleep from the backpack (SPEC.md §5, proposed: N key).

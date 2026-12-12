@@ -43,6 +43,7 @@ Already seen in CI on Fabric (screenshots on the `screenshots` branch): the back
 - Known limit: the backpack doesn't show in first-person view (like armour).
 
 ## Specialized slots: spyglass and lantern (2026-12-11)
+**Validated on Fabric on 2026-12-12**: screen and panel; worn lantern light with LambDynamicLights (now in the development clients). Still to check: the rest of this section on Fabric, all of it on NeoForge.
 Already seen in CI on Fabric (screenshots `zoom_off`, `zoom_on`, `placed_facing_north_and_east`, `worn_from_behind`): lantern hanging on the worn and placed backpack, zoom active without enlarging the hand. To check **on both loaders**:
 - **Screen**: a panel to the right of the grid with two slots (spyglass at the top, lantern at the bottom), ghost icons when they are empty. They refuse everything else; shift-click from the inventory puts a spyglass or a lantern into its slot. A click in the panel doesn't drop the held item.
 - **Zoom** (worn backpack, spyglass in its slot): holding C zooms, releasing comes back; the wheel adjusts the zoom while held without changing the hotbar item; the mouse is slower while zooming; spyglass sounds at the start and the end, **also heard by a second player nearby** (server with two clients), once each. Without a spyglass, or with the backpack taken off or placed, nothing happens. **Especially on NeoForge**: sensitivity (goes through the inverse of the vanilla formula) and the wheel.
@@ -52,6 +53,16 @@ Already seen in CI on Fabric (screenshots `zoom_off`, `zoom_on`, `placed_facing_
 - **Lantern**: hangs on the side of the worn backpack (visible to other players) and the placed backpack, with its own look (lantern, soul, copper). Placed backpack: it gives light like the lantern (15, or 10 for the soul lantern); removing the lantern turns it off.
 - **With LambDynamicLights** (Fabric and NeoForge): at night, a player wearing a backpack with a lantern lights up their surroundings. Without this mod, the worn lantern gives no light (intended).
 - **Death**: the backpack drops with its spyglass and lantern; a backpack burnt in lava drops them.
+
+## Compass slot (2026-12-12)
+Already seen in CI-like screenshots on Fabric (`compass_in_the_corner`, `compass_and_spyglass_on_the_back`, `compass_and_spyglass_on_placed_backpacks`). To check **on both loaders**:
+- **Screen**: a third slot under the lantern, with a round ghost icon. It takes a compass, a lodestone compass, a recovery compass; it refuses a clock. Shift-click puts a compass into it.
+- **Corner display**: worn backpack with a compass: a small compass at the top left; its needle turns as you turn, like the compass in the hotbar. Lodestone compass: points to its lodestone. Recovery compass: points to your last death point. In the Nether or the End: the needle spins.
+- **Hidden**: with F1, with F3, in spectator mode; backpack taken off or placed: it disappears at once; put back on: it comes back.
+- **Corner option**: Escape › Lyph button › LyphBackpack › Compass corner: each of the four corners, nothing hidden under it (chat, effects, hotbar).
+- **On and off**: right-click the compass in the screen: it stays in its slot, gets dimmed, the display disappears; again: it comes back. Sound (lodestone compass lock, lower when off) heard by a second player nearby, once each: **does it suit you?** A left click still takes the compass out; putting one back: it comes in switched on. Switched off, it stays off after taking the backpack off and on, placing and picking it up, reloading the world.
+- **On the backpack**: the compass is on the front pocket, worn (F5, from behind) and placed; on a placed backpack, its needle points to the spawn like an item frame's compass. Another player sees it on your back.
+- **Death**: the backpack drops with its compass.
 
 ## The spyglass on the backpack (2026-12-12)
 Not seen in game yet. To check **on both loaders**:
