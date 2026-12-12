@@ -4,7 +4,11 @@ import io.github.lyphmods.backpack.attachment.BackpackAttachment;
 import io.github.lyphmods.backpack.attachment.BackpackAttachments;
 import io.github.lyphmods.backpack.block.BackpackBlockEntity;
 import io.github.lyphmods.backpack.client.BackpackKeys;
+import io.github.lyphmods.backpack.inventory.BackpackStorage;
 import io.github.lyphmods.backpack.item.BackpackItems;
+import io.github.lyphmods.backpack.upgrade.BackpackUpgrade;
+import io.github.lyphmods.backpack.upgrade.BackpackUpgrades;
+import io.github.lyphmods.backpack.worn.WornBackpackActions;
 import java.util.Arrays;
 import io.github.lyphmods.backpack.worn.WornBackpacks;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -104,6 +108,18 @@ public class BackpackScreenshotClientGameTest implements FabricClientGameTest {
 			context.runOnClient(minecraft -> BackpackKeys.zoom().setDown(false));
 			server.runCommand("tp @a 0.5 -59 6.5 180 30");
 			screenshot(context, CameraType.FIRST_PERSON, "compass_and_spyglass_on_placed_backpacks");
+
+			server.runOnServer(minecraftServer -> {
+				ServerPlayer player = minecraftServer.getPlayerList().getPlayers().getFirst();
+				ItemStack upgraded = backpackWith(Items.SPYGLASS, Items.LANTERN, Items.COMPASS);
+				BackpackUpgrades.add(upgraded, BackpackUpgrade.CRAFTING_GRID);
+				WornBackpacks.set(player, upgraded);
+				WornBackpackActions.onKey(player);
+				player.containerMenu.getSlot(BackpackStorage.SIZE + BackpackAttachment.count() + 36).set(new ItemStack(Items.OAK_LOG, 3));
+			});
+			context.waitTicks(20);
+			context.takeScreenshot("crafting_grid_in_the_backpack_screen");
+			context.runOnClient(minecraft -> minecraft.player.closeContainer());
 		}
 	}
 

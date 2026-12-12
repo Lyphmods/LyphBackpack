@@ -5,6 +5,7 @@ import io.github.lyphmods.backpack.platform.Registrar;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.function.Consumer;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -35,8 +36,9 @@ public final class BackpackUpgrades {
 		}
 	}
 
-	public static boolean has(ItemStack backpack, BackpackUpgrade upgrade) {
-		return backpack.has(MARKERS.get(upgrade));
+	/** On a backpack item, or on a placed backpack's components (the block entity keeps the marker as is). */
+	public static boolean has(DataComponentGetter backpack, BackpackUpgrade upgrade) {
+		return backpack.get(MARKERS.get(upgrade)) != null;
 	}
 
 	public static void add(ItemStack backpack, BackpackUpgrade upgrade) {

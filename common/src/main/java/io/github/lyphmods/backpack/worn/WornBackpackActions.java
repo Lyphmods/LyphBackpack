@@ -4,6 +4,8 @@ import io.github.lyphmods.backpack.attachment.AttachmentContainer;
 import io.github.lyphmods.backpack.attachment.BackpackAttachments;
 import io.github.lyphmods.backpack.inventory.BackpackMenu;
 import io.github.lyphmods.backpack.inventory.BackpackMenus;
+import io.github.lyphmods.backpack.upgrade.BackpackUpgrade;
+import io.github.lyphmods.backpack.upgrade.BackpackUpgrades;
 import io.github.lyphmods.backpack.item.BackpackItem;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -58,7 +60,8 @@ public final class WornBackpackActions {
 				: Component.translatable("container.lyph_backpack.backpack");
 		player.openMenu(new SimpleMenuProvider((containerId, inventory, opener) ->
 				new BackpackMenu(BackpackMenus.backpack(), containerId, inventory,
-						new WornBackpackContainer(player, backpack), wornAttachments(player, backpack)), title));
+						new WornBackpackContainer(player, backpack), wornAttachments(player, backpack),
+						BackpackUpgrades.has(backpack, BackpackUpgrade.CRAFTING_GRID)), title));
 	}
 
 	/**

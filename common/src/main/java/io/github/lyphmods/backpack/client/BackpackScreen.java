@@ -14,7 +14,8 @@ import net.minecraft.world.entity.player.Inventory;
 /**
  * The backpack screen. Provisional look until the final design (ROADMAP.md, step 8): the vanilla
  * chest background, drawn the way {@code ContainerScreen} draws it, plus a small panel on its right
- * for the specialized slots (SPEC.md §12).
+ * for the specialized slots (SPEC.md §12) and, with the upgrade, the crafting grid's panel on its
+ * left (SPEC.md §16).
  */
 public class BackpackScreen extends AbstractContainerScreen<BackpackMenu> {
 	private static final Identifier BACKGROUND = Identifier.withDefaultNamespace("textures/gui/container/generic_54.png");
@@ -25,6 +26,10 @@ public class BackpackScreen extends AbstractContainerScreen<BackpackMenu> {
 	private static final int PANEL_TOP = BackpackMenu.GRID_TOP;
 	private static final int PANEL_WIDTH = 30;
 	private static final int PANEL_HEIGHT = 14 + BackpackAttachment.count() * BackpackMenu.SLOT_SIZE;
+	private static final Identifier CRAFTING_PANEL = LyphBackpack.id("textures/gui/container/crafting.png");
+	private static final int CRAFTING_PANEL_TOP = BackpackMenu.GRID_TOP;
+	private static final int CRAFTING_PANEL_WIDTH = 70;
+	private static final int CRAFTING_PANEL_HEIGHT = 98;
 	/** Translucent black over a switched-off slot item. */
 	private static final int OFF_SHADE = 0xA0000000;
 
@@ -40,6 +45,10 @@ public class BackpackScreen extends AbstractContainerScreen<BackpackMenu> {
 		int top = (this.height - this.imageHeight) / 2;
 		graphics.blit(RenderPipelines.GUI_TEXTURED, PANEL, left + PANEL_LEFT, top + PANEL_TOP, 0.0F, 0.0F,
 				PANEL_WIDTH, PANEL_HEIGHT, PANEL_WIDTH, PANEL_HEIGHT);
+		if (menu.hasCraftingGrid()) {
+			graphics.blit(RenderPipelines.GUI_TEXTURED, CRAFTING_PANEL, left + BackpackMenu.CRAFTING_PANEL_LEFT, top + CRAFTING_PANEL_TOP,
+					0.0F, 0.0F, CRAFTING_PANEL_WIDTH, CRAFTING_PANEL_HEIGHT, CRAFTING_PANEL_WIDTH, CRAFTING_PANEL_HEIGHT);
+		}
 		graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, left, top, 0.0F, 0.0F, this.imageWidth, GRID_HEIGHT, 256, 256);
 		graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, left, top + GRID_HEIGHT, 0.0F, 126.0F, this.imageWidth, 96, 256, 256);
 	}
@@ -57,11 +66,16 @@ public class BackpackScreen extends AbstractContainerScreen<BackpackMenu> {
 		}
 	}
 
-	/** The side panel is part of the screen: a click there must not drop the carried item. */
+	/** The side panels are part of the screen: a click there must not drop the carried item. */
 	@Override
 	protected boolean hasClickedOutside(double mouseX, double mouseY, int left, int top) {
-		boolean inPanel = mouseX >= left + PANEL_LEFT && mouseX < left + PANEL_LEFT + PANEL_WIDTH
-				&& mouseY >= top + PANEL_TOP && mouseY < top + PANEL_TOP + PANEL_HEIGHT;
+		boolean inPanel = inside(mouseX, mouseY, left + PANEL_LEFT, top + PANEL_TOP, PANEL_WIDTH, PANEL_HEIGHT)
+				|| menu.hasCraftingGrid() && inside(mouseX, mouseY, left + BackpackMenu.CRAFTING_PANEL_LEFT, top + CRAFTING_PANEL_TOP,
+						CRAFTING_PANEL_WIDTH, CRAFTING_PANEL_HEIGHT);
 		return !inPanel && super.hasClickedOutside(mouseX, mouseY, left, top);
+	}
+
+	private static boolean inside(double mouseX, double mouseY, int x, int y, int width, int height) {
+		return mouseX >= x && mouseX < x + width && mouseY >= y && mouseY < y + height;
 	}
 }

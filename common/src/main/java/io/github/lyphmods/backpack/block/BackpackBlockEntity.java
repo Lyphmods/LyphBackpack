@@ -5,6 +5,8 @@ import io.github.lyphmods.backpack.attachment.BackpackAttachment;
 import io.github.lyphmods.backpack.attachment.BackpackAttachments;
 import io.github.lyphmods.backpack.inventory.BackpackMenu;
 import io.github.lyphmods.backpack.inventory.BackpackMenus;
+import io.github.lyphmods.backpack.upgrade.BackpackUpgrade;
+import io.github.lyphmods.backpack.upgrade.BackpackUpgrades;
 import io.github.lyphmods.backpack.inventory.BackpackStorage;
 import java.util.EnumSet;
 import java.util.Set;
@@ -97,7 +99,8 @@ public class BackpackBlockEntity extends BaseContainerBlockEntity {
 
 	@Override
 	protected AbstractContainerMenu createMenu(int containerId, Inventory inventory) {
-		return new BackpackMenu(BackpackMenus.backpack(), containerId, inventory, this, attachments);
+		return new BackpackMenu(BackpackMenus.backpack(), containerId, inventory, this, attachments,
+				BackpackUpgrades.has(components(), BackpackUpgrade.CRAFTING_GRID));
 	}
 
 	@Override
