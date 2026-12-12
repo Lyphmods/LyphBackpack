@@ -5,7 +5,7 @@ import io.github.lyphmods.backpack.attachment.BackpackAttachments;
 import io.github.lyphmods.backpack.block.BackpackBlockEntity;
 import io.github.lyphmods.backpack.client.BackpackKeys;
 import io.github.lyphmods.backpack.item.BackpackItems;
-import java.util.List;
+import java.util.Arrays;
 import io.github.lyphmods.backpack.worn.WornBackpacks;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -87,12 +87,30 @@ public class BackpackScreenshotClientGameTest implements FabricClientGameTest {
 			context.waitTicks(4);
 			context.takeScreenshot("lantern_swinging_while_walking");
 			context.runOnClient(minecraft -> minecraft.options.keyUp.setDown(false));
+
+			server.runOnServer(minecraftServer -> {
+				WornBackpacks.set(minecraftServer.getPlayerList().getPlayers().getFirst(), backpackWith(Items.SPYGLASS, Items.LANTERN, Items.COMPASS));
+				ServerLevel level = minecraftServer.overworld();
+				((BackpackBlockEntity) level.getBlockEntity(new BlockPos(2, -60, 3))).attachments()
+						.setItem(BackpackAttachment.COMPASS.index(), new ItemStack(Items.COMPASS));
+				((BackpackBlockEntity) level.getBlockEntity(new BlockPos(-2, -60, 3))).attachments()
+						.setItem(BackpackAttachment.SPYGLASS.index(), new ItemStack(Items.SPYGLASS));
+			});
+			server.runCommand("tp @a 0.5 -60 0.5 0 0");
+			screenshot(context, CameraType.THIRD_PERSON_BACK, "compass_and_spyglass_on_the_back");
+			screenshot(context, CameraType.FIRST_PERSON, "compass_in_the_corner");
+			context.runOnClient(minecraft -> BackpackKeys.zoom().setDown(true));
+			screenshot(context, CameraType.THIRD_PERSON_FRONT, "spyglass_at_the_eye");
+			context.runOnClient(minecraft -> BackpackKeys.zoom().setDown(false));
+			server.runCommand("tp @a 0.5 -59 6.5 180 30");
+			screenshot(context, CameraType.FIRST_PERSON, "compass_and_spyglass_on_placed_backpacks");
 		}
 	}
 
-	private static ItemStack backpackWith(Item spyglass, Item lantern) {
+	/** A backpack with these items in its specialized slots, in slot order (spyglass, lantern, compass). */
+	private static ItemStack backpackWith(Item... attachments) {
 		ItemStack backpack = new ItemStack(BackpackItems.backpack());
-		backpack.set(BackpackAttachments.component(), ItemContainerContents.fromItems(List.of(new ItemStack(spyglass), new ItemStack(lantern))));
+		backpack.set(BackpackAttachments.component(), ItemContainerContents.fromItems(Arrays.stream(attachments).map(ItemStack::new).toList()));
 		return backpack;
 	}
 

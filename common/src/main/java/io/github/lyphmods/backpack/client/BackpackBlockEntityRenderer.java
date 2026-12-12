@@ -15,12 +15,13 @@ import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.Direction;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Draws the lantern hanging on a placed backpack and its strapped spyglass (SPEC.md §13 and §14).
+ * Draws the lantern hanging on a placed backpack, its strapped spyglass and its compass (SPEC.md §13 to §15).
  * The backpack itself is a plain block model; only what depends on the stored items needs a
  * renderer.
  */
@@ -49,11 +50,17 @@ public class BackpackBlockEntityRenderer implements BlockEntityRenderer<Backpack
 		SpyglassModels.resolve(state.spyglass, backpack.attachments().getItem(BackpackAttachment.SPYGLASS.index()), backpack.getLevel());
 		BlockState block = backpack.getBlockState();
 		state.facing = block.hasProperty(BackpackBlock.FACING) ? block.getValue(BackpackBlock.FACING) : Direction.NORTH;
+		ItemStack compass = backpack.attachments().getItem(BackpackAttachment.COMPASS.index());
+		if (backpack.getLevel() != null && !compass.isEmpty()) {
+			CompassModels.resolve(state.compass, compass, backpack.getLevel(), Vec3.atCenterOf(backpack.getBlockPos()), state.facing.toYRot(), null);
+		} else {
+			state.compass.clear();
+		}
 	}
 
 	@Override
 	public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
-		if (!state.hasLantern && state.spyglass.isEmpty()) {
+		if (!state.hasLantern && state.spyglass.isEmpty() && state.compass.isEmpty()) {
 			return;
 		}
 		poseStack.pushPose();
@@ -67,13 +74,17 @@ public class BackpackBlockEntityRenderer implements BlockEntityRenderer<Backpack
 		if (!state.spyglass.isEmpty()) {
 			SpyglassModels.submit(state.spyglass, poseStack, collector, state.lightCoords, 0);
 		}
+		if (!state.compass.isEmpty()) {
+			CompassModels.submit(state.compass, poseStack, collector, state.lightCoords, 0);
+		}
 		poseStack.popPose();
 	}
 
-	/** What the renderer needs from a placed backpack: its lantern and spyglass, if any, and which way it faces. */
+	/** What the renderer needs from a placed backpack: its lantern, spyglass and compass, if any, and which way it faces. */
 	public static class State extends BlockEntityRenderState {
 		final BlockModelRenderState lantern = new BlockModelRenderState();
 		final ItemStackRenderState spyglass = new ItemStackRenderState();
+		final ItemStackRenderState compass = new ItemStackRenderState();
 		boolean hasLantern;
 		boolean lanternLit = true;
 		Direction facing = Direction.NORTH;

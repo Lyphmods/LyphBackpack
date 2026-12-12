@@ -19,6 +19,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -26,7 +27,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * model so both always look alike. Follows the body (crouching, swimming), sits a little further
  * out over a chestplate, and is not drawn on invisible players. A lantern in its specialized slot
  * hangs on the side and swings as its wearer moves (SPEC.md §14); a spyglass is strapped on the other
- * side, except while its wearer zooms with it (SPEC.md §13, SpyglassAtEye).
+ * side, except while its wearer zooms with it (SPEC.md §13, SpyglassAtEye), and a compass sits on the
+ * front pocket (SPEC.md §15).
  */
 public class BackpackLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
 	private static final BlockDisplayContext DISPLAY_CONTEXT = BlockDisplayContext.create();
@@ -82,6 +84,13 @@ public class BackpackLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
 			ItemStackRenderState spyglassModel = new ItemStackRenderState();
 			SpyglassModels.resolve(spyglassModel, spyglass, wearer.level());
 			SpyglassModels.submit(spyglassModel, poseStack, collector, lightCoords, state.outlineColor);
+		}
+		ItemStack compass = BackpackAttachments.get(appearance, BackpackAttachment.COMPASS);
+		if (!compass.isEmpty()) {
+			ItemStackRenderState compassModel = new ItemStackRenderState();
+			// The pocket faces away from where its wearer's body faces.
+			CompassModels.resolve(compassModel, compass, wearer.level(), new Vec3(state.x, state.y, state.z), state.bodyRot + 180.0F, wearer);
+			CompassModels.submit(compassModel, poseStack, collector, lightCoords, state.outlineColor);
 		}
 		poseStack.popPose();
 	}
