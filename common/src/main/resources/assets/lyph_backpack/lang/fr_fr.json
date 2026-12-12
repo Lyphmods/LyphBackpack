@@ -16,5 +16,11 @@
   "lyph_backpack.config.compass.corner.top_left": "En haut à gauche",
   "lyph_backpack.config.compass.corner.top_right": "En haut à droite",
   "lyph_backpack.config.compass.corner.bottom_left": "En bas à gauche",
-  "lyph_backpack.config.compass.corner.bottom_right": "En bas à droite"
+  "lyph_backpack.config.compass.corner.bottom_right": "En bas à droite",
+  "item.lyph_backpack.backpack_upgrade_template": "Amélioration de sac à dos",
+  "item.lyph_backpack.backpack_upgrade_template.applies_to": "Sacs à dos",
+  "item.lyph_backpack.backpack_upgrade_template.ingredients": "Établi",
+  "item.lyph_backpack.backpack_upgrade_template.base_slot": "Ajoutez un sac à dos",
+  "item.lyph_backpack.backpack_upgrade_template.additions_slot": "Ajoutez le matériau de l'amélioration",
+  "upgrade.lyph_backpack.crafting_grid": "Établi"
 }

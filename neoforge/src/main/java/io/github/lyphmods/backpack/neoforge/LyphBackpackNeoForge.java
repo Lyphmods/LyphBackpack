@@ -7,6 +7,8 @@ import io.github.lyphmods.backpack.inventory.BackpackMenus;
 import io.github.lyphmods.backpack.item.BackpackItems;
 import io.github.lyphmods.backpack.network.BackpackKeyPayload;
 import io.github.lyphmods.backpack.network.ZoomPayload;
+import io.github.lyphmods.backpack.upgrade.BackpackUpgradeRecipe;
+import io.github.lyphmods.backpack.upgrade.BackpackUpgrades;
 import io.github.lyphmods.backpack.worn.WornZoom;
 import io.github.lyphmods.backpack.worn.WornBackpackActions;
 import io.github.lyphmods.backpack.worn.WornBackpacks;
@@ -40,6 +42,8 @@ public final class LyphBackpackNeoForge {
 
 	private static void register(RegisterEvent event) {
 		event.register(Registries.DATA_COMPONENT_TYPE, helper -> BackpackAttachments.register(helper::register));
+		event.register(Registries.DATA_COMPONENT_TYPE, helper -> BackpackUpgrades.register(helper::register));
+		event.register(Registries.RECIPE_SERIALIZER, helper -> BackpackUpgradeRecipe.register(helper::register));
 		event.register(Registries.BLOCK, helper -> BackpackBlocks.registerBlocks(helper::register));
 		event.register(Registries.BLOCK_ENTITY_TYPE, helper -> BackpackBlocks.registerBlockEntityTypes(helper::register));
 		event.register(Registries.ITEM, helper -> BackpackItems.register(helper::register));
@@ -50,6 +54,8 @@ public final class LyphBackpackNeoForge {
 	private static void addToCreativeTab(BuildCreativeModeTabContentsEvent event) {
 		if (event.getTabKey().equals(BackpackItems.CREATIVE_TAB)) {
 			event.insertAfter(new ItemStack(BackpackItems.creativeTabAnchor()), new ItemStack(BackpackItems.backpack()),
+					CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+			event.insertAfter(new ItemStack(BackpackItems.backpack()), new ItemStack(BackpackItems.upgradeTemplate()),
 					CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 		}
 	}

@@ -16,5 +16,11 @@
   "lyph_backpack.config.compass.corner.top_left": "Top left",
   "lyph_backpack.config.compass.corner.top_right": "Top right",
   "lyph_backpack.config.compass.corner.bottom_left": "Bottom left",
-  "lyph_backpack.config.compass.corner.bottom_right": "Bottom right"
+  "lyph_backpack.config.compass.corner.bottom_right": "Bottom right",
+  "item.lyph_backpack.backpack_upgrade_template": "Backpack Upgrade",
+  "item.lyph_backpack.backpack_upgrade_template.applies_to": "Backpacks",
+  "item.lyph_backpack.backpack_upgrade_template.ingredients": "Crafting Table",
+  "item.lyph_backpack.backpack_upgrade_template.base_slot": "Add a backpack",
+  "item.lyph_backpack.backpack_upgrade_template.additions_slot": "Add the upgrade's material",
+  "upgrade.lyph_backpack.crafting_grid": "Crafting Grid"
 }

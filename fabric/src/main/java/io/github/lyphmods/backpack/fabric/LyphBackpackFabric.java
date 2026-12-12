@@ -7,6 +7,8 @@ import io.github.lyphmods.backpack.inventory.BackpackMenus;
 import io.github.lyphmods.backpack.item.BackpackItems;
 import io.github.lyphmods.backpack.network.BackpackKeyPayload;
 import io.github.lyphmods.backpack.network.ZoomPayload;
+import io.github.lyphmods.backpack.upgrade.BackpackUpgradeRecipe;
+import io.github.lyphmods.backpack.upgrade.BackpackUpgrades;
 import io.github.lyphmods.backpack.worn.WornZoom;
 import io.github.lyphmods.backpack.worn.WornBackpackActions;
 import io.github.lyphmods.backpack.worn.WornBackpacks;
@@ -27,13 +29,15 @@ public final class LyphBackpackFabric implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		BackpackAttachments.register((key, type) -> Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, key, type));
+		BackpackUpgrades.register((key, type) -> Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, key, type));
+		BackpackUpgradeRecipe.register((key, serializer) -> Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, key, serializer));
 		BackpackBlocks.registerBlocks((key, block) -> Registry.register(BuiltInRegistries.BLOCK, key, block));
 		BackpackBlocks.registerBlockEntityTypes((key, type) -> Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, key, type));
 		BackpackItems.register((key, item) -> Registry.register(BuiltInRegistries.ITEM, key, item));
 		BackpackMenus.register((key, type) -> Registry.register(BuiltInRegistries.MENU, key, type),
 				factory -> new MenuType<>(factory::create, FeatureFlags.VANILLA_SET));
 		CreativeModeTabEvents.modifyOutputEvent(BackpackItems.CREATIVE_TAB)
-				.register(output -> output.insertAfter(BackpackItems.creativeTabAnchor(), BackpackItems.backpack()));
+				.register(output -> output.insertAfter(BackpackItems.creativeTabAnchor(), BackpackItems.backpack(), BackpackItems.upgradeTemplate()));
 
 		WornBackpacks.install(new FabricWornBackpackStorage());
 		PayloadTypeRegistry.serverboundPlay().register(BackpackKeyPayload.TYPE, BackpackKeyPayload.STREAM_CODEC);

@@ -1,0 +1,6 @@
+{
+  "type": "lyph_backpack:backpack_upgrade",
+  "template": "lyph_backpack:backpack_upgrade_template",
+  "addition": "minecraft:crafting_table",
+  "upgrade": "crafting_grid"
+}

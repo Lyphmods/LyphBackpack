@@ -11,7 +11,8 @@
 		"fabric-gametest": [
 			"io.github.lyphmods.backpack.gametest.PlacedBackpackGameTest",
 			"io.github.lyphmods.backpack.gametest.WornBackpackGameTest",
-			"io.github.lyphmods.backpack.gametest.AttachmentGameTest"
+			"io.github.lyphmods.backpack.gametest.AttachmentGameTest",
+			"io.github.lyphmods.backpack.gametest.UpgradeGameTest"
 		]
 	},
 	"depends": {

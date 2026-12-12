@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "lyph_backpack:item/backpack_upgrade_template"
+  }
+}
