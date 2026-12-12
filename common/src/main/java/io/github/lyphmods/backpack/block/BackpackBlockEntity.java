@@ -4,7 +4,6 @@ import io.github.lyphmods.backpack.attachment.AttachmentContainer;
 import io.github.lyphmods.backpack.attachment.BackpackAttachment;
 import io.github.lyphmods.backpack.attachment.BackpackAttachments;
 import io.github.lyphmods.backpack.inventory.BackpackMenu;
-import io.github.lyphmods.backpack.inventory.BackpackMenus;
 import io.github.lyphmods.backpack.upgrade.BackpackUpgrade;
 import io.github.lyphmods.backpack.upgrade.BackpackUpgrades;
 import io.github.lyphmods.backpack.inventory.BackpackStorage;
@@ -36,12 +35,15 @@ import net.minecraft.world.level.storage.ValueOutput;
  * vanilla {@code minecraft:container} component, which {@link BaseContainerBlockEntity} reads when
  * placed and writes when collected. Hoppers obey the same storage rule as the screen and never
  * see the specialized slots, kept apart in {@link #attachments()} (SPEC.md §12); a lantern there
- * lights the block through its {@code lantern_light} state.
+ * lights the block through its {@code lantern_light} state. Its size follows the extra rows upgrade,
+ * read from the item when placed and written back when collected (SPEC.md §17).
  */
 public class BackpackBlockEntity extends BaseContainerBlockEntity {
 	private static final String ATTACHMENTS_KEY = "attachments";
+	private static final String EXTRA_ROWS_KEY = "extra_rows";
 
-	private NonNullList<ItemStack> items = NonNullList.withSize(BackpackStorage.SIZE, ItemStack.EMPTY);
+	private int extraRows;
+	private NonNullList<ItemStack> items = NonNullList.withSize(BackpackStorage.BASE_SIZE, ItemStack.EMPTY);
 	private final AttachmentContainer attachments = new AttachmentContainer(container -> attachmentsChanged());
 
 	public BackpackBlockEntity(BlockPos pos, BlockState state) {
@@ -89,7 +91,13 @@ public class BackpackBlockEntity extends BaseContainerBlockEntity {
 
 	@Override
 	public int getContainerSize() {
-		return BackpackStorage.SIZE;
+		return (BackpackStorage.BASE_ROWS + extraRows) * 9;
+	}
+
+	/** Takes the size of the extra rows level; the grid is emptied, its contents come right after. */
+	private void setExtraRows(int extraRows) {
+		this.extraRows = Math.clamp(extraRows, 0, BackpackUpgrade.EXTRA_ROWS.maxLevel());
+		items = NonNullList.withSize(getContainerSize(), ItemStack.EMPTY);
 	}
 
 	@Override
@@ -99,14 +107,13 @@ public class BackpackBlockEntity extends BaseContainerBlockEntity {
 
 	@Override
 	protected AbstractContainerMenu createMenu(int containerId, Inventory inventory) {
-		return new BackpackMenu(BackpackMenus.backpack(), containerId, inventory, this, attachments,
-				BackpackUpgrades.has(components(), BackpackUpgrade.CRAFTING_GRID));
+		return BackpackMenu.open(containerId, inventory, this, attachments, components());
 	}
 
 	@Override
 	protected void loadAdditional(ValueInput input) {
 		super.loadAdditional(input);
-		items = NonNullList.withSize(getContainerSize(), ItemStack.EMPTY);
+		setExtraRows(input.getIntOr(EXTRA_ROWS_KEY, 0));
 		ContainerHelper.loadAllItems(input, items);
 		Set<BackpackAttachment> off = EnumSet.noneOf(BackpackAttachment.class);
 		for (BackpackAttachment kind : BackpackAttachment.values()) {
@@ -121,15 +128,19 @@ public class BackpackBlockEntity extends BaseContainerBlockEntity {
 	protected void saveAdditional(ValueOutput output) {
 		super.saveAdditional(output);
 		ContainerHelper.saveAllItems(output, items, false);
+		if (extraRows > 0) {
+			output.putInt(EXTRA_ROWS_KEY, extraRows);
+		}
 		output.store(ATTACHMENTS_KEY, ItemContainerContents.CODEC, BackpackAttachments.toComponent(attachments));
 		for (BackpackAttachment kind : attachments.switchedOff()) {
 			output.putBoolean(kind.switchedOffName(), true);
 		}
 	}
 
-	/** Specialized slots and what is switched off come from and go back to the item's components. */
+	/** Specialized slots, what is switched off and the extra rows come from and go back to the item's components. */
 	@Override
 	protected void applyImplicitComponents(DataComponentGetter components) {
+		setExtraRows(BackpackUpgrades.level(components, BackpackUpgrade.EXTRA_ROWS));
 		super.applyImplicitComponents(components);
 		BackpackAttachments.loadInto(attachments, components);
 	}
@@ -138,6 +149,7 @@ public class BackpackBlockEntity extends BaseContainerBlockEntity {
 	protected void collectImplicitComponents(DataComponentMap.Builder components) {
 		super.collectImplicitComponents(components);
 		BackpackAttachments.store(attachments, components);
+		BackpackUpgrades.store(BackpackUpgrade.EXTRA_ROWS, extraRows, components);
 	}
 
 	/** Clients draw the hanging lantern, so they get the block entity's data. */

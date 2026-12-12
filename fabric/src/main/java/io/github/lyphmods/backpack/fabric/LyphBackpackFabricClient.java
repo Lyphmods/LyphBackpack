@@ -26,7 +26,7 @@ import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 public final class LyphBackpackFabricClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		MenuScreens.register(BackpackMenus.backpack(), BackpackScreen::new);
+		BackpackMenus.all().forEach(type -> MenuScreens.register(type, BackpackScreen::new));
 		BlockEntityRenderers.register(BackpackBlocks.blockEntityType(), BackpackBlockEntityRenderer::new);
 		KeyMapping.Category category = KeyMapping.Category.register(LyphBackpack.id("backpack"));
 		BackpackKeys.create(category).forEach(KeyMappingHelper::registerKeyMapping);

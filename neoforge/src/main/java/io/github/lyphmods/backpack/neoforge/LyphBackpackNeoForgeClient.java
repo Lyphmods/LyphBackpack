@@ -67,7 +67,7 @@ public final class LyphBackpackNeoForgeClient {
 	}
 
 	private static void registerScreens(RegisterMenuScreensEvent event) {
-		event.register(BackpackMenus.backpack(), BackpackScreen::new);
+		BackpackMenus.all().forEach(type -> event.register(type, BackpackScreen::new));
 	}
 
 	private static void registerKeys(RegisterKeyMappingsEvent event) {

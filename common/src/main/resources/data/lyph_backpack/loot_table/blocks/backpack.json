@@ -17,7 +17,9 @@
               "lyph_backpack:attachments",
               "lyph_backpack:lantern_unlit",
               "lyph_backpack:compass_off",
-              "lyph_backpack:crafting_grid"
+              "lyph_backpack:crafting_grid",
+              "lyph_backpack:extra_rows",
+              "lyph_backpack:ender_pocket"
             ]
           }
         }

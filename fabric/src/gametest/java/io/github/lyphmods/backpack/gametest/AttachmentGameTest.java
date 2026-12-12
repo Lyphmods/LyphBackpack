@@ -59,7 +59,7 @@ public class AttachmentGameTest {
 		helper.assertBlockProperty(POS, BackpackBlock.LANTERN_LIGHT, 10);
 		backpack.attachments().setItem(BackpackAttachment.LANTERN.index(), new ItemStack(Items.LANTERN));
 		helper.assertBlockProperty(POS, BackpackBlock.LANTERN_LIGHT, 15);
-		helper.assertTrue(backpack.getContainerSize() == BackpackStorage.SIZE, "hoppers only see the 27-slot grid");
+		helper.assertTrue(backpack.getContainerSize() == BackpackStorage.BASE_SIZE, "hoppers only see the 27-slot grid");
 		backpack.attachments().setItem(BackpackAttachment.LANTERN.index(), ItemStack.EMPTY);
 		helper.assertBlockProperty(POS, BackpackBlock.LANTERN_LIGHT, 0);
 		helper.succeed();
@@ -109,7 +109,7 @@ public class AttachmentGameTest {
 		ServerPlayer player = survivalPlayer(helper);
 		player.openMenu(backpack);
 		BackpackMenu menu = (BackpackMenu) player.containerMenu;
-		int lanternSlot = BackpackStorage.SIZE + BackpackAttachment.LANTERN.index();
+		int lanternSlot = BackpackStorage.BASE_SIZE + BackpackAttachment.LANTERN.index();
 
 		menu.clicked(lanternSlot, 1, ContainerInput.PICKUP, player);
 		helper.assertBlockProperty(POS, BackpackBlock.LANTERN_LIGHT, 0);
@@ -132,7 +132,7 @@ public class AttachmentGameTest {
 		WornBackpacks.set(player, new ItemStack(BackpackItems.backpack()));
 		WornBackpackActions.onKey(player);
 		BackpackMenu menu = (BackpackMenu) player.containerMenu;
-		int compassSlot = BackpackStorage.SIZE + BackpackAttachment.COMPASS.index();
+		int compassSlot = BackpackStorage.BASE_SIZE + BackpackAttachment.COMPASS.index();
 		Slot compass = menu.getSlot(compassSlot);
 		compass.set(new ItemStack(Items.COMPASS));
 		compass.setChanged();
@@ -169,6 +169,6 @@ public class AttachmentGameTest {
 
 	private static Slot attachmentSlot(ServerPlayer player, BackpackAttachment kind) {
 		BackpackMenu menu = (BackpackMenu) player.containerMenu;
-		return menu.getSlot(BackpackStorage.SIZE + kind.index());
+		return menu.getSlot(BackpackStorage.BASE_SIZE + kind.index());
 	}
 }

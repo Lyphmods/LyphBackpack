@@ -19,8 +19,11 @@
   "lyph_backpack.config.compass.corner.bottom_right": "Bottom right",
   "item.lyph_backpack.backpack_upgrade_template": "Backpack Upgrade",
   "item.lyph_backpack.backpack_upgrade_template.applies_to": "Backpacks",
-  "item.lyph_backpack.backpack_upgrade_template.ingredients": "Crafting Table",
+  "item.lyph_backpack.backpack_upgrade_template.ingredients": "Crafting Table, Chest or Ender Chest",
   "item.lyph_backpack.backpack_upgrade_template.base_slot": "Add a backpack",
   "item.lyph_backpack.backpack_upgrade_template.additions_slot": "Add the upgrade's material",
-  "upgrade.lyph_backpack.crafting_grid": "Crafting Grid"
+  "upgrade.lyph_backpack.crafting_grid": "Crafting Grid",
+  "upgrade.lyph_backpack.extra_rows": "Extra Rows",
+  "upgrade.lyph_backpack.ender_pocket": "Ender Pocket",
+  "upgrade.lyph_backpack.ender_pocket.open": "Open the ender chest"
 }

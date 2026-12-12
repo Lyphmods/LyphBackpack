@@ -3,7 +3,11 @@ package io.github.lyphmods.backpack.inventory;
 import io.github.lyphmods.backpack.attachment.AttachmentContainer;
 import io.github.lyphmods.backpack.attachment.AttachmentSlot;
 import io.github.lyphmods.backpack.attachment.BackpackAttachment;
+import io.github.lyphmods.backpack.upgrade.BackpackUpgrade;
+import io.github.lyphmods.backpack.upgrade.BackpackUpgrades;
 import java.util.Optional;
+import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -12,9 +16,11 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.inventory.DataSlot;
@@ -22,6 +28,7 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.ResultContainer;
 import net.minecraft.world.inventory.ResultSlot;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.inventory.PlayerEnderChestContainer;
 import net.minecraft.world.inventory.TransientCraftingContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -30,7 +37,8 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 
 /**
- * The backpack screen's logic: a chest-sized grid of {@link BackpackSlot}s, the specialized slots
+ * The backpack screen's logic: a grid of {@link BackpackSlot}s (three rows, up to seven with the
+ * extra rows upgrade, SPEC.md §17; one menu type per size), the specialized slots
  * in a side panel (SPEC.md §12), then the player's inventory. Whatever holds the backpack (block
  * entity, worn backpack) supplies both containers; the grid's {@code stillValid} decides when the
  * screen closes. Right-clicking a switchable slot (lantern, SPEC.md §14; compass, §15) with an
@@ -40,6 +48,9 @@ import net.minecraft.world.item.crafting.RecipeType;
  * Its slots come last and always exist, so the other slots keep their numbers; they are only
  * active once the backpack has the upgrade, which a data slot tells the client. Like a crafting
  * table, the grid holds nothing: it empties into the player's inventory when the screen closes.
+ *
+ * <p>The ender pocket upgrade (SPEC.md §18) adds a button that opens the player's ender chest, sent
+ * through vanilla's menu button click, so no packet of our own.
  */
 public class BackpackMenu extends AbstractContainerMenu {
 	public static final int SLOT_SIZE = 18;
@@ -48,10 +59,10 @@ public class BackpackMenu extends AbstractContainerMenu {
 	/** Specialized slots: a column right of the chest background (BackpackScreen draws its panel). */
 	public static final int ATTACHMENTS_LEFT = 176 + 5;
 	public static final int ATTACHMENTS_TOP = GRID_TOP + 7;
-	private static final int FIRST_ATTACHMENT = BackpackStorage.SIZE;
-	private static final int FIRST_PLAYER_SLOT = FIRST_ATTACHMENT + BackpackAttachment.count();
-	private static final int FIRST_CRAFTING_SLOT = FIRST_PLAYER_SLOT + 36;
-	private static final int RESULT_SLOT = FIRST_CRAFTING_SLOT + 9;
+	/** The ender pocket's button id (vanilla's menu button click). */
+	public static final int ENDER_POCKET_BUTTON = 0;
+	private static final int CRAFTING_GRID_BIT = 1;
+	private static final int ENDER_POCKET_BIT = 2;
 	/** Crafting panel: left of the chest background, its right border hidden under the chest's (BackpackScreen). */
 	public static final int CRAFTING_PANEL_LEFT = -67;
 	public static final int CRAFTING_LEFT = CRAFTING_PANEL_LEFT + 8;
@@ -65,27 +76,49 @@ public class BackpackMenu extends AbstractContainerMenu {
 	private final Container grid;
 	private final AttachmentContainer attachments;
 	private final Player player;
+	private final int rows;
+	private final int firstAttachment;
+	private final int firstPlayerSlot;
+	private final int firstCraftingSlot;
+	private final int resultSlot;
 	private final CraftingContainer craftSlots = new TransientCraftingContainer(this, 3, 3);
 	private final ResultContainer resultSlots = new ResultContainer();
 	/** Whether the backpack has the crafting grid upgrade: set by the server, synced to the client. */
 	private boolean craftingGrid;
+	/** Whether the backpack has the ender pocket upgrade: set by the server, synced to the client. */
+	private boolean enderPocket;
 
-	/** Client side: the server sends the contents, and whether the crafting grid is there. */
-	public BackpackMenu(MenuType<BackpackMenu> type, int containerId, Inventory inventory) {
-		this(type, containerId, inventory, new SimpleContainer(BackpackStorage.SIZE), new AttachmentContainer(), false);
+	/** Client side: the size comes from the menu type; the server sends the contents and the upgrades. */
+	public BackpackMenu(MenuType<BackpackMenu> type, int containerId, Inventory inventory, int rows) {
+		this(type, containerId, inventory, new SimpleContainer(rows * 9), new AttachmentContainer(), false, false);
 	}
 
-	public BackpackMenu(MenuType<BackpackMenu> type, int containerId, Inventory inventory, Container grid, AttachmentContainer attachments,
-			boolean craftingGrid) {
+	/**
+	 * Server side: a menu of the grid's size, with the upgrades of {@code backpack} (the worn item,
+	 * or the placed backpack's components).
+	 */
+	public static BackpackMenu open(int containerId, Inventory inventory, Container grid, AttachmentContainer attachments,
+			DataComponentGetter backpack) {
+		return new BackpackMenu(BackpackMenus.forRows(grid.getContainerSize() / 9), containerId, inventory, grid, attachments,
+				BackpackUpgrades.has(backpack, BackpackUpgrade.CRAFTING_GRID), BackpackUpgrades.has(backpack, BackpackUpgrade.ENDER_POCKET));
+	}
+
+	private BackpackMenu(MenuType<BackpackMenu> type, int containerId, Inventory inventory, Container grid, AttachmentContainer attachments,
+			boolean craftingGrid, boolean enderPocket) {
 		super(type, containerId);
 		this.player = inventory.player;
 		this.craftingGrid = craftingGrid;
-		checkContainerSize(grid, BackpackStorage.SIZE);
+		this.enderPocket = enderPocket;
+		this.rows = grid.getContainerSize() / 9;
+		this.firstAttachment = rows * 9;
+		this.firstPlayerSlot = firstAttachment + BackpackAttachment.count();
+		this.firstCraftingSlot = firstPlayerSlot + 36;
+		this.resultSlot = firstCraftingSlot + 9;
 		checkContainerSize(attachments, BackpackAttachment.count());
 		this.grid = grid;
 		this.attachments = attachments;
 		grid.startOpen(inventory.player);
-		for (int row = 0; row < BackpackStorage.ROWS; row++) {
+		for (int row = 0; row < rows; row++) {
 			for (int column = 0; column < 9; column++) {
 				addSlot(new BackpackSlot(grid, column + row * 9,
 						GRID_LEFT + column * SLOT_SIZE, GRID_TOP + row * SLOT_SIZE));
@@ -94,7 +127,7 @@ public class BackpackMenu extends AbstractContainerMenu {
 		for (BackpackAttachment kind : BackpackAttachment.values()) {
 			addSlot(new AttachmentSlot(attachments, kind, ATTACHMENTS_LEFT, ATTACHMENTS_TOP + kind.index() * SLOT_SIZE));
 		}
-		addStandardInventorySlots(inventory, GRID_LEFT, GRID_TOP + BackpackStorage.ROWS * SLOT_SIZE + 13);
+		addStandardInventorySlots(inventory, GRID_LEFT, GRID_TOP + rows * SLOT_SIZE + 13);
 		for (int row = 0; row < 3; row++) {
 			for (int column = 0; column < 3; column++) {
 				addSlot(new CraftingGridSlot(craftSlots, column + row * 3,
@@ -113,14 +146,16 @@ public class BackpackMenu extends AbstractContainerMenu {
 			}
 		});
 		addDataSlot(new DataSlot() {
+			/** One bit per upgrade the screen shows. */
 			@Override
 			public int get() {
-				return BackpackMenu.this.craftingGrid ? 1 : 0;
+				return (BackpackMenu.this.craftingGrid ? CRAFTING_GRID_BIT : 0) | (BackpackMenu.this.enderPocket ? ENDER_POCKET_BIT : 0);
 			}
 
 			@Override
-			public void set(int value) {
-				BackpackMenu.this.craftingGrid = value != 0;
+			public void set(int bits) {
+				BackpackMenu.this.craftingGrid = (bits & CRAFTING_GRID_BIT) != 0;
+				BackpackMenu.this.enderPocket = (bits & ENDER_POCKET_BIT) != 0;
 			}
 		});
 		addDataSlot(new DataSlot() {
@@ -143,9 +178,43 @@ public class BackpackMenu extends AbstractContainerMenu {
 		});
 	}
 
+	/** Rows of the backpack's grid (three to seven). */
+	public int rows() {
+		return rows;
+	}
+
+	/** The first slot of the crafting grid, after the player's; its result comes right after the nine. */
+	public int firstCraftingSlot() {
+		return firstCraftingSlot;
+	}
+
 	/** Whether the backpack has the crafting grid upgrade (the screen draws its panel). */
 	public boolean hasCraftingGrid() {
 		return craftingGrid;
+	}
+
+	/** Whether the backpack has the ender pocket upgrade (the screen draws its button). */
+	public boolean hasEnderPocket() {
+		return enderPocket;
+	}
+
+	/**
+	 * The ender pocket's button: opens the player's ender chest, like an ender chest block but with
+	 * no block, so it stays valid wherever the player goes. The backpack screen closes, as when one
+	 * opens another container.
+	 */
+	@Override
+	public boolean clickMenuButton(Player player, int id) {
+		if (id != ENDER_POCKET_BUTTON || !enderPocket || !(player instanceof ServerPlayer serverPlayer)) {
+			return false;
+		}
+		PlayerEnderChestContainer enderChest = serverPlayer.getEnderChestInventory();
+		enderChest.setActiveChest(null);
+		serverPlayer.openMenu(new SimpleMenuProvider((containerId, inventory, opener) -> ChestMenu.threeRows(containerId, inventory, enderChest),
+				Component.translatable("container.enderchest")));
+		serverPlayer.level().playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(),
+				SoundEvents.ENDER_CHEST_OPEN, SoundSource.PLAYERS, 0.5F, 1.0F);
+		return true;
 	}
 
 	/** Whether this specialized slot is switched on (the screen dims it when off). */
@@ -155,8 +224,8 @@ public class BackpackMenu extends AbstractContainerMenu {
 
 	@Override
 	public void clicked(int slotId, int button, ContainerInput input, Player player) {
-		BackpackAttachment kind = slotId >= FIRST_ATTACHMENT && slotId < FIRST_PLAYER_SLOT
-				? BackpackAttachment.values()[slotId - FIRST_ATTACHMENT] : null;
+		BackpackAttachment kind = slotId >= firstAttachment && slotId < firstPlayerSlot
+				? BackpackAttachment.values()[slotId - firstAttachment] : null;
 		if (kind != null && kind.switchable() && button == RIGHT_BUTTON && input == ContainerInput.PICKUP
 				&& getCarried().isEmpty() && slots.get(slotId).hasItem()) {
 			toggle(kind, player);
@@ -198,8 +267,8 @@ public class BackpackMenu extends AbstractContainerMenu {
 				}
 			}
 			resultSlots.setItem(0, result);
-			setRemoteSlot(RESULT_SLOT, result);
-			serverPlayer.connection.send(new ClientboundContainerSetSlotPacket(containerId, incrementStateId(), RESULT_SLOT, result));
+			setRemoteSlot(resultSlot, result);
+			serverPlayer.connection.send(new ClientboundContainerSetSlotPacket(containerId, incrementStateId(), resultSlot, result));
 		}
 		super.slotsChanged(container);
 	}
@@ -223,18 +292,18 @@ public class BackpackMenu extends AbstractContainerMenu {
 		ItemStack stack = slot.getItem();
 		ItemStack moved = stack.copy();
 		boolean done;
-		if (slotIndex == RESULT_SLOT) {
+		if (slotIndex == resultSlot) {
 			stack.getItem().onCraftedBy(stack, player);
-			if (!moveItemStackTo(stack, FIRST_PLAYER_SLOT, FIRST_CRAFTING_SLOT, true)) {
+			if (!moveItemStackTo(stack, firstPlayerSlot, firstCraftingSlot, true)) {
 				return ItemStack.EMPTY;
 			}
 			slot.onQuickCraft(stack, moved);
 			done = true;
-		} else if (slotIndex < FIRST_PLAYER_SLOT || slotIndex >= FIRST_CRAFTING_SLOT) {
-			done = moveItemStackTo(stack, FIRST_PLAYER_SLOT, FIRST_CRAFTING_SLOT, true);
+		} else if (slotIndex < firstPlayerSlot || slotIndex >= firstCraftingSlot) {
+			done = moveItemStackTo(stack, firstPlayerSlot, firstCraftingSlot, true);
 		} else {
-			done = moveItemStackTo(stack, FIRST_ATTACHMENT, FIRST_PLAYER_SLOT, false)
-					|| moveItemStackTo(stack, 0, FIRST_ATTACHMENT, false);
+			done = moveItemStackTo(stack, firstAttachment, firstPlayerSlot, false)
+					|| moveItemStackTo(stack, 0, firstAttachment, false);
 		}
 		if (!done) {
 			return ItemStack.EMPTY;
@@ -244,7 +313,7 @@ public class BackpackMenu extends AbstractContainerMenu {
 		} else {
 			slot.setChanged();
 		}
-		if (slotIndex == RESULT_SLOT) {
+		if (slotIndex == resultSlot) {
 			if (stack.getCount() == moved.getCount()) {
 				return ItemStack.EMPTY;
 			}

@@ -20,7 +20,7 @@ public class WornBackpackContainer extends SimpleContainer {
 	private final ItemStack backpack;
 
 	public WornBackpackContainer(Player wearer, ItemStack backpack) {
-		super(BackpackStorage.SIZE);
+		super(BackpackStorage.rows(backpack) * 9);
 		this.wearer = wearer;
 		this.backpack = backpack;
 		backpack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).copyInto(getItems());

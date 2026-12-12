@@ -17,6 +17,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.Item;
@@ -31,8 +32,8 @@ import net.minecraft.world.item.crafting.SmithingRecipeInput;
 /** Backpack upgrades at the smithing table (SPEC.md §10 and §16). */
 public class UpgradeGameTest {
 	private static final BlockPos POS = new BlockPos(1, 2, 1);
-	/** After the chest grid, the specialized slots and the player's 36 slots. */
-	private static final int FIRST_CRAFTING_SLOT = BackpackStorage.SIZE + BackpackAttachment.count() + 36;
+	/** For a three-row backpack: after the chest grid, the specialized slots and the player's 36 slots. */
+	private static final int FIRST_CRAFTING_SLOT = BackpackStorage.BASE_SIZE + BackpackAttachment.count() + 36;
 	private static final int RESULT_SLOT = FIRST_CRAFTING_SLOT + 9;
 
 	@GameTest
@@ -57,6 +58,61 @@ public class UpgradeGameTest {
 		helper.assertTrue(player.getInventory().countItem(Items.OAK_LOG) == 2, "closing gives back what was left in the grid");
 		helper.assertTrue(WornBackpacks.get(player).get(DataComponents.CONTAINER).nonEmptyItemCopyStream().findAny().isEmpty(),
 				"nothing went into the backpack");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void chestsAddRowsUpToSevenAndKeepTheContents(GameTestHelper helper) {
+		ItemStack backpack = new ItemStack(BackpackItems.backpack());
+		backpack.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(List.of(new ItemStack(Items.DIAMOND, 3))));
+		for (int level = 1; level <= BackpackUpgrade.EXTRA_ROWS.maxLevel(); level++) {
+			Optional<RecipeHolder<SmithingRecipe>> recipe = upgradeRecipe(helper, backpack, Items.CHEST);
+			helper.assertTrue(recipe.isPresent(), "a chest adds row " + level);
+			backpack = recipe.get().value().assemble(input(backpack, Items.CHEST));
+		}
+		helper.assertTrue(BackpackStorage.rows(backpack) == BackpackStorage.MAX_ROWS, "seven rows at the end");
+		helper.assertTrue(upgradeRecipe(helper, backpack, Items.CHEST).isEmpty(), "no eighth row: nothing taken for nothing");
+
+		ServerPlayer player = PlacedBackpackGameTest.survivalPlayer(helper);
+		WornBackpacks.set(player, backpack);
+		WornBackpackActions.onKey(player);
+		BackpackMenu menu = (BackpackMenu) player.containerMenu;
+		helper.assertTrue(menu.rows() == 7, "the worn backpack opens with seven rows");
+		helper.assertTrue(menu.getSlot(0).getItem().is(Items.DIAMOND), "its contents are kept");
+		menu.getSlot(62).set(new ItemStack(Items.EMERALD));
+		player.closeContainer();
+
+		ItemStack worn = WornBackpacks.get(player);
+		helper.setBlock(POS, BackpackBlocks.block());
+		BackpackBlockEntity placed = helper.getBlockEntity(POS, BackpackBlockEntity.class);
+		placed.applyComponentsFromItemStack(worn);
+		helper.assertTrue(placed.getContainerSize() == 63 && placed.getItem(62).is(Items.EMERALD), "placed, it has its 63 slots");
+		helper.getLevel().destroyBlock(helper.absolutePos(POS), true);
+		ItemStack dropped = helper.getEntities(EntityTypes.ITEM).getFirst().getItem();
+		helper.assertTrue(BackpackStorage.rows(dropped) == 7, "broken, it keeps its rows");
+		helper.assertTrue(dropped.get(DataComponents.CONTAINER).nonEmptyItemCopyStream().anyMatch(stack -> stack.is(Items.EMERALD)),
+				"and the last row's contents");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void theEnderPocketOpensTheEnderChest(GameTestHelper helper) {
+		ServerPlayer player = PlacedBackpackGameTest.survivalPlayer(helper);
+		player.getEnderChestInventory().setItem(0, new ItemStack(Items.ENDER_PEARL));
+		WornBackpacks.set(player, new ItemStack(BackpackItems.backpack()));
+		WornBackpackActions.onKey(player);
+		helper.assertFalse(player.containerMenu.clickMenuButton(player, BackpackMenu.ENDER_POCKET_BUTTON), "no ender chest without the upgrade");
+
+		ItemStack backpack = new ItemStack(BackpackItems.backpack());
+		helper.assertTrue(upgradeRecipe(helper, backpack, Items.ENDER_CHEST).isPresent(), "an ender chest gives the ender pocket");
+		BackpackUpgrades.add(backpack, BackpackUpgrade.ENDER_POCKET);
+		player.closeContainer();
+		WornBackpacks.set(player, backpack);
+		WornBackpackActions.onKey(player);
+		helper.assertTrue(((BackpackMenu) player.containerMenu).hasEnderPocket(), "the button is there");
+		helper.assertTrue(player.containerMenu.clickMenuButton(player, BackpackMenu.ENDER_POCKET_BUTTON), "the button works");
+		helper.assertTrue(player.containerMenu instanceof ChestMenu chest && chest.getContainer() == player.getEnderChestInventory()
+				&& player.containerMenu.getSlot(0).getItem().is(Items.ENDER_PEARL), "the player's ender chest is open");
 		helper.succeed();
 	}
 
@@ -97,7 +153,7 @@ public class UpgradeGameTest {
 		helper.assertTrue(upgraded.get(DataComponents.CONTAINER).nonEmptyItemCopyStream().anyMatch(stack -> stack.is(Items.DIAMOND) && stack.getCount() == 3),
 				"the backpack keeps its contents");
 		helper.assertTrue(upgradeRecipe(helper, upgraded, Items.CRAFTING_TABLE).isEmpty(), "an upgraded backpack is refused: nothing is taken for nothing");
-		helper.assertTrue(upgradeRecipe(helper, backpack, Items.CHEST).isEmpty(), "another material gives nothing");
+		helper.assertTrue(upgradeRecipe(helper, backpack, Items.DIAMOND).isEmpty(), "another material gives nothing");
 		helper.succeed();
 	}
 

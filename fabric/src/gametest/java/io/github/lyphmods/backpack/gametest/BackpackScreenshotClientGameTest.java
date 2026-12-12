@@ -115,10 +115,27 @@ public class BackpackScreenshotClientGameTest implements FabricClientGameTest {
 				BackpackUpgrades.add(upgraded, BackpackUpgrade.CRAFTING_GRID);
 				WornBackpacks.set(player, upgraded);
 				WornBackpackActions.onKey(player);
-				player.containerMenu.getSlot(BackpackStorage.SIZE + BackpackAttachment.count() + 36).set(new ItemStack(Items.OAK_LOG, 3));
+				player.containerMenu.getSlot(BackpackStorage.BASE_SIZE + BackpackAttachment.count() + 36).set(new ItemStack(Items.OAK_LOG, 3));
 			});
 			context.waitTicks(20);
 			context.takeScreenshot("crafting_grid_in_the_backpack_screen");
+			context.runOnClient(minecraft -> minecraft.player.closeContainer());
+			context.waitTicks(10);
+
+			server.runOnServer(minecraftServer -> {
+				ServerPlayer player = minecraftServer.getPlayerList().getPlayers().getFirst();
+				ItemStack upgraded = backpackWith(Items.SPYGLASS, Items.LANTERN, Items.COMPASS);
+				for (BackpackUpgrade upgrade : BackpackUpgrade.values()) {
+					for (int level = 0; level < upgrade.maxLevel(); level++) {
+						BackpackUpgrades.add(upgraded, upgrade);
+					}
+				}
+				WornBackpacks.set(player, upgraded);
+				WornBackpackActions.onKey(player);
+				player.containerMenu.getSlot(62).set(new ItemStack(Items.EMERALD, 5));
+			});
+			context.waitTicks(20);
+			context.takeScreenshot("all_upgrades_seven_rows");
 			context.runOnClient(minecraft -> minecraft.player.closeContainer());
 		}
 	}

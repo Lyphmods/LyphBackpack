@@ -23,8 +23,9 @@ import net.minecraft.world.level.Level;
 
 /**
  * A backpack upgrade at the smithing table (SPEC.md §10): template + backpack + material gives the
- * same backpack with the upgrade, everything else kept. Unlike vanilla's {@code smithing_transform},
- * it refuses a backpack that already has the upgrade, so no material is taken for nothing
+ * same backpack with the upgrade (one level more), everything else kept. Unlike vanilla's
+ * {@code smithing_transform}, it refuses a backpack that already has the upgrade at its last level,
+ * so no material is taken for nothing
  * (DECISIONS.md, 2026-12-12). JSON: {@code template}, {@code addition}, {@code upgrade}.
  */
 public class BackpackUpgradeRecipe extends SimpleSmithingRecipe {
@@ -59,7 +60,7 @@ public class BackpackUpgradeRecipe extends SimpleSmithingRecipe {
 
 	@Override
 	public boolean matches(SmithingRecipeInput input, Level level) {
-		return super.matches(input, level) && !BackpackUpgrades.has(input.base(), upgrade);
+		return super.matches(input, level) && !BackpackUpgrades.isMaxed(input.base(), upgrade);
 	}
 
 	@Override
