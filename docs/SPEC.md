@@ -129,6 +129,27 @@ Lyphmeno's decision (handbook, BRAND.md): the zoom exists only while a spyglass 
 - **Sounds** (heard by everyone, handbook STYLE.md): candle blown out when switched off, flint and steel when lit again.
 - **Swinging** (Lyphmeno, 2026-12-11): on the worn backpack, the lantern hangs from its hook like a pendulum. It lags behind when its wearer sets off, swings forward when they stop or turn, sways with each step while walking or running, then settles. Every player in view sees it (computed on each client from what it draws). On a placed backpack, it stays still.
 
+## 15. Compass slot (2026-12-12)
+Lyphmeno's decision (DECISIONS.md, 2026-12-12): a third specialized slot, on the model of the spyglass (§13) and the lantern (§14).
+- **Accepts compasses**: compass (lodestone compass included: it is a compass with a target), recovery compass, and other mods' compasses through the tag `lyph_backpack:compasses` (which includes `#c:compasses` if it exists). One compass, like the other slots; it follows the backpack everywhere (§12).
+- **Corner display**: while the backpack is **worn** with a compass in its slot, switched on, a small compass (16 px, the size of a hotbar item) shows in a corner of the screen. It is **the compass item itself, drawn as in the hotbar**, with its wearer as holder: its needle turns and points to the same target as the compass held in hand (spawn point, lodestone, last death point), with the same wobble. Another mod's compass keeps its own look and behaviour, without code of ours.
+- **Corner**: chosen in the options (LyphCore's Lyph menu, per player): top left (default), top right, bottom left, bottom right, 4 px from the edges.
+- **Hidden** when the interface is hidden (F1), in spectator mode, or while the debug screen (F3) is open; it doesn't change anything else on screen.
+- **On and off**: in the backpack screen, **right-clicking the compass with an empty cursor** hides the corner display, and again shows it; the compass stays in its slot (a left click still takes it out). Off, it is dimmed in its slot, like a switched-off lantern. Putting a compass into the slot switches it on. The state follows the backpack like its slots (component `lyph_backpack:compass_off`, present only while off).
+- **Sound** (heard by everyone, handbook STYLE.md): the lodestone compass lock sound, a little lower when switched off (proposal, to be confirmed by ear).
+- **Visible**: the compass is drawn flat on the backpack's front pocket, worn or placed, with its own model; its needle points like an item frame's compass (towards its target from where the backpack is).
+- **Edge cases**:
+  - backpack placed: no corner display (the backpack isn't worn); the compass shows on its pocket;
+  - backpack taken off, swapped, dropped: the corner display disappears at once; it comes back as soon as a backpack with a switched-on compass is worn;
+  - death: the backpack drops with its compass (§6); with keepInventory, the display stays;
+  - **lodestone compass**: points to its lodestone; if the lodestone is broken or in another dimension, its needle spins, as in hand;
+  - **recovery compass**: points to the wearer's last death point; without one, or in another dimension, it spins, as in hand;
+  - **Nether and End**: the needle of an ordinary compass spins, as in hand;
+  - **other mods' compasses**: accepted through the tag; drawn by the game's item rendering, so a compass whose needle uses the vanilla model system works as in hand;
+  - **other players**: they see the compass on the backpack (synced appearance); the corner display is only for the wearer;
+  - **compass also held in hand**: both are shown, nothing special;
+  - **server or client without the mod**: cannot connect (§13); the display itself is client-side and needs nothing from the server beyond the synced appearance.
+
 ## Open questions (Lyphmeno)
 Answered on 2026-12-08 (DECISIONS.md). Remaining:
 1. Gesture to sleep (§5, proposed: N key).
