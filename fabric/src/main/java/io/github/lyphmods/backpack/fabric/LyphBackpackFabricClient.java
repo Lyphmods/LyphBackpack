@@ -5,6 +5,7 @@ import io.github.lyphmods.backpack.block.BackpackBlocks;
 import io.github.lyphmods.backpack.client.BackpackBlockEntityRenderer;
 import io.github.lyphmods.backpack.client.BackpackKeys;
 import io.github.lyphmods.backpack.client.BackpackLayer;
+import io.github.lyphmods.backpack.client.CompassHud;
 import io.github.lyphmods.backpack.client.WornBackpackRendering;
 import io.github.lyphmods.backpack.client.BackpackScreen;
 import io.github.lyphmods.backpack.client.zoom.SpyglassZoom;
@@ -15,12 +16,13 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRenderEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 
-/** Fabric client entry point: screen, backpack key, backpack drawn on the back. */
+/** Fabric client entry point: screen, backpack key, backpack drawn on the back, compass display. */
 public final class LyphBackpackFabricClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
@@ -36,5 +38,6 @@ public final class LyphBackpackFabricClient implements ClientModInitializer {
 			}
 		});
 		LivingEntityFeatureRenderEvents.ALLOW_CAPE_RENDER.register(state -> !WornBackpackRendering.hidesCape(state));
+		HudElementRegistry.addLast(LyphBackpack.id("compass"), (graphics, deltaTracker) -> CompassHud.extract(graphics));
 	}
 }

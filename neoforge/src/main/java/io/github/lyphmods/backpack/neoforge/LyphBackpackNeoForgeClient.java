@@ -5,6 +5,7 @@ import io.github.lyphmods.backpack.block.BackpackBlocks;
 import io.github.lyphmods.backpack.client.BackpackBlockEntityRenderer;
 import io.github.lyphmods.backpack.client.BackpackKeys;
 import io.github.lyphmods.backpack.client.BackpackLayer;
+import io.github.lyphmods.backpack.client.CompassHud;
 import io.github.lyphmods.backpack.client.WornBackpackRendering;
 import io.github.lyphmods.backpack.client.zoom.SpyglassZoom;
 import io.github.lyphmods.backpack.core.ZoomMath;
@@ -23,6 +24,7 @@ import net.neoforged.neoforge.client.event.CalculatePlayerTurnEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
@@ -30,7 +32,7 @@ import net.neoforged.neoforge.client.renderstate.AvatarRenderStateModifier;
 import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
-/** NeoForge client entry point: screen, keys, backpack drawn on the back, spyglass zoom (mouse and wheel through NeoForge's events). */
+/** NeoForge client entry point: screen, keys, backpack drawn on the back, spyglass zoom (mouse and wheel through NeoForge's events), compass display. */
 @Mod(value = LyphBackpack.MOD_ID, dist = Dist.CLIENT)
 public final class LyphBackpackNeoForgeClient {
 	public LyphBackpackNeoForgeClient(IEventBus modBus) {
@@ -40,6 +42,8 @@ public final class LyphBackpackNeoForgeClient {
 		modBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
 				event.registerBlockEntityRenderer(BackpackBlocks.blockEntityType(), BackpackBlockEntityRenderer::new));
 		modBus.addListener(LyphBackpackNeoForgeClient::hideCapes);
+		modBus.addListener((RegisterGuiLayersEvent event) ->
+				event.registerAboveAll(LyphBackpack.id("compass"), (graphics, deltaTracker) -> CompassHud.extract(graphics)));
 		NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) ->
 				BackpackKeys.tick(Minecraft.getInstance(), payload -> ClientPacketDistributor.sendToServer(payload)));
 		SpyglassZoom.install(payload -> ClientPacketDistributor.sendToServer(payload));

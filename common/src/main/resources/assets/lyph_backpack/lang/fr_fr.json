@@ -10,5 +10,11 @@
   "lyph_backpack.config.zoom.smooth.tooltip": "Transition douce au lieu d'un saut.",
   "lyph_backpack.config.zoom.sensitivity": "Sensibilité pendant le zoom",
   "lyph_backpack.config.zoom.sensitivity.tooltip": "1 = sensibilité divisée par le zoom ; moins, plus lent ; plus, plus rapide.",
-  "key.lyph_backpack.zoom": "Zoom (longue-vue dans le sac)"
+  "key.lyph_backpack.zoom": "Zoom (longue-vue dans le sac)",
+  "lyph_backpack.config.compass.corner": "Coin de la boussole",
+  "lyph_backpack.config.compass.corner.tooltip": "Coin de l'écran où s'affiche la boussole du sac porté.",
+  "lyph_backpack.config.compass.corner.top_left": "En haut à gauche",
+  "lyph_backpack.config.compass.corner.top_right": "En haut à droite",
+  "lyph_backpack.config.compass.corner.bottom_left": "En bas à gauche",
+  "lyph_backpack.config.compass.corner.bottom_right": "En bas à droite"
 }
