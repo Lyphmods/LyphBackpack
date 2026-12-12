@@ -76,7 +76,7 @@ public class BackpackScreenshotClientGameTest implements FabricClientGameTest {
 			server.runOnServer(minecraftServer -> {
 				ServerPlayer player = minecraftServer.getPlayerList().getPlayers().getFirst();
 				ItemStack switchedOff = backpackWith(Items.SPYGLASS, Items.LANTERN);
-				switchedOff.set(BackpackAttachments.lanternUnlitComponent(), Unit.INSTANCE);
+				switchedOff.set(BackpackAttachments.switchedOffComponent(BackpackAttachment.LANTERN), Unit.INSTANCE);
 				WornBackpacks.set(player, switchedOff);
 			});
 			server.runCommand("tp @a 0.5 -60 0.5 0 0");

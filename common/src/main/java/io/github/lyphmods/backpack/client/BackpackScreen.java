@@ -25,9 +25,8 @@ public class BackpackScreen extends AbstractContainerScreen<BackpackMenu> {
 	private static final int PANEL_TOP = BackpackMenu.GRID_TOP;
 	private static final int PANEL_WIDTH = 30;
 	private static final int PANEL_HEIGHT = 14 + BackpackAttachment.count() * BackpackMenu.SLOT_SIZE;
-	private static final int LANTERN_SLOT = BackpackStorage.SIZE + BackpackAttachment.LANTERN.index();
-	/** Translucent black over a switched-off lantern. */
-	private static final int UNLIT_SHADE = 0xA0000000;
+	/** Translucent black over a switched-off slot item. */
+	private static final int OFF_SHADE = 0xA0000000;
 
 	public BackpackScreen(BackpackMenu menu, Inventory inventory, Component title) {
 		super(menu, inventory, title, 176, 114 + BackpackStorage.ROWS * 18);
@@ -45,14 +44,16 @@ public class BackpackScreen extends AbstractContainerScreen<BackpackMenu> {
 		graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, left, top + GRID_HEIGHT, 0.0F, 126.0F, this.imageWidth, 96, 256, 256);
 	}
 
-	/** A switched-off lantern is shown dimmed in its slot. */
+	/** A switched-off slot item (lantern) is shown dimmed. */
 	@Override
 	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
 		super.extractLabels(graphics, mouseX, mouseY);
-		if (!menu.isLanternLit() && menu.getSlot(LANTERN_SLOT).hasItem()) {
-			int x = BackpackMenu.ATTACHMENTS_LEFT;
-			int y = BackpackMenu.ATTACHMENTS_TOP + BackpackAttachment.LANTERN.index() * BackpackMenu.SLOT_SIZE;
-			graphics.fill(x, y, x + 16, y + 16, UNLIT_SHADE);
+		for (BackpackAttachment kind : BackpackAttachment.values()) {
+			if (!menu.isOn(kind) && menu.getSlot(BackpackStorage.SIZE + kind.index()).hasItem()) {
+				int x = BackpackMenu.ATTACHMENTS_LEFT;
+				int y = BackpackMenu.ATTACHMENTS_TOP + kind.index() * BackpackMenu.SLOT_SIZE;
+				graphics.fill(x, y, x + 16, y + 16, OFF_SHADE);
+			}
 		}
 	}
 

@@ -73,7 +73,7 @@ public class BackpackLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
 			LanternSwing swing = LanternSwings.of(wearer, state.x, state.z, state.bodyRot);
 			float walk = state.walkAnimationSpeed * WALK_SWAY;
 			float step = state.walkAnimationPos * WALK_FREQUENCY;
-			LanternModels.submit(lanternModel, poseStack, collector, lightCoords, BackpackAttachments.lanternLit(appearance),
+			LanternModels.submit(lanternModel, poseStack, collector, lightCoords, BackpackAttachments.isOn(appearance, BackpackAttachment.LANTERN),
 					(float) swing.backward() + walk * Mth.cos(step), (float) swing.left() + walk * 0.5F * Mth.sin(step),
 					state.outlineColor);
 		}

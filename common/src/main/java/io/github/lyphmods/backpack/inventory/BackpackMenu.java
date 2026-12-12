@@ -3,6 +3,7 @@ package io.github.lyphmods.backpack.inventory;
 import io.github.lyphmods.backpack.attachment.AttachmentContainer;
 import io.github.lyphmods.backpack.attachment.AttachmentSlot;
 import io.github.lyphmods.backpack.attachment.BackpackAttachment;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
@@ -20,7 +21,8 @@ import net.minecraft.world.item.ItemStack;
  * The backpack screen's logic: a chest-sized grid of {@link BackpackSlot}s, the specialized slots
  * in a side panel (SPEC.md §12), then the player's inventory. Whatever holds the backpack (block
  * entity, worn backpack) supplies both containers; the grid's {@code stillValid} decides when the
- * screen closes. Right-clicking the lantern with an empty cursor switches it off or on (SPEC.md §14).
+ * screen closes. Right-clicking a switchable slot (lantern, SPEC.md §14) with an empty cursor
+ * switches it off or on.
  */
 public class BackpackMenu extends AbstractContainerMenu {
 	public static final int SLOT_SIZE = 18;
@@ -31,7 +33,6 @@ public class BackpackMenu extends AbstractContainerMenu {
 	public static final int ATTACHMENTS_TOP = GRID_TOP + 7;
 	private static final int FIRST_ATTACHMENT = BackpackStorage.SIZE;
 	private static final int FIRST_PLAYER_SLOT = FIRST_ATTACHMENT + BackpackAttachment.count();
-	private static final int LANTERN_SLOT = FIRST_ATTACHMENT + BackpackAttachment.LANTERN.index();
 	private static final int RIGHT_BUTTON = 1;
 
 	private final Container grid;
@@ -60,28 +61,37 @@ public class BackpackMenu extends AbstractContainerMenu {
 		}
 		addStandardInventorySlots(inventory, GRID_LEFT, GRID_TOP + BackpackStorage.ROWS * SLOT_SIZE + 13);
 		addDataSlot(new DataSlot() {
+			/** One bit per kind, set while it is switched off. */
 			@Override
 			public int get() {
-				return attachments.isLanternLit() ? 1 : 0;
+				int bits = 0;
+				for (BackpackAttachment kind : attachments.switchedOff()) {
+					bits |= 1 << kind.index();
+				}
+				return bits;
 			}
 
 			@Override
-			public void set(int value) {
-				attachments.setLanternLit(value != 0);
+			public void set(int bits) {
+				for (BackpackAttachment kind : BackpackAttachment.values()) {
+					attachments.setOn(kind, (bits & 1 << kind.index()) == 0);
+				}
 			}
 		});
 	}
 
-	/** Whether the lantern in its slot is switched on (the screen dims it when off). */
-	public boolean isLanternLit() {
-		return attachments.isLanternLit();
+	/** Whether this specialized slot is switched on (the screen dims it when off). */
+	public boolean isOn(BackpackAttachment kind) {
+		return attachments.isOn(kind);
 	}
 
 	@Override
 	public void clicked(int slotId, int button, ContainerInput input, Player player) {
-		if (slotId == LANTERN_SLOT && button == RIGHT_BUTTON && input == ContainerInput.PICKUP
+		BackpackAttachment kind = slotId >= FIRST_ATTACHMENT && slotId < FIRST_PLAYER_SLOT
+				? BackpackAttachment.values()[slotId - FIRST_ATTACHMENT] : null;
+		if (kind != null && kind.switchable() && button == RIGHT_BUTTON && input == ContainerInput.PICKUP
 				&& getCarried().isEmpty() && slots.get(slotId).hasItem()) {
-			toggleLantern(player);
+			toggle(kind, player);
 			return;
 		}
 		super.clicked(slotId, button, input, player);
@@ -91,11 +101,15 @@ public class BackpackMenu extends AbstractContainerMenu {
 	 * Runs on both sides, like every click: the client hears its own sound at once, the server plays
 	 * it to the players around (handbook, STYLE.md, "Sounds").
 	 */
-	private void toggleLantern(Player player) {
-		boolean lit = !attachments.isLanternLit();
-		attachments.setLanternLit(lit);
+	private void toggle(BackpackAttachment kind, Player player) {
+		boolean on = !attachments.isOn(kind);
+		attachments.setOn(kind, on);
 		player.level().playSound(player, player.getX(), player.getY(), player.getZ(),
-				lit ? SoundEvents.FLINTANDSTEEL_USE : SoundEvents.CANDLE_EXTINGUISH, SoundSource.PLAYERS, 1.0F, 1.0F);
+				switchSound(kind, on), SoundSource.PLAYERS, 1.0F, 1.0F);
+	}
+
+	private static SoundEvent switchSound(BackpackAttachment kind, boolean on) {
+		return on ? SoundEvents.FLINTANDSTEEL_USE : SoundEvents.CANDLE_EXTINGUISH;
 	}
 
 	@Override

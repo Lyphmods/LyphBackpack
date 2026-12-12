@@ -1,10 +1,13 @@
 package io.github.lyphmods.backpack.block;
 
 import io.github.lyphmods.backpack.attachment.AttachmentContainer;
+import io.github.lyphmods.backpack.attachment.BackpackAttachment;
 import io.github.lyphmods.backpack.attachment.BackpackAttachments;
 import io.github.lyphmods.backpack.inventory.BackpackMenu;
 import io.github.lyphmods.backpack.inventory.BackpackMenus;
 import io.github.lyphmods.backpack.inventory.BackpackStorage;
+import java.util.EnumSet;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
@@ -35,7 +38,6 @@ import net.minecraft.world.level.storage.ValueOutput;
  */
 public class BackpackBlockEntity extends BaseContainerBlockEntity {
 	private static final String ATTACHMENTS_KEY = "attachments";
-	private static final String LANTERN_UNLIT_KEY = "lantern_unlit";
 
 	private NonNullList<ItemStack> items = NonNullList.withSize(BackpackStorage.SIZE, ItemStack.EMPTY);
 	private final AttachmentContainer attachments = new AttachmentContainer(container -> attachmentsChanged());
@@ -51,7 +53,7 @@ public class BackpackBlockEntity extends BaseContainerBlockEntity {
 		return stack;
 	}
 
-	/** The specialized slots (spyglass, lantern), apart from the grid. */
+	/** The specialized slots, apart from the grid. */
 	public AttachmentContainer attachments() {
 		return attachments;
 	}
@@ -103,8 +105,13 @@ public class BackpackBlockEntity extends BaseContainerBlockEntity {
 		super.loadAdditional(input);
 		items = NonNullList.withSize(getContainerSize(), ItemStack.EMPTY);
 		ContainerHelper.loadAllItems(input, items);
-		attachments.load(input.read(ATTACHMENTS_KEY, ItemContainerContents.CODEC).orElse(ItemContainerContents.EMPTY),
-				!input.getBooleanOr(LANTERN_UNLIT_KEY, false));
+		Set<BackpackAttachment> off = EnumSet.noneOf(BackpackAttachment.class);
+		for (BackpackAttachment kind : BackpackAttachment.values()) {
+			if (kind.switchable() && input.getBooleanOr(kind.switchedOffName(), false)) {
+				off.add(kind);
+			}
+		}
+		attachments.load(input.read(ATTACHMENTS_KEY, ItemContainerContents.CODEC).orElse(ItemContainerContents.EMPTY), off);
 	}
 
 	@Override
@@ -112,12 +119,12 @@ public class BackpackBlockEntity extends BaseContainerBlockEntity {
 		super.saveAdditional(output);
 		ContainerHelper.saveAllItems(output, items, false);
 		output.store(ATTACHMENTS_KEY, ItemContainerContents.CODEC, BackpackAttachments.toComponent(attachments));
-		if (!attachments.isLanternLit()) {
-			output.putBoolean(LANTERN_UNLIT_KEY, true);
+		for (BackpackAttachment kind : attachments.switchedOff()) {
+			output.putBoolean(kind.switchedOffName(), true);
 		}
 	}
 
-	/** Specialized slots and the lantern's state come from and go back to the item's components. */
+	/** Specialized slots and what is switched off come from and go back to the item's components. */
 	@Override
 	protected void applyImplicitComponents(DataComponentGetter components) {
 		super.applyImplicitComponents(components);

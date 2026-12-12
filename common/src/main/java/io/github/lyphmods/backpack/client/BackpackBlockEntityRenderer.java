@@ -42,7 +42,7 @@ public class BackpackBlockEntityRenderer implements BlockEntityRenderer<Backpack
 		BlockEntityRenderer.super.extractRenderState(backpack, state, partialTick, cameraPosition, crumbling);
 		BlockState lantern = LanternModels.stateFor(backpack.attachments().getItem(BackpackAttachment.LANTERN.index()));
 		state.hasLantern = lantern != null;
-		state.lanternLit = backpack.attachments().isLanternLit();
+		state.lanternLit = backpack.attachments().isOn(BackpackAttachment.LANTERN);
 		if (lantern != null) {
 			LanternModels.resolve(blockModelResolver, state.lantern, lantern);
 		}

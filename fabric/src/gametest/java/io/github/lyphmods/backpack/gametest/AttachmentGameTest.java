@@ -109,7 +109,7 @@ public class AttachmentGameTest {
 		menu.clicked(lanternSlot, 1, ContainerInput.PICKUP, player);
 		helper.assertBlockProperty(POS, BackpackBlock.LANTERN_LIGHT, 0);
 		helper.assertTrue(menu.getSlot(lanternSlot).hasItem() && menu.getCarried().isEmpty(), "the lantern stays in its slot");
-		helper.assertFalse(BackpackAttachments.lanternLit(backpack.toItemStack()), "the item keeps it switched off");
+		helper.assertFalse(BackpackAttachments.isOn(backpack.toItemStack(), BackpackAttachment.LANTERN), "the item keeps it switched off");
 
 		menu.clicked(lanternSlot, 1, ContainerInput.PICKUP, player);
 		helper.assertBlockProperty(POS, BackpackBlock.LANTERN_LIGHT, 15);

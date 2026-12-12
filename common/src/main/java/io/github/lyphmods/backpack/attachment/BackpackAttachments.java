@@ -3,7 +3,12 @@ package io.github.lyphmods.backpack.attachment;
 import io.github.lyphmods.backpack.LyphBackpack;
 import io.github.lyphmods.backpack.platform.Registrar;
 import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.EnumSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.Predicate;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
@@ -21,13 +26,13 @@ import net.minecraft.world.item.component.ItemContainerContents;
  * The {@code lyph_backpack:attachments} component: what sits in a backpack's specialized slots,
  * one position per {@link BackpackAttachment}. Kept apart from {@code minecraft:container} so that
  * hoppers, comparators and future extra rows never touch it (DECISIONS.md, 2026-12-11). Synced to
- * clients: other players see the lantern, and the zoom checks the spyglass client-side. A second
- * component, {@code lyph_backpack:lantern_unlit}, is present while the lantern is switched off
- * (SPEC.md §14); absent means lit, so older backpacks need nothing.
+ * clients: other players see the lantern, and the zoom checks the spyglass client-side. Each
+ * switchable kind has a marker component, present while it is switched off ({@code
+ * lyph_backpack:lantern_unlit}, SPEC.md §14); absent means on, so older backpacks need nothing.
  */
 public final class BackpackAttachments {
 	private static DataComponentType<ItemContainerContents> component;
-	private static DataComponentType<Unit> lanternUnlit;
+	private static final Map<BackpackAttachment, DataComponentType<Unit>> SWITCHED_OFF = new EnumMap<>(BackpackAttachment.class);
 
 	private BackpackAttachments() {
 	}
@@ -39,53 +44,73 @@ public final class BackpackAttachments {
 				.cacheEncoding()
 				.build();
 		registrar.register(ResourceKey.create(Registries.DATA_COMPONENT_TYPE, LyphBackpack.id("attachments")), component);
-		lanternUnlit = DataComponentType.<Unit>builder()
-				.persistent(Unit.CODEC)
-				.networkSynchronized(StreamCodec.unit(Unit.INSTANCE))
-				.build();
-		registrar.register(ResourceKey.create(Registries.DATA_COMPONENT_TYPE, LyphBackpack.id("lantern_unlit")), lanternUnlit);
+		for (BackpackAttachment kind : BackpackAttachment.values()) {
+			if (kind.switchable()) {
+				DataComponentType<Unit> off = DataComponentType.<Unit>builder()
+						.persistent(Unit.CODEC)
+						.networkSynchronized(StreamCodec.unit(Unit.INSTANCE))
+						.build();
+				registrar.register(ResourceKey.create(Registries.DATA_COMPONENT_TYPE, LyphBackpack.id(kind.switchedOffName())), off);
+				SWITCHED_OFF.put(kind, off);
+			}
+		}
 	}
 
-	public static DataComponentType<Unit> lanternUnlitComponent() {
-		return lanternUnlit;
+	/** The marker present while this switchable kind is off. */
+	public static DataComponentType<Unit> switchedOffComponent(BackpackAttachment kind) {
+		return SWITCHED_OFF.get(kind);
 	}
 
-	/** Whether this backpack's lantern is switched on (true when it has none: nothing to switch off). */
-	public static boolean lanternLit(ItemStack backpack) {
-		return !backpack.has(lanternUnlit);
+	/** Whether this slot of a backpack is switched on (true for a kind that cannot be switched off). */
+	public static boolean isOn(ItemStack backpack, BackpackAttachment kind) {
+		return !kind.switchable() || !backpack.has(SWITCHED_OFF.get(kind));
 	}
 
 	/** The light this backpack's lantern gives off: 0 without a lantern or when it is switched off. */
 	public static int light(ItemStack backpack) {
-		return lanternLit(backpack) ? lanternLight(get(backpack, BackpackAttachment.LANTERN)) : 0;
+		return isOn(backpack, BackpackAttachment.LANTERN) ? lanternLight(get(backpack, BackpackAttachment.LANTERN)) : 0;
 	}
 
 	/** Fills the slots of an open screen from a backpack stack. */
 	public static void loadInto(AttachmentContainer slots, ItemStack backpack) {
-		slots.load(backpack.getOrDefault(component, ItemContainerContents.EMPTY), lanternLit(backpack));
+		slots.load(backpack.getOrDefault(component, ItemContainerContents.EMPTY), switchedOff(backpack::has));
 	}
 
 	/** Fills the slots from components (a placed backpack taking its item's components). */
 	public static void loadInto(AttachmentContainer slots, DataComponentGetter components) {
-		slots.load(components.getOrDefault(component, ItemContainerContents.EMPTY), components.get(lanternUnlit) == null);
+		slots.load(components.getOrDefault(component, ItemContainerContents.EMPTY), switchedOff(type -> components.get(type) != null));
+	}
+
+	private static Set<BackpackAttachment> switchedOff(Predicate<DataComponentType<Unit>> present) {
+		Set<BackpackAttachment> off = EnumSet.noneOf(BackpackAttachment.class);
+		SWITCHED_OFF.forEach((kind, type) -> {
+			if (present.test(type)) {
+				off.add(kind);
+			}
+		});
+		return off;
 	}
 
 	/** Writes the slots back into a backpack stack. */
 	public static void store(AttachmentContainer slots, ItemStack backpack) {
 		backpack.set(component, toComponent(slots));
-		if (slots.isLanternLit()) {
-			backpack.remove(lanternUnlit);
-		} else {
-			backpack.set(lanternUnlit, Unit.INSTANCE);
-		}
+		SWITCHED_OFF.forEach((kind, type) -> {
+			if (slots.isOn(kind)) {
+				backpack.remove(type);
+			} else {
+				backpack.set(type, Unit.INSTANCE);
+			}
+		});
 	}
 
 	/** Writes the slots into components (a placed backpack becoming an item). */
 	public static void store(AttachmentContainer slots, DataComponentMap.Builder components) {
 		components.set(component, toComponent(slots));
-		if (!slots.isLanternLit()) {
-			components.set(lanternUnlit, Unit.INSTANCE);
-		}
+		SWITCHED_OFF.forEach((kind, type) -> {
+			if (!slots.isOn(kind)) {
+				components.set(type, Unit.INSTANCE);
+			}
+		});
 	}
 
 	public static DataComponentType<ItemContainerContents> component() {
