@@ -161,6 +161,9 @@ public class AttachmentGameTest {
 		helper.assertFalse(backpack.attachments().isOn(BackpackAttachment.COMPASS), "placing keeps it switched off");
 		helper.assertTrue(backpack.attachments().isOn(BackpackAttachment.LANTERN), "and leaves the lantern alone");
 		helper.assertFalse(BackpackAttachments.isOn(backpack.toItemStack(), BackpackAttachment.COMPASS), "picking up keeps it switched off");
+		helper.getLevel().destroyBlock(helper.absolutePos(POS), true);
+		ItemStack dropped = helper.getEntities(net.minecraft.world.entity.EntityTypes.ITEM).getFirst().getItem();
+		helper.assertFalse(BackpackAttachments.isOn(dropped, BackpackAttachment.COMPASS), "breaking it keeps it switched off");
 		helper.succeed();
 	}
 
