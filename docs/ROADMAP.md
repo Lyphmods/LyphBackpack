@@ -66,8 +66,9 @@ Each step ends with CI green on both loaders and an in-game check by Lyphmeno (I
    - **How upgrades are applied** (decided 2026-12-12, SPEC.md §10): smithing table, leather template + backpack + material; tooltip lines like enchantments; permanent.
    - [x] **Upgrade system** (2026-12-12): leather template (`backpack_upgrade_template`), recipe type `lyph_backpack:backpack_upgrade` (refuses a backpack that already has the upgrade), one marker component per upgrade, tooltip lines; GameTests (2). To check in game.
    - [x] **Crafting grid** (2026-12-12, SPEC.md §16): smithing table with a crafting table; 3×3 grid and result in a panel left of the screen, emptied into the inventory on close, shift-click on the result; GameTests (3), screenshot `crafting_grid_in_the_backpack_screen` (Fabric). To check in game. Recipe book not there yet (DECISIONS.md).
-   - **Extra rows** (27 → 36 → 45 → 54, decided in principle): cost open again, materials easy to get.
-   - **Ender pocket** (liked 2026-12-12): open the ender chest from the backpack.
+   - [x] **Extra rows** (2026-12-12, SPEC.md §17): a chest per row, 27 → 63 slots (7 rows); upgrades get levels; one menu type per size; GameTest, screenshot `all_upgrades_seven_rows`. To check in game.
+   - [x] **Ender pocket** (2026-12-12, SPEC.md §18): ender chest; button under the specialized slots opens the player's ender chest; GameTest. To check in game.
+   - Costs of all upgrades provisional, to adjust after playing.
    - **Map slot** (liked, not decided): a small map view; a minimap is a big piece of work, to weigh.
 4. **Step 8 — Final visuals** (design by Lyphmeno and his partner), including possibly a dedicated look for a switched-off lantern (DECISIONS.md, 2026-12-11).
 5. **Step 9 — "Back" slot in the inventory screen**, without a slot mod (at the very end).

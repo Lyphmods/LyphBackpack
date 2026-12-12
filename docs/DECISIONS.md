@@ -129,6 +129,15 @@ Proposal sent to Lyphmeno (three options: smithing table, crafting table, anvil)
 - **No recipe book for now**: the menu is not a `RecipeBookMenu`. Why: it would bring the recipe book button and its placement logic into a screen whose final look comes with step 8; recipe viewers (JEI, REI, EMI) can still fill the grid later through their own compat. To revisit if Lyphmeno wants it.
 - **Template texture and recipe** (four leather around a string) are placeholders until the final visuals.
 
+## 2026-12-12 — All upgrades at once, costs to adjust later (SPEC.md §17 and §18)
+Lyphmeno: "fais toutes les améliorations… on fera les modifications plus tard". Agent's choices:
+- **Extra rows: a chest per row, up to 7 rows (63 slots).** Lyphmeno suggested going "up to 64"; a backpack grid is 9 slots wide, so 63 is the nearest. Why a chest: the cheapest, most obvious "more room" material, in line with "easy to get"; the template's leather is the real cost. Why 7 rows: one past vanilla's double chest (6 rows), still fits the screen at GUI scale 2 on a 1280×720 window (checked on the screenshot `all_upgrades_seven_rows`).
+- **Ender pocket: an ender chest.** It already costs obsidian and an eye of ender, enough for what it gives.
+- **Upgrades have levels**: one integer component per upgrade (`lyph_backpack:extra_rows` 1 to 4, `crafting_grid` and `ender_pocket` 1). The crafting grid's component was a unit marker for a few hours (never released); a dev backpack made with it loses that upgrade.
+- **One menu type per size** (`backpack` for 3 rows, `backpack_4_rows` to `backpack_7_rows`), like vanilla's `generic_9xN`. Why: the client must know the size when the screen opens, before any contents arrive; a menu type says it with no loader-specific opening data (Fabric's extended menu types, NeoForge's `IContainerFactory`).
+- **The placed backpack keeps its rows itself** (`extra_rows` in its NBT, given back as a component when collected), since its grid must be sized before the contents are read.
+- **Ender pocket through vanilla's menu button click** (`clickMenuButton`), no payload of our own. Opening the ender chest closes the backpack screen, like opening any other container; reopening the backpack is one key away.
+
 ## Open
 - The mod's licence (provisionally "All Rights Reserved").
 - Gesture to sleep from the backpack (SPEC.md §5, proposed: N key).

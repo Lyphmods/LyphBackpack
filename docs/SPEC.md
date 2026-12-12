@@ -82,10 +82,10 @@ Without LyphSleepingBag: no slot, no rendering, no key, no recipe, and no API cl
 - **Decided on 2026-12-12** (DECISIONS.md):
   - **Crafting grid**: a 3×3 grid in the backpack screen, given by an **upgrade item** to craft. A backpack only has it once upgraded; it doesn't take a specialized slot.
   - **Compass**: a specialized slot (§15), not an upgrade.
-  - **Extra rows**: cost open again (2026-12-12: the materials must be easy to get).
+  - **Extra rows**: a chest per row, four times (§17).
   - **How an upgrade is applied** (decided 2026-12-12): at the **smithing table**: backpack upgrade template (made of leather) + backpack + the upgrade's material. The backpack keeps its contents, its slots and its other upgrades. A backpack that already has the upgrade is refused (nothing is consumed). Upgrades are permanent.
   - **Seeing upgrades**: one grey line per upgrade in the backpack's tooltip, like enchantments.
-  - **Upgrades planned**: crafting grid (§16, first), extra rows, ender pocket (open the ender chest from the backpack); amethyst kept for a later one.
+  - **Upgrades**: crafting grid (§16), extra rows (§17), ender pocket (§18); amethyst kept for a later one. Costs provisional, to adjust after playing (Lyphmeno, 2026-12-12).
 
 ## 11. Out of scope (for now)
 Filters, automatic pickup, built-in tools, fluid tanks, colours of the backpack itself: none of this without an explicit decision.
@@ -161,6 +161,20 @@ Lyphmeno's decision (DECISIONS.md, 2026-12-12): a third specialized slot, on the
 - **Several players** on a placed backpack: each has their own grid (like each player at a crafting table).
 - **Hoppers** don't see the grid.
 - **Edge cases**: the worn backpack taken off or swapped while crafting closes the screen, the grid goes back to the inventory; death while the screen is open: the grid empties into the inventory before death drops, like a crafting table; server without the mod: cannot connect.
+
+## 17. Extra rows upgrade (2026-12-12)
+- **Applying it**: smithing table, template + backpack + **chest**: one row more each time, from 3 rows (27 slots) up to **7 rows (63 slots)**. A backpack at 7 rows is refused (nothing consumed). Tooltip: "Extra Rows I" to "IV".
+- **Screen**: the backpack grid grows by one row per level; the inventory, the side panels and the crafting grid stay in place relative to the top.
+- **Contents**: kept where they are; the new row is empty. Worn, placed, picked up, broken, death: the size and everything in it follow the backpack.
+- **Hoppers** see every row of a placed backpack.
+- **Edge cases**: a backpack never shrinks (upgrades are permanent), so nothing can be lost to a smaller size.
+
+## 18. Ender pocket upgrade (2026-12-12)
+- **Applying it**: smithing table, template + backpack + **ender chest**. Tooltip: "Ender Pocket".
+- **Screen**: an ender chest button in a small panel under the specialized slots; hovered: "Open the ender chest". Clicking it (empty cursor) opens the player's own ender chest, with the ender chest's opening sound heard around; the backpack screen closes (its crafting grid empties into the inventory).
+- **Valid anywhere**: no block is involved, so the ender chest screen stays open while moving; it closes like any screen (Escape, death).
+- **Placed backpack**: the button opens the ender chest of the player who clicks, not someone else's.
+- **Edge cases**: clicking with an item on the cursor does nothing (the item is not dropped); a modified client asking without the upgrade gets nothing.
 
 ## Open questions (Lyphmeno)
 Answered on 2026-12-08 (DECISIONS.md). Remaining:

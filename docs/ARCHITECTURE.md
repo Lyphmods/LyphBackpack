@@ -58,7 +58,7 @@ neoforge/      NeoForge entry point, NeoForge implementations of platform/
 | `client.SpyglassModels` | common (client) | Spyglass strapped on the side of the backpack (worn and placed) |
 | `client.SpyglassAtEye` | common (client) | A zooming player's arm raised with the spyglass at the eye (render state, like a vanilla spyglass in use) |
 | `client.CompassModels` | common (client) | Compass drawn on the front pocket of the backpack (worn and placed), needle pointing like an item frame's |
-| `upgrade.BackpackUpgrade`, `upgrade.BackpackUpgrades` | common | Upgrades (SPEC.md §10): one marker component per upgrade, tooltip lines |
+| `upgrade.BackpackUpgrade`, `upgrade.BackpackUpgrades` | common | Upgrades (SPEC.md §10, §16 to §18): one level component per upgrade, tooltip lines |
 | `upgrade.BackpackUpgradeRecipe` | common | Smithing recipe `lyph_backpack:backpack_upgrade`: template + backpack + material, refuses a backpack that already has the upgrade |
 | `client.CompassHud` | common (client) | Compass of the worn backpack drawn in a corner of the screen (HUD element on each loader) |
 | `client.BackpackBlockEntityRenderer` | common (client) | Lantern, spyglass and compass of the placed backpack |

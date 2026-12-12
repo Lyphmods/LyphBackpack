@@ -63,6 +63,13 @@ Seen in a screenshot on Fabric (`crafting_grid_in_the_backpack_screen`). To chec
 - **Taken off or broken while crafting**: the screen closes, the grid goes back to the inventory. Two players on a placed backpack: each has their own grid.
 - **Persistence**: the upgrade stays after placing and breaking the backpack, after death, after reloading the world.
 
+## Upgrades: extra rows and ender pocket (2026-12-12)
+Seen in a screenshot on Fabric (`all_upgrades_seven_rows`). To check **on both loaders**:
+- **Extra rows**: smithing table, template + backpack + chest, four times: tooltip "Extra Rows I" to "IV", the screen grows by a row each time (27 → 63 slots); a fifth chest gives nothing. Contents stay in place. The screen fits at your usual GUI scale (try a smaller window too).
+- **Rows follow the backpack**: fill the last row, then wear it, place it, pick it up, break it, die with it: nothing lost. A hopper under a placed 7-row backpack empties every row.
+- **Ender pocket**: template + backpack + ender chest. In the screen, an ender chest button under the specialized slots; hovered: "Open the ender chest"; click: your ender chest opens (its sound heard by a second player), the backpack screen closes. With an item on the cursor: nothing happens. On a placed backpack, a second player clicking opens **their own** ender chest.
+- **All together**: crafting grid on the left, specialized slots and ender button on the right, 7 rows: nothing overlaps.
+
 ## Compass slot (2026-12-12)
 **Validated on Fabric on 2026-12-12** (Lyphmeno: "la boussole fonctionne"): the slot and the corner display. Edge cases below still to go through. Already seen in screenshots on Fabric (`compass_in_the_corner`, `compass_and_spyglass_on_the_back`, `compass_and_spyglass_on_placed_backpacks`). To check **on both loaders**:
 - **Screen**: a third slot under the lantern, with a round ghost icon. It takes a compass, a lodestone compass, a recovery compass; it refuses a clock. Shift-click puts a compass into it.
