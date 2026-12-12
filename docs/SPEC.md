@@ -82,8 +82,10 @@ Without LyphSleepingBag: no slot, no rendering, no key, no recipe, and no API cl
 - **Decided on 2026-12-12** (DECISIONS.md):
   - **Crafting grid**: a 3×3 grid in the backpack screen, given by an **upgrade item** to craft. A backpack only has it once upgraded; it doesn't take a specialized slot.
   - **Compass**: a specialized slot (§15), not an upgrade.
-  - **Extra rows**: cost still open (the phantom membrane appeals, but is tedious to get and could serve another upgrade).
-  - **How an upgrade is applied**: still open (lead: the smithing table, like diamond → netherite).
+  - **Extra rows**: cost open again (2026-12-12: the materials must be easy to get).
+  - **How an upgrade is applied** (decided 2026-12-12): at the **smithing table**: backpack upgrade template (made of leather) + backpack + the upgrade's material. The backpack keeps its contents, its slots and its other upgrades. A backpack that already has the upgrade is refused (nothing is consumed). Upgrades are permanent.
+  - **Seeing upgrades**: one grey line per upgrade in the backpack's tooltip, like enchantments.
+  - **Upgrades planned**: crafting grid (§16, first), extra rows, ender pocket (open the ender chest from the backpack); amethyst kept for a later one.
 
 ## 11. Out of scope (for now)
 Filters, automatic pickup, built-in tools, fluid tanks, colours of the backpack itself: none of this without an explicit decision.
@@ -149,6 +151,16 @@ Lyphmeno's decision (DECISIONS.md, 2026-12-12): a third specialized slot, on the
   - **other players**: they see the compass on the backpack (synced appearance); the corner display is only for the wearer;
   - **compass also held in hand**: both are shown, nothing special;
   - **server or client without the mod**: cannot connect (§13); the display itself is client-side and needs nothing from the server beyond the synced appearance.
+
+## 16. Crafting grid upgrade (2026-12-12)
+- **Template**: "Backpack Upgrade Template", crafted from leather (provisional recipe: four leather around a string; placeholder texture until the final visuals).
+- **Applying it**: smithing table, template + backpack + **crafting table**. The result is the same backpack, contents, slots and switched-off states kept, plus the upgrade. Refused if the backpack already has it.
+- **Tooltip**: "Crafting Grid" in grey under the name.
+- **In the backpack screen** (worn or placed): a 3×3 grid and its result slot in a panel on the left of the chest grid, working like a crafting table (vanilla recipes and other mods' recipes, shift-click on the result crafts as much as possible into the inventory). Without the upgrade, the panel isn't there.
+- **The grid holds nothing**: like a crafting table, what is left in the grid goes back to the player's inventory (or drops at their feet if it is full) when the screen closes. Nothing is stored in the backpack: no duplication or loss when it is taken off, picked up or broken during crafting (the screen closes, the grid empties into the inventory).
+- **Several players** on a placed backpack: each has their own grid (like each player at a crafting table).
+- **Hoppers** don't see the grid.
+- **Edge cases**: the worn backpack taken off or swapped while crafting closes the screen, the grid goes back to the inventory; death while the screen is open: the grid empties into the inventory before death drops, like a crafting table; server without the mod: cannot connect.
 
 ## Open questions (Lyphmeno)
 Answered on 2026-12-08 (DECISIONS.md). Remaining:

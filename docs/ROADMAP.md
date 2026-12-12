@@ -63,9 +63,10 @@ Each step ends with CI green on both loaders and an in-game check by Lyphmeno (I
 2. **Step 6 — Slot mods** (`compat/`): Trinkets Updated (both loaders) and Curios (NeoForge); Accessories when it moves to 26.x.
 3. **Step 7 — Upgrades** (SPEC.md §10, decisions of 2026-12-11 and 2026-12-12):
    - [x] **Compass slot** (2026-12-12, SPEC.md §15): tag `lyph_backpack:compasses`, third specialized slot, corner display (option: corner), switched off by right-click (`compass_off`), drawn on the front pocket; switchable slots generalized; GameTests (2), screenshots (Fabric). To check in game.
-   - **Crafting grid** (decided 2026-12-12): a 3×3 grid in the backpack screen, given by an upgrade item to craft (not always there, not in a slot).
-   - **Extra rows** (27 → 36 → 45 → 54, decided in principle): cost still open; the phantom membrane appeals but is tedious to get, and could serve another upgrade.
-   - **How upgrades are applied**: still open (lead: smithing table, like diamond → netherite). A proposal comes before any code.
+   - **How upgrades are applied** (decided 2026-12-12, SPEC.md §10): smithing table, leather template + backpack + material; tooltip lines like enchantments; permanent.
+   - **Crafting grid** (SPEC.md §16): first upgrade, smithing table with a crafting table. **In progress.**
+   - **Extra rows** (27 → 36 → 45 → 54, decided in principle): cost open again, materials easy to get.
+   - **Ender pocket** (liked 2026-12-12): open the ender chest from the backpack.
    - **Map slot** (liked, not decided): a small map view; a minimap is a big piece of work, to weigh.
 4. **Step 8 — Final visuals** (design by Lyphmeno and his partner), including possibly a dedicated look for a switched-off lantern (DECISIONS.md, 2026-12-11).
 5. **Step 9 — "Back" slot in the inventory screen**, without a slot mod (at the very end).

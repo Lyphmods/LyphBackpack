@@ -113,6 +113,16 @@ Lyphmeno's request (compass slot, corner display, on and off like the lantern); 
 - **Switch sound**: vanilla's `LODESTONE_COMPASS_LOCK`, pitch 0.8 when switched off. A proposal, to be confirmed by ear (handbook, STYLE.md).
 - **On the backpack**: the compass is drawn flat on the front pocket, the only free face (spyglass and lantern on the sides). Its needle is computed like an item frame's, from where the backpack is and the way the pocket faces (`ItemOwner` of our own). For the local player, the wearer is not passed as the holder: the game would apply to it the wobble it keeps for the compass in hand, shared with this one (consequence: on your own back, a recovery compass spins; others' backs and the corner display are right).
 
+## 2026-12-12 — How upgrades are applied (SPEC.md §10 and §16)
+Proposal sent to Lyphmeno (three options: smithing table, crafting table, anvil). His answers:
+- **Smithing table**, kept: template + backpack + material, like diamond → netherite.
+- **Leather is the upgrading resource**: the **backpack upgrade template** is made of leather. **Amethyst is kept for a later upgrade.**
+- **Costs must stay easy to get**: the materials proposed for the rows (rabbit hide, armadillo scute, shulker shell, phantom membrane) were found tedious; the cost of extra rows is open again.
+- **Ender pocket** (open the ender chest from the backpack): liked, added to the list of upgrades.
+- **Seeing a backpack's upgrades**: Lyphmeno asked between a menu and a display like enchantments. Agent's choice: **lines in the tooltip, like enchantments** (grey, under the name), before any visual on the backpack. Why: the vanilla model for "what this item has", seen everywhere an item is shown (inventory, creative, recipe viewers), no extra screen to maintain; the backpack screen already shows what an upgrade gives (the grid). Rejected: a dedicated menu, one more screen for a few lines of information. The look on the backpack comes with the final visuals (ROADMAP, step 8).
+- **Recipe type of our own**, `lyph_backpack:backpack_upgrade` (a smithing recipe: template, addition, upgrade name), rather than vanilla's `smithing_transform`: it refuses a backpack that already has the upgrade (vanilla's would take the materials for nothing) and keeps one marker component per upgrade, so upgrades add up. Still data-driven: a modpack changes the template or the material in JSON.
+- **Upgrades are permanent**, like netherite (proposal accepted by default; to revisit if Lyphmeno wants to take one off).
+
 ## Open
 - The mod's licence (provisionally "All Rights Reserved").
 - Gesture to sleep from the backpack (SPEC.md §5, proposed: N key).

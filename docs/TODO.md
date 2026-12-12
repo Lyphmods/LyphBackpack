@@ -5,8 +5,9 @@ Short view. The details are in [ROADMAP.md](ROADMAP.md), the expected behaviour 
 _Last updated: 2026-12-12._
 
 ## Priorities
-1. **Upgrade system**: proposal sent to Lyphmeno on 2026-12-12 (how upgrades are applied, list, costs, look); waiting for his choice, then the crafting grid first.
-2. **Step 5**: LyphSleepingBag compat (ROADMAP.md). Its `api` jar comes through the Lyph Maven repository (handbook, ENGINEERING.md): LyphSleepingBag's CI must publish it there first (not there on 2026-12-11). The sleeping bag will take a slot in the specialized slots panel.
+1. **Crafting grid upgrade** (SPEC.md §16): smithing table, leather template; in progress.
+2. **To decide (Lyphmeno)**: cost of the extra rows (easy materials), ender pocket's cost, whether upgrades can be taken off.
+3. **Step 5**: LyphSleepingBag compat (ROADMAP.md). Its `api` jar comes through the Lyph Maven repository (handbook, ENGINEERING.md): LyphSleepingBag's CI must publish it there first (not there on 2026-12-11). The sleeping bag will take a slot in the specialized slots panel.
 
 ## To check in game (Lyphmeno)
 - IN_GAME_TESTING.md, "Compass slot" and "The spyglass on the backpack" (2026-12-12), on both loaders.
