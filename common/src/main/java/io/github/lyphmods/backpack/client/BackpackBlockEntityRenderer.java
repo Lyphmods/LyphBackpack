@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
@@ -19,8 +20,9 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Draws the lantern hanging on a placed backpack (SPEC.md §14). The backpack itself is a plain
- * block model; only the lantern, which depends on the stored item, needs a renderer.
+ * Draws the lantern hanging on a placed backpack and its strapped spyglass (SPEC.md §13 and §14).
+ * The backpack itself is a plain block model; only what depends on the stored items needs a
+ * renderer.
  */
 public class BackpackBlockEntityRenderer implements BlockEntityRenderer<BackpackBlockEntity, BackpackBlockEntityRenderer.State> {
 	private final BlockModelResolver blockModelResolver;
@@ -44,13 +46,14 @@ public class BackpackBlockEntityRenderer implements BlockEntityRenderer<Backpack
 		if (lantern != null) {
 			LanternModels.resolve(blockModelResolver, state.lantern, lantern);
 		}
+		SpyglassModels.resolve(state.spyglass, backpack.attachments().getItem(BackpackAttachment.SPYGLASS.index()), backpack.getLevel());
 		BlockState block = backpack.getBlockState();
 		state.facing = block.hasProperty(BackpackBlock.FACING) ? block.getValue(BackpackBlock.FACING) : Direction.NORTH;
 	}
 
 	@Override
 	public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
-		if (!state.hasLantern) {
+		if (!state.hasLantern && state.spyglass.isEmpty()) {
 			return;
 		}
 		poseStack.pushPose();
@@ -58,13 +61,19 @@ public class BackpackBlockEntityRenderer implements BlockEntityRenderer<Backpack
 		poseStack.translate(0.5F, 0.0F, 0.5F);
 		poseStack.rotateDegrees(Axis.YP, -state.facing.toYRot() + 180.0F);
 		poseStack.translate(-0.5F, 0.0F, -0.5F);
-		LanternModels.submit(state.lantern, poseStack, collector, state.lightCoords, state.lanternLit, 0);
+		if (state.hasLantern) {
+			LanternModels.submit(state.lantern, poseStack, collector, state.lightCoords, state.lanternLit, 0);
+		}
+		if (!state.spyglass.isEmpty()) {
+			SpyglassModels.submit(state.spyglass, poseStack, collector, state.lightCoords, 0);
+		}
 		poseStack.popPose();
 	}
 
-	/** What the renderer needs from a placed backpack: its lantern, if any, and which way it faces. */
+	/** What the renderer needs from a placed backpack: its lantern and spyglass, if any, and which way it faces. */
 	public static class State extends BlockEntityRenderState {
 		final BlockModelRenderState lantern = new BlockModelRenderState();
+		final ItemStackRenderState spyglass = new ItemStackRenderState();
 		boolean hasLantern;
 		boolean lanternLit = true;
 		Direction facing = Direction.NORTH;

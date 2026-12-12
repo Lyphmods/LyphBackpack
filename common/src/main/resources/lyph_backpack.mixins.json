@@ -4,6 +4,7 @@
 	"package": "io.github.lyphmods.backpack.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"client": [
+		"AvatarRendererMixin",
 		"CameraMixin"
 	],
 	"injectors": {

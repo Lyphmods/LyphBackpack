@@ -2,6 +2,7 @@ package io.github.lyphmods.backpack.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.lyphmods.backpack.block.BackpackBlocks;
+import io.github.lyphmods.backpack.attachment.BackpackAttachment;
 import io.github.lyphmods.backpack.attachment.BackpackAttachments;
 import io.github.lyphmods.backpack.core.LanternSwing;
 import io.github.lyphmods.backpack.worn.WornBackpacks;
@@ -13,6 +14,7 @@ import net.minecraft.client.renderer.block.model.BlockDisplayContext;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
@@ -23,7 +25,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * Draws the worn backpack on the player's back (SPEC.md §3), using the placed backpack's block
  * model so both always look alike. Follows the body (crouching, swimming), sits a little further
  * out over a chestplate, and is not drawn on invisible players. A lantern in its specialized slot
- * hangs on the side and swings as its wearer moves (SPEC.md §14).
+ * hangs on the side and swings as its wearer moves (SPEC.md §14); a spyglass is strapped on the other
+ * side, except while its wearer zooms with it (SPEC.md §13, SpyglassAtEye).
  */
 public class BackpackLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
 	private static final BlockDisplayContext DISPLAY_CONTEXT = BlockDisplayContext.create();
@@ -73,6 +76,12 @@ public class BackpackLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
 			LanternModels.submit(lanternModel, poseStack, collector, lightCoords, BackpackAttachments.lanternLit(appearance),
 					(float) swing.backward() + walk * Mth.cos(step), (float) swing.left() + walk * 0.5F * Mth.sin(step),
 					state.outlineColor);
+		}
+		ItemStack spyglass = BackpackAttachments.get(appearance, BackpackAttachment.SPYGLASS);
+		if (!spyglass.isEmpty() && !WornBackpackRendering.isZooming(wearer)) {
+			ItemStackRenderState spyglassModel = new ItemStackRenderState();
+			SpyglassModels.resolve(spyglassModel, spyglass, wearer.level());
+			SpyglassModels.submit(spyglassModel, poseStack, collector, lightCoords, state.outlineColor);
 		}
 		poseStack.popPose();
 	}
