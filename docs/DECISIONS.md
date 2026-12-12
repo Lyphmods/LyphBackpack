@@ -92,6 +92,13 @@ Lyphmeno's requests: switch the lantern off without a new item, see from behind 
 - **Sounds**: vanilla's `CANDLE_EXTINGUISH` and `FLINTANDSTEEL_USE`. The click runs on both sides; `Level#playSound` with the clicking player excluded makes the client hear it at once and the server play it to the others (handbook, STYLE.md, "Sounds").
 - **Swinging**: a damped pendulum per axis in `core` (`LanternSwing`, pure Java, tested), driven by the change of the wearer's velocity in their own frame, so any frame rate gives the same motion; only 30% of a change is passed on, because players reach full speed in a few ticks (a true pendulum would fly up), and swings are capped at about 35°. A sway with each step (vanilla's arm-swing frequency) is added from the walk animation. Each client computes it from the positions it draws: nothing is synced, and every player in view swings. Teleports (portals included) are ignored.
 
+## 2026-12-12 — The spyglass on the backpack (SPEC.md §13)
+Lyphmeno's request, in game: see the stored spyglass, hidden while it is used, and in the hand while zooming.
+- **On the backpack**: the stored item's own model in its in-hand look (display context `NONE`: the 3D tube for the vanilla spyglass), upright against the left side, the lantern hanging on the right. Worn and placed. Another mod's spyglass keeps its look.
+- **While zooming**: it leaves the backpack and is **held to the eye, main arm raised**, exactly like a vanilla spyglass in use, in third person and for the players around. Done by filling the player's render state as vanilla does for a spyglass in use (`SPYGLASS` arm pose, `heldOnHead`), so vanilla's arm pose and hand layer draw it. First-person view is unchanged (no scope overlay, the hand stays as it is).
+- **Who zooms is synced**: a player attachment, `lyph_backpack:zooming`, synced to every tracking client and never saved, set by the server on `ZoomPayload` (`WornZoom`, formerly `ZoomSounds`, which keeps the same rules: a start only with a spyglass, once before each stop). The local player uses its own zoom state, without waiting for the server.
+- **Mixin** `AvatarRendererMixin` (both loaders): the arm pose is read before any layer runs, and neither loader has an event once a player's render state is extracted (COMPATIBILITY.md). Rejected: drawing the spyglass at the eye from our layer, which cannot raise the arm.
+
 ## Open
 - The mod's licence (provisionally "All Rights Reserved").
 - Gesture to sleep from the backpack (SPEC.md §5, proposed: N key).

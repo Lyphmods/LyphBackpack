@@ -53,6 +53,13 @@ Already seen in CI on Fabric (screenshots `zoom_off`, `zoom_on`, `placed_facing_
 - **With LambDynamicLights** (Fabric and NeoForge): at night, a player wearing a backpack with a lantern lights up their surroundings. Without this mod, the worn lantern gives no light (intended).
 - **Death**: the backpack drops with its spyglass and lantern; a backpack burnt in lava drops them.
 
+## The spyglass on the backpack (2026-12-12)
+Not seen in game yet. To check **on both loaders**:
+- **On the backpack**: with a spyglass and a lantern in its slots, third person (F5) from behind and in profile: the spyglass stands upright against one side, the lantern hangs on the other; neither goes through the backpack. Placed backpack: the spyglass shows on its side too.
+- **While zooming** (F5, hold C): the spyglass leaves the backpack and is held to the eye, main arm raised, like a vanilla spyglass; released, it goes back onto the backpack. With an item in the main hand (a sword): the spyglass takes its place at the eye during the zoom.
+- **Another player** (server with two clients) sees the same, arm raised and spyglass at the eye.
+- **First person**: unchanged, no spyglass in the hand.
+
 ## Lantern on and off, and swinging (2026-12-11)
 Already seen in CI on Fabric (screenshots `lantern_off_at_night`, `lantern_off_by_day`, `lantern_swinging_while_walking`). To check **on both loaders**:
 - **Switching**: in the backpack screen, right-click the lantern with nothing in the cursor: it stays in its slot, gets dimmed there, and the blown-out candle sound plays; right-click again: flint and steel, back to normal. A left click still takes it out. Taking it out and putting a lantern back: it comes in lit.

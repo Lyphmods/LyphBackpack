@@ -108,7 +108,10 @@ Lyphmeno's decision (handbook, BRAND.md): the zoom exists only while a spyglass 
   - death: the zoom stops; with keepInventory, it comes back on the next press;
   - **vanilla spyglass held in hand and used**: it keeps its vanilla behaviour (overlay, ×10 zoom) and our zoom is suspended while it is scoping, so the two never stack;
   - third-person view: the zoom works too (it narrows the camera);
+  - other players: they see the spyglass at the zoomer's eye (below);
   - server or client without the mod: cannot connect (the mod adds an item and a block, it must be on both sides). The zoom itself is client-side; only its start and end are sent to the server, for the sounds (see "No scope overlay").
+
+- **Visible** (Lyphmeno, 2026-12-12): the spyglass is strapped upright against the left side of the backpack, worn or placed, with its own in-hand model (another mod's spyglass keeps its look). **While zooming** it leaves the backpack and is held to the eye, main arm raised, like a vanilla spyglass in use: seen in third person and by the players around. In first person, nothing changes (the hand stays as it is).
 
 ## 14. Lantern slot (2026-12-11)
 - Accepts lanterns: lantern, soul lantern, the eight copper lanterns, and other mods' lanterns through the tag `lyph_backpack:lanterns` (which includes `#c:lanterns` if it exists).
