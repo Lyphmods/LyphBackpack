@@ -25,7 +25,7 @@
 | `fabricApi.configureTests`, `net.fabricmc.fabric.api.gametest.v1.GameTest`, `GameTestHelper#makeMockServerPlayerInLevel` (deprecated, to replace if it disappears) | fabric (tests) | `PlacedBackpackGameTest` | GameTests |
 | Fabric `AttachmentRegistry` (`persistent`, `copyOnDeath`, `syncWith`) / NeoForge `AttachmentType.builder` (`serialize`, `copyOnDeath`, `sync`) | fabric / neoforge | `*WornBackpackStorage` | Worn backpack |
 | Fabric `PayloadTypeRegistry.serverboundPlay`, `ServerPlayNetworking`, `ClientPlayNetworking` / NeoForge `RegisterPayloadHandlersEvent`, `ClientPacketDistributor` | fabric / neoforge | entry points | Backpack key, start and end of the zoom (sounds) |
-| `Level#playSound(Entity, double, double, double, SoundEvent, SoundSource, float, float)` (excludes the given entity) | common `worn/ZoomSounds` | server | Zoom sounds for the other players |
+| `Level#playSound(Entity, double, double, double, SoundEvent, SoundSource, float, float)` (excludes the given entity) | common `worn/WornZoom` | server | Zoom sounds for the other players |
 | `KeyMapping` (`Category`, `InputConstants.Type.KEYBOARD`), `Minecraft#gui.screen()` | common (client) | `BackpackKeys` | B key (in 26.x, the open screen is read through `gui.screen()`) |
 | Fabric `KeyMappingHelper`, `ClientTickEvents` / NeoForge `RegisterKeyMappingsEvent`, `ClientTickEvent.Post` | fabric / neoforge | client entry points | B key |
 | Fabric `ServerLivingEntityEvents.AFTER_DEATH` / NeoForge `LivingDropsEvent`; `GameRules.KEEP_INVENTORY` | fabric / neoforge / common | `WornBackpackActions#takeDeathDrop` | Death |

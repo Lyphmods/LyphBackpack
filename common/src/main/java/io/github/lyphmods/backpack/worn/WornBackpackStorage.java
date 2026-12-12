@@ -20,4 +20,13 @@ public interface WornBackpackStorage {
 	 * tracking the player (SPEC.md §3). {@link ItemStack#EMPTY} when nothing is worn.
 	 */
 	ItemStack appearance(Player player);
+
+	/**
+	 * Whether the player is looking through the worn backpack's spyglass (SPEC.md §13): synced to
+	 * every client tracking the player, never saved.
+	 */
+	boolean isZooming(Player player);
+
+	/** Server side only, through {@link WornZoom}. */
+	void setZooming(Player player, boolean zooming);
 }

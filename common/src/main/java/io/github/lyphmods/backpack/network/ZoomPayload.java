@@ -8,7 +8,8 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
 /**
  * Client to server: the spyglass zoom started or stopped. The zoom itself stays client-side; this
- * only lets the server play the spyglass sounds to the players around (SPEC.md §13, ZoomSounds).
+ * lets the server play the spyglass sounds to the players around and show them the spyglass at the
+ * eye (SPEC.md §13, WornZoom).
  */
 public record ZoomPayload(boolean zooming) implements CustomPacketPayload {
 	public static final Type<ZoomPayload> TYPE = new Type<>(LyphBackpack.id("zoom"));

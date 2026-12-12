@@ -39,7 +39,7 @@ neoforge/      NeoForge entry point, NeoForge implementations of platform/
 | `worn.WornBackpacks` | common | Single access point to the worn backpack (and, later, to slot mods) |
 | `worn.WornBackpackActions` | common | Put on, open, take off, death; applied server-side |
 | `worn.WornBackpackContainer` | common | Contents of the worn backpack while its screen is open, written on every change |
-| `worn.ZoomSounds` | common | Server side of the zoom sounds: plays the spyglass sounds to the other players |
+| `worn.WornZoom` | common | Server side of the zoom sounds: plays the spyglass sounds to the other players |
 | `network.BackpackKeyPayload` | common | Client → server message "backpack key pressed" |
 | `network.ZoomPayload` | common | Client → server message "zoom started / stopped" (sounds only) |
 | `client.BackpackKeys` | common (client) | B and C keys; B sent every client tick if no screen is open |

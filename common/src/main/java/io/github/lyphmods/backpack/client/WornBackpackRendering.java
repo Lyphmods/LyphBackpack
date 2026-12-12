@@ -1,5 +1,6 @@
 package io.github.lyphmods.backpack.client;
 
+import io.github.lyphmods.backpack.client.zoom.SpyglassZoom;
 import io.github.lyphmods.backpack.worn.WornBackpacks;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
@@ -28,6 +29,14 @@ public final class WornBackpackRendering {
 			return player;
 		}
 		return null;
+	}
+
+	/**
+	 * Whether this player looks through their backpack's spyglass: known at once for the local
+	 * player, synced by the server for the others.
+	 */
+	public static boolean isZooming(Player player) {
+		return player == Minecraft.getInstance().player ? SpyglassZoom.isZooming() : WornBackpacks.isZooming(player);
 	}
 
 	/** The cape would go through the backpack: hidden while one is worn (SPEC.md §3). */

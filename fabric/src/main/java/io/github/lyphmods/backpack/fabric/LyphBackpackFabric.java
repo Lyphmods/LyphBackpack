@@ -7,7 +7,7 @@ import io.github.lyphmods.backpack.inventory.BackpackMenus;
 import io.github.lyphmods.backpack.item.BackpackItems;
 import io.github.lyphmods.backpack.network.BackpackKeyPayload;
 import io.github.lyphmods.backpack.network.ZoomPayload;
-import io.github.lyphmods.backpack.worn.ZoomSounds;
+import io.github.lyphmods.backpack.worn.WornZoom;
 import io.github.lyphmods.backpack.worn.WornBackpackActions;
 import io.github.lyphmods.backpack.worn.WornBackpacks;
 import net.fabricmc.api.ModInitializer;
@@ -39,7 +39,7 @@ public final class LyphBackpackFabric implements ModInitializer {
 		PayloadTypeRegistry.serverboundPlay().register(BackpackKeyPayload.TYPE, BackpackKeyPayload.STREAM_CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(BackpackKeyPayload.TYPE, (payload, context) -> WornBackpackActions.onKey(context.player()));
 		PayloadTypeRegistry.serverboundPlay().register(ZoomPayload.TYPE, ZoomPayload.STREAM_CODEC);
-		ServerPlayNetworking.registerGlobalReceiver(ZoomPayload.TYPE, (payload, context) -> ZoomSounds.onZoom(context.player(), payload.zooming()));
+		ServerPlayNetworking.registerGlobalReceiver(ZoomPayload.TYPE, (payload, context) -> WornZoom.onZoom(context.player(), payload.zooming()));
 		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
 			if (entity instanceof ServerPlayer player) {
 				ItemEntity drop = WornBackpackActions.takeDeathDrop(player);

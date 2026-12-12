@@ -35,6 +35,14 @@ public final class WornBackpacks {
 		return storage.appearance(player);
 	}
 
+	public static boolean isZooming(Player player) {
+		return storage.isZooming(player);
+	}
+
+	public static void setZooming(Player player, boolean zooming) {
+		storage.setZooming(player, zooming);
+	}
+
 	/** The look of a backpack without its contents: what is synced to other players. */
 	public static ItemStack appearanceOf(ItemStack backpack) {
 		if (backpack.isEmpty()) {
