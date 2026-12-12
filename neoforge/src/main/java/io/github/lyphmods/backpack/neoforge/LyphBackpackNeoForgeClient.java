@@ -6,6 +6,7 @@ import io.github.lyphmods.backpack.client.BackpackBlockEntityRenderer;
 import io.github.lyphmods.backpack.client.BackpackKeys;
 import io.github.lyphmods.backpack.client.BackpackLayer;
 import io.github.lyphmods.backpack.client.CompassHud;
+import io.github.lyphmods.backpack.client.SpyglassAtEye;
 import io.github.lyphmods.backpack.client.WornBackpackRendering;
 import io.github.lyphmods.backpack.client.zoom.SpyglassZoom;
 import io.github.lyphmods.backpack.core.ZoomMath;
@@ -17,6 +18,7 @@ import net.minecraft.client.entity.ClientAvatarEntity;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.world.entity.Avatar;
+import net.minecraft.world.entity.player.Player;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -41,7 +43,7 @@ public final class LyphBackpackNeoForgeClient {
 		modBus.addListener(LyphBackpackNeoForgeClient::addLayers);
 		modBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
 				event.registerBlockEntityRenderer(BackpackBlocks.blockEntityType(), BackpackBlockEntityRenderer::new));
-		modBus.addListener(LyphBackpackNeoForgeClient::hideCapes);
+		modBus.addListener(LyphBackpackNeoForgeClient::adjustPlayerRenderStates);
 		modBus.addListener((RegisterGuiLayersEvent event) ->
 				event.registerAboveAll(LyphBackpack.id("compass"), (graphics, deltaTracker) -> CompassHud.extract(graphics)));
 		NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) ->
@@ -83,12 +85,16 @@ public final class LyphBackpackNeoForgeClient {
 		}
 	}
 
-	private static void hideCapes(RegisterRenderStateModifiersEvent event) {
+	/** Cape hidden under the backpack; spyglass at the eye while zooming (Fabric: AvatarRendererMixin). */
+	private static void adjustPlayerRenderStates(RegisterRenderStateModifiersEvent event) {
 		event.registerAvatarEntityModifier(new AvatarRenderStateModifier() {
 			@Override
 			public <T extends Avatar & ClientAvatarEntity> void accept(T avatar, AvatarRenderState state) {
 				if (WornBackpackRendering.hidesCape(state)) {
 					state.showCape = false;
+				}
+				if (avatar instanceof Player player) {
+					SpyglassAtEye.apply(player, state);
 				}
 			}
 		});

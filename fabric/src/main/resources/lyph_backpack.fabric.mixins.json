@@ -4,6 +4,7 @@
 	"package": "io.github.lyphmods.backpack.fabric.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"client": [
+		"AvatarRendererMixin",
 		"MouseHandlerMixin"
 	],
 	"injectors": {

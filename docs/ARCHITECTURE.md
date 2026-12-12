@@ -39,25 +39,29 @@ neoforge/      NeoForge entry point, NeoForge implementations of platform/
 | `worn.WornBackpacks` | common | Single access point to the worn backpack (and, later, to slot mods) |
 | `worn.WornBackpackActions` | common | Put on, open, take off, death; applied server-side |
 | `worn.WornBackpackContainer` | common | Contents of the worn backpack while its screen is open, written on every change |
-| `worn.WornZoom` | common | Server side of the zoom sounds: plays the spyglass sounds to the other players |
+| `worn.WornZoom` | common | Server side of the zoom: records who zooms (synced attachment `zooming`) and plays the spyglass sounds to the other players |
 | `network.BackpackKeyPayload` | common | Client → server message "backpack key pressed" |
-| `network.ZoomPayload` | common | Client → server message "zoom started / stopped" (sounds only) |
+| `network.ZoomPayload` | common | Client → server message "zoom started / stopped" (sounds, spyglass at the eye for others) |
 | `client.BackpackKeys` | common (client) | B and C keys; B sent every client tick if no screen is open |
 | `FabricWornBackpackStorage` / `NeoForgeWornBackpackStorage` | fabric / neoforge | Each loader's data attachments |
 | `client.BackpackLayer` | common (client) | The backpack drawn on the back (block model), chestplate, invisibility |
 | `client.WornBackpackRendering` | common (client) | Appearance of a shown player's worn backpack, found by its id; cape hidden |
-| `BackpackConfig` | common | LyphBackpack's options in LyphCore (zoom) |
-| `attachment.BackpackAttachment` | common | The kinds of specialized slots (spyglass, lantern) and their tag |
-| `attachment.BackpackAttachments` | common | `lyph_backpack:attachments` component, reading, a lantern's light |
-| `attachment.AttachmentSlot`, `attachment.AttachmentContainer` | common | Specialized slot of the screen; slot contents and the lantern's on/off state while the screen is open |
+| `BackpackConfig`, `HudCorner` | common | LyphBackpack's options in LyphCore (zoom, compass corner) |
+| `attachment.BackpackAttachment` | common | The kinds of specialized slots (spyglass, lantern, compass), their tag, and whether they can be switched off |
+| `attachment.BackpackAttachments` | common | `lyph_backpack:attachments` component and the switched-off markers, reading, a lantern's light |
+| `attachment.AttachmentSlot`, `attachment.AttachmentContainer` | common | Specialized slot of the screen; slot contents and what is switched off while the screen is open |
 | `core.ZoomMath` | common (pure Java) | Zoom maths: limits, wheel, transition, sensitivity |
 | `core.LanternSwing` | common (pure Java) | The worn lantern's pendulum: swing angles from the wearer's velocity changes |
 | `client.LanternSwings` | common (client) | One `LanternSwing` per player in view, fed with the positions drawn each frame |
 | `client.zoom.SpyglassZoom` | common (client) | Zoom state, called by the field of view, mouse and wheel hooks |
 | `client.LanternModels` | common (client) | Lantern drawn on the side of the backpack (worn and placed) |
-| `client.BackpackBlockEntityRenderer` | common (client) | Lantern of the placed backpack |
+| `client.SpyglassModels` | common (client) | Spyglass strapped on the side of the backpack (worn and placed) |
+| `client.SpyglassAtEye` | common (client) | A zooming player's arm raised with the spyglass at the eye (render state, like a vanilla spyglass in use) |
+| `client.CompassHud` | common (client) | Compass of the worn backpack drawn in a corner of the screen (HUD element on each loader) |
+| `client.BackpackBlockEntityRenderer` | common (client) | Lantern and spyglass of the placed backpack |
 | `mixin.CameraMixin` | common (client, both loaders) | Zoomed field of view |
 | `fabric.mixin.MouseHandlerMixin` | fabric (client) | Wheel and sensitivity during the zoom (NeoForge: events) |
+| `fabric.mixin.AvatarRendererMixin` | fabric (client) | Spyglass at the eye while zooming (NeoForge: render state modifier) |
 | `compat.dynamiclights.*` | common (client) | LambDynamicLights compat: light of the worn lantern |
 | `PlacedBackpackGameTest`, `WornBackpackGameTest`, `AttachmentGameTest` | fabric (gametest) | GameTests of the placed backpack, the worn backpack and the specialized slots |
 | `BackpackScreenshotClientGameTest` | fabric (gametest) | Client test: screenshots of the worn and placed backpack (`screenshots.yml`) |

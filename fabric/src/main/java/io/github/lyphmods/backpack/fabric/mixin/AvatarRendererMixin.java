@@ -1,4 +1,4 @@
-package io.github.lyphmods.backpack.mixin;
+package io.github.lyphmods.backpack.fabric.mixin;
 
 import io.github.lyphmods.backpack.client.SpyglassAtEye;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
@@ -12,9 +12,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * Raises the arm and puts the spyglass at the eye of a player zooming with their backpack
- * (SPEC.md §13, SpyglassAtEye). A mixin on both loaders: the arm pose is read from the render state
- * before any layer runs, and neither Fabric nor NeoForge has an event once a player's render state
- * is extracted (COMPATIBILITY.md).
+ * (SPEC.md §13, SpyglassAtEye). The arm pose is read from the render state before any layer runs,
+ * and Fabric has no event once a player's render state is extracted (NeoForge: a render state
+ * modifier, COMPATIBILITY.md).
  */
 @Mixin(AvatarRenderer.class)
 abstract class AvatarRendererMixin {

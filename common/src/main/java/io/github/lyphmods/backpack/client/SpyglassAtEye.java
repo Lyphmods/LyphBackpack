@@ -24,7 +24,7 @@ public final class SpyglassAtEye {
 	private SpyglassAtEye() {
 	}
 
-	/** Called once the player's render state is extracted. */
+	/** Called once the player's render state is extracted (Fabric: AvatarRendererMixin; NeoForge: a render state modifier). */
 	public static void apply(Player player, AvatarRenderState state) {
 		if (!WornBackpackRendering.isZooming(player)) {
 			return;
