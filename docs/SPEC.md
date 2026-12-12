@@ -79,6 +79,11 @@ Without LyphSleepingBag: no slot, no rendering, no key, no recipe, and no API cl
 ## 10. Upgrades (later)
 - No iron, diamond, netherite tiers: a theme of its own (amethyst?), to be decided with the design.
 - Technically: each level adds a row (27 → 36 → 45 → 54). An upgraded backpack keeps its contents.
+- **Decided on 2026-12-12** (DECISIONS.md):
+  - **Crafting grid**: a 3×3 grid in the backpack screen, given by an **upgrade item** to craft. A backpack only has it once upgraded; it doesn't take a specialized slot.
+  - **Compass**: a specialized slot (§15), not an upgrade.
+  - **Extra rows**: cost still open (the phantom membrane appeals, but is tedious to get and could serve another upgrade).
+  - **How an upgrade is applied**: still open (lead: the smithing table, like diamond → netherite).
 
 ## 11. Out of scope (for now)
 Filters, automatic pickup, built-in tools, fluid tanks, colours of the backpack itself: none of this without an explicit decision.

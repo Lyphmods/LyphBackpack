@@ -99,6 +99,13 @@ Lyphmeno's request, in game: see the stored spyglass, hidden while it is used, a
 - **Who zooms is synced**: a player attachment, `lyph_backpack:zooming`, synced to every tracking client and never saved, set by the server on `ZoomPayload` (`WornZoom`, formerly `ZoomSounds`, which keeps the same rules: a start only with a spyglass, once before each stop). The local player uses its own zoom state, without waiting for the server.
 - **Mixin** `AvatarRendererMixin` (both loaders): the arm pose is read before any layer runs, and neither loader has an event once a player's render state is extracted (COMPATIBILITY.md). Rejected: drawing the spyglass at the eye from our layer, which cannot raise the arm.
 
+## 2026-12-12 — Upgrades: crafting grid, compass, extra rows (SPEC.md §10 and §15)
+Lyphmeno's decisions:
+- **3×3 crafting grid in the backpack screen**: given by an **upgrade item** to craft. Not always there, and not stored in a specialized slot: once applied, the backpack has it.
+- **Compass**: one more **specialized slot**, on the model of the spyglass and the lantern. With a compass in the worn backpack, a small animated compass shows in a corner of the screen and points to its target, like the one held in hand. Switched on and off like the lantern (right-click on the slot, sound heard by everyone).
+- **Extra rows**: the cost is still open. The phantom membrane appeals (almost useless in vanilla) but is tedious to get; it could serve another upgrade instead.
+- **How upgrades are applied**: still open. Lead: the smithing table, like diamond → netherite.
+
 ## Open
 - The mod's licence (provisionally "All Rights Reserved").
 - Gesture to sleep from the backpack (SPEC.md §5, proposed: N key).

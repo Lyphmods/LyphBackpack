@@ -56,10 +56,12 @@ Each step ends with CI green on both loaders and an in-game check by Lyphmeno (I
    - **The `api` jar** comes through the Lyph Maven repository (`Lyphmods/maven`, handbook, 2026-12-10), like LyphCore, as soon as LyphSleepingBag publishes it there.
    - To check: a recipe with both loaders' conditions (`fabric:load_conditions` and `neoforge:conditions`) in the same JSON in `common/`.
 2. **Step 6 — Slot mods** (`compat/`): Trinkets Updated (both loaders) and Curios (NeoForge); Accessories when it moves to 26.x.
-3. **Step 7 — Upgrades** (SPEC.md §10, decisions of 2026-12-11):
-   - **Crafting grid** in the backpack screen (decided).
-   - **Extra rows** (27 → 36 → 45 → 54, decided in principle): the cost and the way to apply an upgrade are still open; Lyphmeno wants something different from the usual ore-based recipes.
-   - **Compass and map slots** (liked): a compass in its slot gives its indicator without holding it, modded compasses included (through a tag); a map in its slot could give a small map view (a minimap is a big piece of work, to weigh).
+3. **Step 7 — Upgrades** (SPEC.md §10, decisions of 2026-12-11 and 2026-12-12):
+   - **Compass slot** (decided 2026-12-12, SPEC.md §15): a specialized slot; a small animated compass in a corner of the screen, switched on and off like the lantern. **In progress.**
+   - **Crafting grid** (decided 2026-12-12): a 3×3 grid in the backpack screen, given by an upgrade item to craft (not always there, not in a slot).
+   - **Extra rows** (27 → 36 → 45 → 54, decided in principle): cost still open; the phantom membrane appeals but is tedious to get, and could serve another upgrade.
+   - **How upgrades are applied**: still open (lead: smithing table, like diamond → netherite). A proposal comes before any code.
+   - **Map slot** (liked, not decided): a small map view; a minimap is a big piece of work, to weigh.
 4. **Step 8 — Final visuals** (design by Lyphmeno and his partner), including possibly a dedicated look for a switched-off lantern (DECISIONS.md, 2026-12-11).
 5. **Step 9 — "Back" slot in the inventory screen**, without a slot mod (at the very end).
 
