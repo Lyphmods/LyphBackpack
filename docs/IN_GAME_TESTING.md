@@ -54,8 +54,17 @@ Already seen in CI on Fabric (screenshots `zoom_off`, `zoom_on`, `placed_facing_
 - **With LambDynamicLights** (Fabric and NeoForge): at night, a player wearing a backpack with a lantern lights up their surroundings. Without this mod, the worn lantern gives no light (intended).
 - **Death**: the backpack drops with its spyglass and lantern; a backpack burnt in lava drops them.
 
+## Upgrades: the crafting grid (2026-12-12)
+Seen in a screenshot on Fabric (`crafting_grid_in_the_backpack_screen`). To check **on both loaders**:
+- **Template**: crafting table, four leather around a string → "Backpack Upgrade" (placeholder texture). Its tooltip says "Applies to: Backpacks", "Ingredients: Crafting Table". In the creative menu, after the backpack.
+- **Smithing table**: template + backpack + crafting table → the same backpack, contents and slots kept, tooltip line "Crafting Grid" (grey). The empty base slot shows a backpack ghost icon. Again with the upgraded backpack: no result, nothing taken. Recipe viewers (if installed) show the recipe.
+- **Screen** (worn, then placed): a panel on the left with a 3×3 grid, an arrow and the result. Vanilla recipes work (log → planks, sticks, a chest); shift-click on the result crafts as much as fits into the inventory. Without the upgrade: no panel.
+- **Closing** with items left in the grid: they go back to the inventory (inventory full: at the player's feet). Nothing ends up in the backpack.
+- **Taken off or broken while crafting**: the screen closes, the grid goes back to the inventory. Two players on a placed backpack: each has their own grid.
+- **Persistence**: the upgrade stays after placing and breaking the backpack, after death, after reloading the world.
+
 ## Compass slot (2026-12-12)
-Already seen in CI-like screenshots on Fabric (`compass_in_the_corner`, `compass_and_spyglass_on_the_back`, `compass_and_spyglass_on_placed_backpacks`). To check **on both loaders**:
+**Validated on Fabric on 2026-12-12** (Lyphmeno: "la boussole fonctionne"): the slot and the corner display. Edge cases below still to go through. Already seen in screenshots on Fabric (`compass_in_the_corner`, `compass_and_spyglass_on_the_back`, `compass_and_spyglass_on_placed_backpacks`). To check **on both loaders**:
 - **Screen**: a third slot under the lantern, with a round ghost icon. It takes a compass, a lodestone compass, a recovery compass; it refuses a clock. Shift-click puts a compass into it.
 - **Corner display**: worn backpack with a compass: a small compass at the top left; its needle turns as you turn, like the compass in the hotbar. Lodestone compass: points to its lodestone. Recovery compass: points to your last death point. In the Nether or the End: the needle spins.
 - **Hidden**: with F1, with F3, in spectator mode; backpack taken off or placed: it disappears at once; put back on: it comes back.

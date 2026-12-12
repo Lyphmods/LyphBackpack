@@ -53,3 +53,7 @@
 | `new MenuType<>(…, FeatureFlags.VANILLA_SET)` | fabric, neoforge | loader entry points | Constructor private in vanilla, opened by both loaders |
 | `MenuScreens.register` / `RegisterMenuScreensEvent` | fabric / neoforge | client entry points | Backpack screen |
 | `CreativeModeTabEvents` / `BuildCreativeModeTabContentsEvent` | fabric / neoforge | entry points | Creative tab |
+| `SimpleSmithingRecipe`, `SmithingRecipeInput`, `RecipeSerializer(MapCodec, StreamCodec)`, `PlacementInfo`, `Registries.RECIPE_SERIALIZER` | common, fabric, neoforge | `BackpackUpgradeRecipe`, entry points | Upgrade recipe at the smithing table |
+| `SmithingTemplateItem` (public constructor: tooltip texts, ghost icons) | common | `BackpackItems` | Upgrade template |
+| `Item#appendHoverText` (with `TooltipDisplay`) | common | `BackpackItem` | Upgrade lines in the tooltip |
+| `TransientCraftingContainer`, `ResultContainer`, `ResultSlot`, `RecipeCraftingHolder#setRecipeUsed`, `ClientboundContainerSetSlotPacket`, `AbstractContainerMenu#clearContainer`, `Slot#isActive` | common | `BackpackMenu` | Crafting grid, done like vanilla's `CraftingMenu#slotChangedCraftingGrid` (protected there) |

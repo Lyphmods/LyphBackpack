@@ -123,6 +123,12 @@ Proposal sent to Lyphmeno (three options: smithing table, crafting table, anvil)
 - **Recipe type of our own**, `lyph_backpack:backpack_upgrade` (a smithing recipe: template, addition, upgrade name), rather than vanilla's `smithing_transform`: it refuses a backpack that already has the upgrade (vanilla's would take the materials for nothing) and keeps one marker component per upgrade, so upgrades add up. Still data-driven: a modpack changes the template or the material in JSON.
 - **Upgrades are permanent**, like netherite (proposal accepted by default; to revisit if Lyphmeno wants to take one off).
 
+## 2026-12-12 — The crafting grid in the backpack screen (SPEC.md §16)
+- **Its slots come after the player's** and always exist, active only with the upgrade (a data slot tells the client). Why: the existing slot numbers (grid, specialized slots, inventory) don't move, for other mods (sorting, recipe viewers) and our own code; one menu type for both cases.
+- **Nothing stored**: a transient grid emptied into the inventory on close, like a crafting table. Why: no duplication when the worn backpack is swapped or the placed one broken during crafting; each player at a placed backpack has their own grid.
+- **No recipe book for now**: the menu is not a `RecipeBookMenu`. Why: it would bring the recipe book button and its placement logic into a screen whose final look comes with step 8; recipe viewers (JEI, REI, EMI) can still fill the grid later through their own compat. To revisit if Lyphmeno wants it.
+- **Template texture and recipe** (four leather around a string) are placeholders until the final visuals.
+
 ## Open
 - The mod's licence (provisionally "All Rights Reserved").
 - Gesture to sleep from the backpack (SPEC.md §5, proposed: N key).
