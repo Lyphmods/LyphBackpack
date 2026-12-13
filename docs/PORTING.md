@@ -54,8 +54,10 @@
 | `MenuScreens.register` / `RegisterMenuScreensEvent` | fabric / neoforge | client entry points | Backpack screen |
 | `CreativeModeTabEvents` / `BuildCreativeModeTabContentsEvent` | fabric / neoforge | entry points | Creative tab |
 | `SimpleSmithingRecipe`, `SmithingRecipeInput`, `RecipeSerializer(MapCodec, StreamCodec)`, `PlacementInfo`, `Registries.RECIPE_SERIALIZER` | common, fabric, neoforge | `BackpackUpgradeRecipe`, entry points | Upgrade recipe at the smithing table |
-| `MenuType` per size, `AbstractContainerMenu#clickMenuButton`, `MultiPlayerGameMode#handleInventoryButtonClick` | common | `BackpackMenus`, `BackpackMenu`, `BackpackScreen` | Extra rows; ender pocket button |
-| `PlayerEnderChestContainer#setActiveChest`, `ChestMenu.threeRows`, `SoundEvents.ENDER_CHEST_OPEN`, `enchantment.level.N` keys | common | `BackpackMenu`, `BackpackUpgrade` | Ender pocket; upgrade levels in the tooltip |
+| `MenuType` per size, `AbstractContainerMenu#clickMenuButton`, `MultiPlayerGameMode#handleInventoryButtonClick` | common | `BackpackMenus`, `BackpackMenu`, `BackpackScreen` | Extra rows; tabs |
+| `Player#getEnderChestInventory`, `SoundEvents.ENDER_CHEST_OPEN`/`CLOSE`, `enchantment.level.N` keys | common | `BackpackMenu`, `BackpackUpgrade` | Ender chest tab; upgrade levels in the tooltip |
+| Sprites `recipe_book/tab`, `recipe_book/tab_selected`; `GuiGraphicsExtractor#blitSprite`, `#text`, `#setTooltipForNextFrame`; `MouseButtonEvent` | common (client) | `BackpackScreen` | Side tabs |
+| `Minecraft#hasShiftDown`, `TextColor.fromRgb` | fabric, neoforge (client); common | client entry points, `UpgradeTooltip` | Tooltip details on Shift; colours |
 | `SmithingTemplateItem` (public constructor: tooltip texts, ghost icons) | common | `BackpackItems` | Upgrade template |
 | `Item#appendHoverText` (with `TooltipDisplay`) | common | `BackpackItem` | Upgrade lines in the tooltip |
 | `TransientCraftingContainer`, `ResultContainer`, `ResultSlot`, `RecipeCraftingHolder#setRecipeUsed`, `ClientboundContainerSetSlotPacket`, `AbstractContainerMenu#clearContainer`, `Slot#isActive` | common | `BackpackMenu` | Crafting grid, done like vanilla's `CraftingMenu#slotChangedCraftingGrid` (protected there) |

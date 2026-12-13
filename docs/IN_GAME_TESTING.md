@@ -67,8 +67,11 @@ Seen in a screenshot on Fabric (`crafting_grid_in_the_backpack_screen`). To chec
 Seen in a screenshot on Fabric (`all_upgrades_seven_rows`). To check **on both loaders**:
 - **Extra rows**: smithing table, template + backpack + chest, four times: tooltip "Extra Rows I" to "IV", the screen grows by a row each time (27 → 63 slots); a fifth chest gives nothing. Contents stay in place. The screen fits at your usual GUI scale (try a smaller window too).
 - **Rows follow the backpack**: fill the last row, then wear it, place it, pick it up, break it, die with it: nothing lost. A hopper under a placed 7-row backpack empties every row.
-- **Ender pocket**: template + backpack + ender chest. In the screen, an ender chest button under the specialized slots; hovered: "Open the ender chest"; click: your ender chest opens (its sound heard by a second player), the backpack screen closes. With an item on the cursor: nothing happens. On a placed backpack, a second player clicking opens **their own** ender chest.
-- **All together**: crafting grid on the left, specialized slots and ender button on the right, 7 rows: nothing overlaps.
+- **Ender pocket** (tabs, 2026-12-13, screenshot `ender_tab`): template + backpack + ender chest. Two tabs on the left, under the crafting panel (backpack, ender chest); the ender chest tab shows your ender chest in the same window, title "Ender Chest", sound heard by a second player; shift-click moves between inventory and ender chest; back to the backpack tab: everything is there. On a placed backpack, a second player sees **their own** ender chest.
+- **Crafting tab** (screenshot `crafting_grid_hidden`): the crafting table tab on the left hides the panel and shows it again; the choice stays when reopening the backpack; items left in a hidden grid come back to the inventory on close.
+- **Tooltip** (screenshots `upgrade_tooltip`, `upgrade_tooltip_details`): slots used, upgrades in colour, "Hold Shift for details", with Shift the italic lines. Switch the game to French: everything in French.
+- **All together**: crafting grid on the left, specialized slots on the right, 7 rows, tabs: nothing overlaps, at your usual GUI scale and in a small window.
+- 2026-12-13, Lyphmeno on Fabric: the crafting grid works; the screen was "not pretty, not practical" (tabs added since); the old ender button did not open for him (not reproduced in the client test; replaced by the tab).
 
 ## Compass slot (2026-12-12)
 **Validated on Fabric on 2026-12-12** (Lyphmeno: "la boussole fonctionne"): the slot and the corner display. Edge cases below still to go through. Already seen in screenshots on Fabric (`compass_in_the_corner`, `compass_and_spyglass_on_the_back`, `compass_and_spyglass_on_placed_backpacks`). To check **on both loaders**:

@@ -84,7 +84,7 @@ Without LyphSleepingBag: no slot, no rendering, no key, no recipe, and no API cl
   - **Compass**: a specialized slot (§15), not an upgrade.
   - **Extra rows**: a chest per row, four times (§17).
   - **How an upgrade is applied** (decided 2026-12-12): at the **smithing table**: backpack upgrade template (made of leather) + backpack + the upgrade's material. The backpack keeps its contents, its slots and its other upgrades. A backpack that already has the upgrade is refused (nothing is consumed). Upgrades are permanent.
-  - **Seeing upgrades**: one grey line per upgrade in the backpack's tooltip, like enchantments.
+  - **Tooltip** (2026-12-13): "27/63 slots used" in grey, then one line per upgrade: a small brown mark, its name in its own muted colour (crafting grid leather gold, extra rows sky blue with its level, ender pocket ender purple); "Hold Shift for details" in dark grey italics, and with Shift a short dark grey italic line under each upgrade. English first, French when the game is in French.
   - **Upgrades**: crafting grid (§16), extra rows (§17), ender pocket (§18); amethyst kept for a later one. Costs provisional, to adjust after playing (Lyphmeno, 2026-12-12).
 
 ## 11. Out of scope (for now)
@@ -155,8 +155,10 @@ Lyphmeno's decision (DECISIONS.md, 2026-12-12): a third specialized slot, on the
 ## 16. Crafting grid upgrade (2026-12-12)
 - **Template**: "Backpack Upgrade Template", crafted from leather (provisional recipe: four leather around a string; placeholder texture until the final visuals).
 - **Applying it**: smithing table, template + backpack + **crafting table**. The result is the same backpack, contents, slots and switched-off states kept, plus the upgrade. Refused if the backpack already has it.
-- **Tooltip**: "Crafting Grid" in grey under the name.
+- **Tooltip**: "Crafting Grid" (see §10).
 - **In the backpack screen** (worn or placed): a 3×3 grid and its result slot in a panel on the left of the chest grid, working like a crafting table (vanilla recipes and other mods' recipes, shift-click on the result crafts as much as possible into the inventory). Without the upgrade, the panel isn't there.
+- **Shown or hidden** (2026-12-13, Lyphmeno: to see it beside the backpack, not in place of it): a crafting table tab on the left of the window (or of the panel) shows or hides the panel; the choice is kept until the game closes. Hidden, what is in the grid stays there until the screen closes.
+- **Later**: recipe viewers (JEI, EMI, REI) filling the grid from their recipe list (Lyphmeno, 2026-12-13: "on verra plus tard").
 - **The grid holds nothing**: like a crafting table, what is left in the grid goes back to the player's inventory (or drops at their feet if it is full) when the screen closes. Nothing is stored in the backpack: no duplication or loss when it is taken off, picked up or broken during crafting (the screen closes, the grid empties into the inventory).
 - **Several players** on a placed backpack: each has their own grid (like each player at a crafting table).
 - **Hoppers** don't see the grid.
@@ -171,10 +173,11 @@ Lyphmeno's decision (DECISIONS.md, 2026-12-12): a third specialized slot, on the
 
 ## 18. Ender pocket upgrade (2026-12-12)
 - **Applying it**: smithing table, template + backpack + **ender chest**. Tooltip: "Ender Pocket".
-- **Screen**: an ender chest button in a small panel under the specialized slots; hovered: "Open the ender chest". Clicking it (empty cursor) opens the player's own ender chest, with the ender chest's opening sound heard around; the backpack screen closes (its crafting grid empties into the inventory).
-- **Valid anywhere**: no block is involved, so the ender chest screen stays open while moving; it closes like any screen (Escape, death).
-- **Placed backpack**: the button opens the ender chest of the player who clicks, not someone else's.
-- **Edge cases**: clicking with an item on the cursor does nothing (the item is not dropped); a modified client asking without the upgrade gets nothing.
+- **Screen** (2026-12-13): two tabs on the left of the window, under the crafting panel: the backpack and the ender chest. The ender chest tab shows the player's own ender chest (27 slots) in place of the backpack grid, in the same window; the title becomes "Ender Chest"; the ender chest's opening and closing sounds are heard around when switching. The specialized slots and the crafting grid stay.
+- **Shift-click** on the ender chest tab: inventory ↔ ender chest; on the backpack tab: as before.
+- **Valid anywhere**: no block is involved, so it stays open while moving; it closes with the backpack screen.
+- **Placed backpack**: each player sees their own ender chest.
+- **Edge cases**: a tab clicked with an item on the cursor keeps the item; a modified client asking without the upgrade gets nothing; the hidden backpack rows take no clicks.
 
 ## Open questions (Lyphmeno)
 Answered on 2026-12-08 (DECISIONS.md). Remaining:

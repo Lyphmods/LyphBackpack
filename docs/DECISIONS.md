@@ -138,6 +138,13 @@ Lyphmeno: "fais toutes les améliorations… on fera les modifications plus tard
 - **The placed backpack keeps its rows itself** (`extra_rows` in its NBT, given back as a component when collected), since its grid must be sized before the contents are read.
 - **Ender pocket through vanilla's menu button click** (`clickMenuButton`), no payload of our own. Opening the ender chest closes the backpack screen, like opening any other container; reopening the backpack is one key away.
 
+## 2026-12-13 — Tabs in the backpack window, styled tooltips (SPEC.md §10, §16, §18)
+Lyphmeno on the first look: "pas beau et pas pratique"; wants the crafting grid shown beside the backpack and hideable, the ender chest as a tab, nicer tooltip texts (colours, short, italic, English then French).
+- **Ender chest inside the backpack window**, as a tab: its 27 slots are part of the backpack menu (last, after the crafting result), active only on that tab. Why: no closing and reopening, and it replaces the button that did not open for Lyphmeno. The ender container is the player's own (`getEnderChestInventory`), so two players at a placed backpack each see theirs.
+- **Tabs on the left, like the recipe book's**, not on top like the creative inventory's: a 7-row window is as tall as the screen at GUI scale 2 on a 1280×720 window, and top tabs were cut off (screenshot). Vanilla sprites are drawn as they are (`recipe_book/tab`, `tab_selected`), not copied.
+- **Hiding the crafting grid is client-only** and kept for the game session (a static field), not saved: a small comfort choice, not worth a config option yet.
+- **Tooltip colours**: muted RGB colours per upgrade rather than the 16 chat colours, a small ◆ mark, italic dark grey details on Shift: the "classy" style of many mods. Shift is read through a hook set by each loader's client entry (`UpgradeTooltip.detailsKeyDown`), so the item class never touches client code.
+
 ## Open
 - The mod's licence (provisionally "All Rights Reserved").
 - Gesture to sleep from the backpack (SPEC.md §5, proposed: N key).
