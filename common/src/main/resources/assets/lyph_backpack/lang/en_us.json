@@ -25,5 +25,11 @@
   "upgrade.lyph_backpack.crafting_grid": "Crafting Grid",
   "upgrade.lyph_backpack.extra_rows": "Extra Rows",
   "upgrade.lyph_backpack.ender_pocket": "Ender Pocket",
-  "upgrade.lyph_backpack.ender_pocket.open": "Open the ender chest"
+  "tooltip.lyph_backpack.slots": "%s/%s slots used",
+  "tooltip.lyph_backpack.hold_shift": "Hold Shift for details",
+  "upgrade.lyph_backpack.crafting_grid.description": "A crafting grid beside the backpack",
+  "upgrade.lyph_backpack.extra_rows.description": "One more row per chest, up to seven",
+  "upgrade.lyph_backpack.ender_pocket.description": "Your ender chest, one tab away",
+  "gui.lyph_backpack.crafting_grid.show": "Show the crafting grid",
+  "gui.lyph_backpack.crafting_grid.hide": "Hide the crafting grid"
 }

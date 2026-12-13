@@ -17,7 +17,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.Item;
@@ -96,12 +95,12 @@ public class UpgradeGameTest {
 	}
 
 	@GameTest
-	public void theEnderPocketOpensTheEnderChest(GameTestHelper helper) {
+	public void theEnderPocketShowsTheEnderChestInATab(GameTestHelper helper) {
 		ServerPlayer player = PlacedBackpackGameTest.survivalPlayer(helper);
 		player.getEnderChestInventory().setItem(0, new ItemStack(Items.ENDER_PEARL));
 		WornBackpacks.set(player, new ItemStack(BackpackItems.backpack()));
 		WornBackpackActions.onKey(player);
-		helper.assertFalse(player.containerMenu.clickMenuButton(player, BackpackMenu.ENDER_POCKET_BUTTON), "no ender chest without the upgrade");
+		helper.assertFalse(player.containerMenu.clickMenuButton(player, BackpackMenu.ENDER_TAB), "no ender tab without the upgrade");
 
 		ItemStack backpack = new ItemStack(BackpackItems.backpack());
 		helper.assertTrue(upgradeRecipe(helper, backpack, Items.ENDER_CHEST).isPresent(), "an ender chest gives the ender pocket");
@@ -109,10 +108,19 @@ public class UpgradeGameTest {
 		player.closeContainer();
 		WornBackpacks.set(player, backpack);
 		WornBackpackActions.onKey(player);
-		helper.assertTrue(((BackpackMenu) player.containerMenu).hasEnderPocket(), "the button is there");
-		helper.assertTrue(player.containerMenu.clickMenuButton(player, BackpackMenu.ENDER_POCKET_BUTTON), "the button works");
-		helper.assertTrue(player.containerMenu instanceof ChestMenu chest && chest.getContainer() == player.getEnderChestInventory()
-				&& player.containerMenu.getSlot(0).getItem().is(Items.ENDER_PEARL), "the player's ender chest is open");
+		BackpackMenu menu = (BackpackMenu) player.containerMenu;
+		helper.assertTrue(menu.hasEnderPocket(), "the ender tab is there");
+		helper.assertTrue(menu.clickMenuButton(player, BackpackMenu.ENDER_TAB), "the tab switches");
+		helper.assertTrue(player.containerMenu == menu && menu.isShowingEnder(), "in the same window");
+		Slot first = menu.getSlot(menu.firstEnderSlot());
+		helper.assertTrue(first.isActive() && first.getItem().is(Items.ENDER_PEARL), "the player's ender chest is shown");
+		helper.assertFalse(menu.getSlot(0).isActive(), "the backpack grid is hidden meanwhile");
+
+		player.getInventory().setItem(9, new ItemStack(Items.DIAMOND));
+		int inventorySlot = menu.rows() * 9 + BackpackAttachment.count();
+		menu.quickMoveStack(player, inventorySlot);
+		helper.assertTrue(player.getEnderChestInventory().countItem(Items.DIAMOND) == 1, "shift-click goes into the ender chest");
+		helper.assertTrue(menu.clickMenuButton(player, BackpackMenu.BACKPACK_TAB) && !menu.isShowingEnder(), "and back to the backpack");
 		helper.succeed();
 	}
 

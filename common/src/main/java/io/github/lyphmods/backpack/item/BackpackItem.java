@@ -2,7 +2,7 @@ package io.github.lyphmods.backpack.item;
 
 import io.github.lyphmods.backpack.worn.WornBackpackActions;
 import io.github.lyphmods.backpack.attachment.BackpackAttachments;
-import io.github.lyphmods.backpack.upgrade.BackpackUpgrades;
+import io.github.lyphmods.backpack.upgrade.UpgradeTooltip;
 import java.util.function.Consumer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -39,10 +39,10 @@ public class BackpackItem extends BlockItem {
 		return false;
 	}
 
-	/** Its upgrades, one grey line each, like enchantments (SPEC.md §10). */
+	/** How full it is and its upgrades (SPEC.md §10). */
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> lines, TooltipFlag flag) {
-		BackpackUpgrades.appendTooltip(stack, lines);
+		UpgradeTooltip.append(stack, lines);
 	}
 
 	/** Destroyed on the ground: the specialized slots spill too, not only the grid (SPEC.md §12). */

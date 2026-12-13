@@ -1,6 +1,7 @@
 package io.github.lyphmods.backpack.neoforge;
 
 import io.github.lyphmods.backpack.LyphBackpack;
+import io.github.lyphmods.backpack.upgrade.UpgradeTooltip;
 import io.github.lyphmods.backpack.block.BackpackBlocks;
 import io.github.lyphmods.backpack.client.BackpackBlockEntityRenderer;
 import io.github.lyphmods.backpack.client.BackpackKeys;
@@ -38,6 +39,7 @@ import net.neoforged.neoforge.common.NeoForge;
 @Mod(value = LyphBackpack.MOD_ID, dist = Dist.CLIENT)
 public final class LyphBackpackNeoForgeClient {
 	public LyphBackpackNeoForgeClient(IEventBus modBus) {
+		UpgradeTooltip.detailsKeyDown = () -> Minecraft.getInstance().hasShiftDown();
 		modBus.addListener(LyphBackpackNeoForgeClient::registerScreens);
 		modBus.addListener(LyphBackpackNeoForgeClient::registerKeys);
 		modBus.addListener(LyphBackpackNeoForgeClient::addLayers);

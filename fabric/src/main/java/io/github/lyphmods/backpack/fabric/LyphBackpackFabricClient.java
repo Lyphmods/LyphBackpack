@@ -1,6 +1,8 @@
 package io.github.lyphmods.backpack.fabric;
 
 import io.github.lyphmods.backpack.LyphBackpack;
+import io.github.lyphmods.backpack.upgrade.UpgradeTooltip;
+import net.minecraft.client.Minecraft;
 import io.github.lyphmods.backpack.block.BackpackBlocks;
 import io.github.lyphmods.backpack.client.BackpackBlockEntityRenderer;
 import io.github.lyphmods.backpack.client.BackpackKeys;
@@ -26,6 +28,7 @@ import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 public final class LyphBackpackFabricClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		UpgradeTooltip.detailsKeyDown = () -> Minecraft.getInstance().hasShiftDown();
 		BackpackMenus.all().forEach(type -> MenuScreens.register(type, BackpackScreen::new));
 		BlockEntityRenderers.register(BackpackBlocks.blockEntityType(), BackpackBlockEntityRenderer::new);
 		KeyMapping.Category category = KeyMapping.Category.register(LyphBackpack.id("backpack"));

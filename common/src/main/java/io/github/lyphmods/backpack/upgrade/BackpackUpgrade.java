@@ -1,8 +1,8 @@
 package io.github.lyphmods.backpack.upgrade;
 
 import com.mojang.serialization.Codec;
-import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.util.StringRepresentable;
 
 /**
@@ -12,18 +12,25 @@ import net.minecraft.util.StringRepresentable;
  * (extra rows: one row each time).
  */
 public enum BackpackUpgrade implements StringRepresentable {
-	CRAFTING_GRID("crafting_grid", 1),
-	EXTRA_ROWS("extra_rows", 4),
-	ENDER_POCKET("ender_pocket", 1);
+	CRAFTING_GRID("crafting_grid", 1, 0xD9A55B),
+	EXTRA_ROWS("extra_rows", 4, 0x8FBFCC),
+	ENDER_POCKET("ender_pocket", 1, 0xB48CD6);
 
 	public static final Codec<BackpackUpgrade> CODEC = StringRepresentable.fromEnum(BackpackUpgrade::values);
 
 	private final String name;
 	private final int maxLevel;
+	private final TextColor color;
 
-	BackpackUpgrade(String name, int maxLevel) {
+	BackpackUpgrade(String name, int maxLevel, int color) {
 		this.name = name;
 		this.maxLevel = maxLevel;
+		this.color = TextColor.fromRgb(color);
+	}
+
+	/** Its tooltip colour: muted, leather gold, sky blue and ender purple. */
+	public TextColor color() {
+		return color;
 	}
 
 	@Override
@@ -35,12 +42,12 @@ public enum BackpackUpgrade implements StringRepresentable {
 		return maxLevel;
 	}
 
-	/** Its line in the backpack's tooltip, grey like an enchantment, with its level when it has several. */
+	/** Its name in the backpack's tooltip, with its level when it has several (UpgradeTooltip adds the colours). */
 	public Component tooltipLine(int level) {
 		Component line = Component.translatable("upgrade.lyph_backpack." + name);
 		if (maxLevel > 1) {
 			line = Component.empty().append(line).append(" ").append(Component.translatable("enchantment.level." + level));
 		}
-		return line.copy().withStyle(ChatFormatting.GRAY);
+		return line;
 	}
 }

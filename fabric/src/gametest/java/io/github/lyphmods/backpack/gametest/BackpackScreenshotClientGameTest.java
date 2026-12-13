@@ -136,21 +136,23 @@ public class BackpackScreenshotClientGameTest implements FabricClientGameTest {
 			});
 			context.waitTicks(20);
 			context.takeScreenshot("all_upgrades_seven_rows");
-			double[] button = context.computeOnClient(minecraft -> {
-				var window = minecraft.getWindow();
-				int left = (window.getGuiScaledWidth() - 176) / 2;
-				int top = (window.getGuiScaledHeight() - (114 + 7 * 18)) / 2;
-				double scale = window.getGuiScale();
-				return new double[] {(left + 189) * scale, (top + 18 + 68 + 2 + 7 + 8) * scale};
+			click(context, -15, 120 + 28 + 13);
+			context.takeScreenshot("ender_tab");
+			click(context, -15, 120 + 13);
+			click(context, -82, 35);
+			context.takeScreenshot("crafting_grid_hidden");
+			click(context, -15, 35);
+			server.runOnServer(minecraftServer -> {
+				ServerPlayer player = minecraftServer.getPlayerList().getPlayers().getFirst();
+				player.getInventory().setItem(0, WornBackpacks.get(player).copy());
 			});
-			context.getInput().setCursorPos(button[0], button[1]);
+			context.waitTicks(10);
+			moveTo(context, 16, 18 + 7 * 18 + 13 + 58 + 8);
+			context.takeScreenshot("upgrade_tooltip");
+			context.getInput().holdKey(com.mojang.blaze3d.platform.InputConstants.KEY_LSHIFT);
 			context.waitTicks(5);
-			context.takeScreenshot("ender_pocket_hovered");
-			context.getInput().pressMouse(0);
-			context.waitTicks(20);
-			context.takeScreenshot("ender_pocket_clicked");
-			String opened = context.computeOnClient(minecraft -> String.valueOf(minecraft.gui.screen() == null ? null : minecraft.gui.screen().getClass().getSimpleName()));
-			System.out.println("LYPH-ENDER-SCREEN " + opened);
+			context.takeScreenshot("upgrade_tooltip_details");
+			context.getInput().releaseKey(com.mojang.blaze3d.platform.InputConstants.KEY_LSHIFT);
 			context.runOnClient(minecraft -> minecraft.player.closeContainer());
 		}
 	}
@@ -160,6 +162,25 @@ public class BackpackScreenshotClientGameTest implements FabricClientGameTest {
 		ItemStack backpack = new ItemStack(BackpackItems.backpack());
 		backpack.set(BackpackAttachments.component(), ItemContainerContents.fromItems(Arrays.stream(attachments).map(ItemStack::new).toList()));
 		return backpack;
+	}
+
+	/** Moves the mouse to a point of the seven-row backpack screen, in GUI pixels from its top left corner. */
+	private static void moveTo(ClientGameTestContext context, int x, int y) {
+		double[] at = context.computeOnClient(minecraft -> {
+			var window = minecraft.getWindow();
+			int left = (window.getGuiScaledWidth() - 176) / 2;
+			int top = (window.getGuiScaledHeight() - (114 + 7 * 18)) / 2;
+			double scale = window.getGuiScale();
+			return new double[] {(left + x) * scale, (top + y) * scale};
+		});
+		context.getInput().setCursorPos(at[0], at[1]);
+		context.waitTicks(5);
+	}
+
+	private static void click(ClientGameTestContext context, int x, int y) {
+		moveTo(context, x, y);
+		context.getInput().pressMouse(0);
+		context.waitTicks(10);
 	}
 
 	private static void screenshot(ClientGameTestContext context, CameraType camera, String name) {

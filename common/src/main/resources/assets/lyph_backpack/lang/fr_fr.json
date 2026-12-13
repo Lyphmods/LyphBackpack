@@ -25,5 +25,11 @@
   "upgrade.lyph_backpack.crafting_grid": "Établi",
   "upgrade.lyph_backpack.extra_rows": "Rangées en plus",
   "upgrade.lyph_backpack.ender_pocket": "Poche de l'Ender",
-  "upgrade.lyph_backpack.ender_pocket.open": "Ouvrir le coffre de l'Ender"
+  "tooltip.lyph_backpack.slots": "%s/%s emplacements occupés",
+  "tooltip.lyph_backpack.hold_shift": "Maintenez Maj pour les détails",
+  "upgrade.lyph_backpack.crafting_grid.description": "Une grille d'artisanat à côté du sac",
+  "upgrade.lyph_backpack.extra_rows.description": "Une rangée de plus par coffre, jusqu'à sept",
+  "upgrade.lyph_backpack.ender_pocket.description": "Votre coffre de l'Ender, à portée d'onglet",
+  "gui.lyph_backpack.crafting_grid.show": "Afficher l'établi",
+  "gui.lyph_backpack.crafting_grid.hide": "Cacher l'établi"
 }

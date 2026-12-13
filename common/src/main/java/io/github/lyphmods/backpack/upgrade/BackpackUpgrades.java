@@ -5,12 +5,10 @@ import io.github.lyphmods.backpack.LyphBackpack;
 import io.github.lyphmods.backpack.platform.Registrar;
 import java.util.EnumMap;
 import java.util.Map;
-import java.util.function.Consumer;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
@@ -67,13 +65,4 @@ public final class BackpackUpgrades {
 		}
 	}
 
-	/** One grey line per upgrade the backpack has, in a fixed order. */
-	public static void appendTooltip(ItemStack backpack, Consumer<Component> lines) {
-		for (BackpackUpgrade upgrade : BackpackUpgrade.values()) {
-			int level = level(backpack, upgrade);
-			if (level > 0) {
-				lines.accept(upgrade.tooltipLine(level));
-			}
-		}
-	}
 }
