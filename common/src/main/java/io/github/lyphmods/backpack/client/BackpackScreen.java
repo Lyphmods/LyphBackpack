@@ -148,25 +148,29 @@ public class BackpackScreen extends AbstractContainerScreen<BackpackMenu> {
 		}
 	}
 
-	/** Tabs: the backpack and ender ones switch what the window shows (on the server too), the crafting one only shows or hides. */
+	/**
+	 * Tabs: the backpack and ender ones switch what the window shows (on the server too), the crafting
+	 * one only shows or hides. Any mouse button works: a tab has nothing to do on a right click, and
+	 * Lyphmeno's clicks came in as other buttons (2026-12-13).
+	 */
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-		if (event.button() == 0) {
-			if (menu.hasEnderPocket()) {
-				for (int tab = BackpackMenu.BACKPACK_TAB; tab <= BackpackMenu.ENDER_TAB; tab++) {
-					if (!isSelected(tab) && onViewTab(tab, event.x(), event.y())) {
+		if (menu.hasEnderPocket()) {
+			for (int tab = BackpackMenu.BACKPACK_TAB; tab <= BackpackMenu.ENDER_TAB; tab++) {
+				if (onViewTab(tab, event.x(), event.y())) {
+					if (!isSelected(tab)) {
 						menu.clickMenuButton(minecraft.player, tab);
 						minecraft.gameMode.handleInventoryButtonClick(menu.containerId, tab);
-						return true;
 					}
+					return true;
 				}
 			}
-			if (menu.hasCraftingGrid() && onSideTab(event.x(), event.y())) {
-				craftingGridShown = !menu.isCraftingGridShown();
-				menu.setCraftingGridShown(craftingGridShown);
-				minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
-				return true;
-			}
+		}
+		if (menu.hasCraftingGrid() && onSideTab(event.x(), event.y())) {
+			craftingGridShown = !menu.isCraftingGridShown();
+			menu.setCraftingGridShown(craftingGridShown);
+			minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+			return true;
 		}
 		return super.mouseClicked(event, doubleClick);
 	}
