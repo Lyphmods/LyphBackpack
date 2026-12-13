@@ -136,6 +136,21 @@ public class BackpackScreenshotClientGameTest implements FabricClientGameTest {
 			});
 			context.waitTicks(20);
 			context.takeScreenshot("all_upgrades_seven_rows");
+			double[] button = context.computeOnClient(minecraft -> {
+				var window = minecraft.getWindow();
+				int left = (window.getGuiScaledWidth() - 176) / 2;
+				int top = (window.getGuiScaledHeight() - (114 + 7 * 18)) / 2;
+				double scale = window.getGuiScale();
+				return new double[] {(left + 189) * scale, (top + 18 + 68 + 2 + 7 + 8) * scale};
+			});
+			context.getInput().setCursorPos(button[0], button[1]);
+			context.waitTicks(5);
+			context.takeScreenshot("ender_pocket_hovered");
+			context.getInput().pressMouse(0);
+			context.waitTicks(20);
+			context.takeScreenshot("ender_pocket_clicked");
+			String opened = context.computeOnClient(minecraft -> String.valueOf(minecraft.gui.screen() == null ? null : minecraft.gui.screen().getClass().getSimpleName()));
+			System.out.println("LYPH-ENDER-SCREEN " + opened);
 			context.runOnClient(minecraft -> minecraft.player.closeContainer());
 		}
 	}
