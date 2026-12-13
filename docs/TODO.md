@@ -2,7 +2,7 @@
 
 Short view. The details are in [ROADMAP.md](ROADMAP.md), the expected behaviour in [SPEC.md](SPEC.md). **Update at the end of every task.**
 
-_Last updated: 2026-12-12._
+_Last updated: 2026-12-13._
 
 ## Priorities
 1. **Upgrades to check in game** (crafting grid, extra rows, ender pocket), then adjust costs with Lyphmeno; whether upgrades can be taken off; amethyst upgrade to define.
@@ -16,6 +16,7 @@ _Last updated: 2026-12-12._
 
 ## To decide (Lyphmeno)
 - Gesture to sleep from the backpack (SPEC.md §5, proposed: N key): to settle before step 5.
+- **Look of the backpack screen**: Lyphmeno wants to redo the vanilla inventory's look into something nicer, then fit the backpack screen to it (2026-12-13): to discuss before step 8.
 - Upgrades: cost of the next ones, easy to get (ROADMAP.md, step 7); amethyst kept for a later upgrade; final visuals with the design.
 - The mod's licence.
 

@@ -71,6 +71,7 @@ Seen in a screenshot on Fabric (`all_upgrades_seven_rows`). To check **on both l
 - **Crafting tab** (screenshot `crafting_grid_hidden`): the crafting table tab on the left hides the panel and shows it again; the choice stays when reopening the backpack; items left in a hidden grid come back to the inventory on close.
 - **Tooltip** (screenshots `upgrade_tooltip`, `upgrade_tooltip_details`): slots used, upgrades in colour, "Hold Shift for details", with Shift the italic lines. Switch the game to French: everything in French.
 - **All together**: crafting grid on the left, specialized slots on the right, 7 rows, tabs: nothing overlaps, at your usual GUI scale and in a small window.
+- **Validated on Fabric on 2026-12-13**: the crafting and ender tabs work (left click), after the fix letting tabs answer any mouse button. The look is "very ugly": to redo with the final visuals.
 - 2026-12-13, Lyphmeno on Fabric: the crafting grid works; the screen was "not pretty, not practical" (tabs added since); the old ender button did not open for him (not reproduced in the client test; replaced by the tab).
 
 ## Compass slot (2026-12-12)
